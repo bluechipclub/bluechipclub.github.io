@@ -4474,7 +4474,9 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   if (!VIEWS.includes(start)) { try { start = sessionStorage.getItem('liga-view') || ''; } catch (e) {} }
   show(start);
   let justSaved = false; try { justSaved = !!sessionStorage.getItem('liga-flash'); } catch (e) {}
-  if (!justSaved) openIntro();
+  const deepResv = /^#(anmelden|anmeldung|resv)$/i.test(location.hash);
+  if (!justSaved && !deepResv) openIntro();
+  if (deepResv) setTimeout(() => openEvent('resv'), 400);
   if (!document.querySelector('.intro, .cintro')) requestAnimationFrame(() => setTimeout(landStage, 250));
   initV2();
   try { const f = sessionStorage.getItem('liga-flash'); if (f) sessionStorage.removeItem('liga-flash'); } catch (e) {}
