@@ -1158,6 +1158,11 @@
   {
    "id": 161,
    "op": "reload"
+  },
+  {
+   "id": 162,
+   "op": "reload",
+   "note": "Friday Night Classic 04.12. laden"
   }
  ]
 }
