@@ -877,13 +877,23 @@ function archOp(c,label){const a=archAll(),e=a[ARCH];if(!e){toast("Archiv nicht 
 /* ---------- PDF + Export am Handy ---------- */
 function loadJsPDF(){return window.jspdf?Promise.resolve(window.jspdf):new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="jspdf.umd.min.js";sc.onload=()=>ok(window.jspdf);sc.onerror=no;document.head.appendChild(sc);});}
 function fname(ext){const e=ARCH&&archAll()[ARCH],d=(e&&e.date)||(S.started||new Date().toISOString()).slice(0,10);return (S.title||"Turnier").replace(/[^a-z0-9äöüß -]/gi,"").trim().replace(/ +/g,"-")+"-"+d+"-Abrechnung."+ext;}
+/* Fix 04.12.: Auf dem iPhone scheiterte das Teilen still, wenn die Datei erst nach Laden/Rechnen fertig war (PDF: Browser verlangt einen frischen Tipp).
+   Jetzt: klappt Teilen nicht sofort, erscheint ein Knopf „Datei teilen“ zum Antippen, sonst Download. Nie mehr „nichts passiert“. */
+function dlBlob(blob,name){const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},4000);}
+function readyBar(blob,name,f){let b=$("dlReady");if(!b){b=document.createElement("button");b.id="dlReady";b.className="press";b.style.cssText="position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom) + 96px);transform:translateX(-50%);z-index:85;background:linear-gradient(180deg,#f3d68f,#e2b857);color:#070707;border:0;border-radius:999px;padding:14px 22px;font:600 16px var(--sans,system-ui);box-shadow:0 10px 30px rgba(0,0,0,.5);max-width:92vw";document.body.appendChild(b);}
+  b.textContent="⬇ "+name.replace(/-Abrechnung\./," ").slice(0,40)+" teilen";b.hidden=false;
+  b.onclick=()=>{b.hidden=true;if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(e=>{if(!e||e.name!=="AbortError")dlBlob(blob,name);});}else dlBlob(blob,name);};
+  clearTimeout(readyBar.t);readyBar.t=setTimeout(()=>{b.hidden=true;},60000);}
 function saveBlob(blob,name){let f=null;try{f=new File([blob],name,{type:blob.type});}catch(e){}
-  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){navigator.share({files:[f],title:name}).catch(()=>{});return;}
-  const u=URL.createObjectURL(blob),a=document.createElement("a");a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(u);a.remove();},2000);}
-function makeExport(){if(!S)return;saveBlob(new Blob([JSON.stringify({event:S.title,date:(S.started||"").slice(0,10),exported:new Date().toISOString(),from:"app",state:S},null,1)],{type:"application/json"}),fname("json"));toast("Export erstellt",1800,"ok");}
+  if(f&&navigator.canShare&&navigator.canShare({files:[f]})){
+    let done=false;
+    navigator.share({files:[f],title:name}).then(()=>{done=true;}).catch(e=>{done=true;if(e&&e.name==="AbortError")return;readyBar(blob,name,f);toast("Datei ist fertig: unten auf „teilen“ tippen",3500,"ok");});
+    return;}
+  dlBlob(blob,name);readyBar(blob,name,f);}
+function makeExport(){if(!S){toast("Noch keine Turnierdaten. Ist die Haupttafel offen?",3500,"bad");return;}saveBlob(new Blob([JSON.stringify({event:S.title,date:(S.started||"").slice(0,10),exported:new Date().toISOString(),from:"app",state:S},null,1)],{type:"application/json"}),fname("json"));toast("Export erstellt",1800,"ok");}
 /* PDF-Abrechnung im Blue-Chip-Look (Tim 19.11.): Nacht-Hintergrund, Casino-Bild oben, Glas-Kästen, Gold. Bilder liegen in tafel/pdf/. */
 function imgData(u){return fetch(u).then(r=>r.blob()).then(b=>new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(b);})).catch(()=>null);}
-async function makePdf(){if(!S)return;let J;try{J=await loadJsPDF();}catch(e){toast("PDF-Modul nicht geladen. Netz prüfen.",3000,"bad");return;}
+async function makePdf(){if(!S){toast("Noch keine Turnierdaten. Ist die Haupttafel offen?",3500,"bad");return;}let J;try{J=await loadJsPDF();}catch(e){toast("PDF-Modul nicht geladen. Netz prüfen.",3000,"bad");return;}
   toast("PDF wird erstellt …",1500);
   const [BG,CHIP]=await Promise.all([imgData("pdf/bg.jpg"),imgData("pdf/chip.png")]);
   const doc=new J.jsPDF({unit:"mm",format:"a4"}),W=210,H=297,M=14;let y=0,pg=1;
