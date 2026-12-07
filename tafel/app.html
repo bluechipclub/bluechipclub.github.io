@@ -74,6 +74,14 @@ h1.lt{font-size:34px;font-weight:800;letter-spacing:-.02em;padding:6px 18px 4px}
 .ctl button,.ctl2 button{height:50px;border-radius:14px;background:rgba(255,255,255,.07);font-size:16px;font-weight:600}
 .ctl button.play{background:linear-gradient(180deg,#f3d68f,#d4a443);color:#1a1307;font-size:17px}
 .ctl button.play.run{background:rgba(255,255,255,.12);color:var(--fg)}
+.nb{font-size:15px;font-weight:600;color:#cfe0ff;margin-top:8px}
+.hero.brk{background:radial-gradient(120% 80% at 50% 0%,rgba(47,107,255,.28),transparent 60%),linear-gradient(180deg,#121a2e,#0b0e16);border-color:rgba(143,176,255,.5)}
+.hero.brk .lv{color:var(--blue2);font-size:20px}
+.hero.brk .ck{color:#dfe8ff}
+.hero.solo .lv::after{content:" · Handy-Uhr";color:var(--sub);letter-spacing:.08em}
+.cmode{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:12px;padding:4px;border-radius:13px;background:rgba(255,255,255,.05)}
+.cmode button{height:36px;border-radius:10px;font-size:13px;font-weight:600;color:var(--sub);background:none}
+.cmode button.on{background:rgba(226,184,87,.2);color:var(--gold2)}
 .ctl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
 .ctl2 button{height:42px;font-size:15px;color:var(--sub);background:rgba(255,255,255,.05)}
 .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 16px 0}
@@ -306,13 +314,15 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 <!-- =============== 1 ÜBERSICHT =============== -->
 <section class="page on" id="p0">
   <h1 class="lt">Übersicht</h1>
-  <div class="hero">
+  <div class="hero" id="hero">
     <div class="lv" id="lvl">–</div>
     <div class="ck p" id="clk">--:--</div>
     <div class="bl" id="bl">–</div>
     <div class="nx" id="nx"></div>
     <div class="live-only ctl"><button class="press" data-c='{"op":"prev"}'>‹ Level</button><button class="play press" id="play">▶ Start</button><button class="press" data-c='{"op":"next"}'>Level ›</button></div>
     <div class="live-only ctl2"><button class="press" data-c='{"op":"time","add":-60}'>− 1 Min</button><button class="press" data-c='{"op":"time","add":60}'>+ 1 Min</button></div>
+    <div class="nb" id="nb"></div>
+    <div class="live-only cmode"><button class="press" id="cmT">Uhr von der Tafel</button><button class="press" id="cmH">Uhr nur am Handy</button></div>
   </div>
   <div class="pend" id="pend" hidden><b id="pendT"></b><div class="r"><button class="btn pri press" id="pendOk">✓ Erledigt</button><button class="btn press" id="pendAlt">Anderen wählen</button><button class="btn press" id="pendNo">Bleibt sitzen</button></div></div>
   <!-- Tim 20.11.: Knockout und Rebuy groß über die ganze Breite -->
@@ -446,7 +456,7 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 /* Blue Chip Fernbedienung v2 (19.11.2026): iPhone-Stil, 5 Bereiche unten. Spricht mit der Haupttafel über Supabase Realtime, Fallback ntfy.
    VORSCHAU: Kanal/Topic der Vorschau-Tafel (vorschau.html). Beim finalen Update PREVIEW=false. */
 const PREVIEW=false;
-const KEY=PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-fr-2026-12-04";
+const KEY=PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07";
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 const SYNC_CH="tafel-"+KEY.replace(/[^a-z0-9-]/gi,"");
 const RELAY="https://ntfy.sh/",TOPIC=PREVIEW?"bcc-8db9b61c4d84441f-vs":"bcc-8db9b61c4d84441f";
@@ -474,6 +484,7 @@ $("who").onclick=()=>sheet("Angemeldet als "+USER.name,"Jeder Befehl von diesem 
 setWho();if(!USER)showLogin();
 function send(c,label){
   if(ARCH)return archOp(c,label);
+  if(soloOn()&&/^(play|pause|next|prev|time|level)$/.test(c.op)){soloCtl(c.op==="time"&&c.set!=null?{op:"settime",sec:c.set}:c.op==="pause"?{op:"play"}:c);toast((label||"")+" · Handy-Uhr");return;}
   if(!USER){showLogin();return;}
   c=Object.assign({},c,{_id:DEV+"-"+(++NC)+"-"+Date.now(),_u:USER.label,_l:label||""});
   let via=0;
@@ -482,7 +493,7 @@ function send(c,label){
   buzz(15);pending.set(c._id,label||"gesendet");toast(label||"gesendet");
   setTimeout(()=>{if(pending.has(c._id)){pending.delete(c._id);toast("Keine Bestätigung: "+(label||"")+". Läuft die Haupttafel?",4000,"bad");}},6000);
 }
-document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>send(JSON.parse(b.dataset.c),(b.querySelector(".tx")||b).firstChild.textContent.trim()));
+document.querySelectorAll("[data-c]").forEach(b=>b.onclick=()=>soloCtl(JSON.parse(b.dataset.c))||send(JSON.parse(b.dataset.c),(b.querySelector(".tx")||b).firstChild.textContent.trim()));
 
 /* ---------- sheet ---------- */
 let shStack=[],shCur=null,shFlow=null;
@@ -530,11 +541,63 @@ const avHtml=(n,cls)=>{const a=AV[lc(n)];return '<div class="av'+(cls?" "+cls:""
 /* ---------- state ---------- */
 const PAY_TXT={bar:"bar",dig:"überwiesen",offen:"offen"};
 const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");};
+/* ---------- Handy-Uhr (Tim 07.12.: kein Laptop – die App muss allein als Turnieruhr reichen) ----------
+   „Uhr nur am Handy“: Level, Zeit, Blinds, nächstes Level und Pause laufen komplett hier, ohne Haupttafel.
+   Knockouts/Rebuys brauchen weiter eine Haupttafel (z. B. iPad). Struktur = Tafel Monday Classic 07.12. */
+const T0=Date.now();
+const SOLO_LV=[{sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}];
+const SOLO_MIN=22,SOLO_RE=8,SOLO_K="bcc-app-solo-"+KEY;
+let SOLO=(()=>{try{return JSON.parse(localStorage.getItem(SOLO_K)||"null");}catch(e){return null;}})()||{on:false,i:0,running:false,endAt:null,left:null};
+const soloOn=()=>!!SOLO.on&&!ARCH;
+const soloSave=()=>{try{localStorage.setItem(SOLO_K,JSON.stringify(SOLO));}catch(e){}};
+const lvNum=(L,i)=>L.slice(0,i+1).filter(l=>!l.brk).length;
+const sDur=i=>{const L=SOLO_LV[i];return L?(L.brk?L.brk:SOLO_MIN)*60:0;};
+const sLeft=()=>SOLO.running&&SOLO.endAt?Math.max(0,(SOLO.endAt-Date.now())/1000):(SOLO.left==null?sDur(SOLO.i):SOLO.left);
+const blTxt=L=>!L?"–":L.brk?(L.note||"Pause"):fmt(L.sb)+" / "+fmt(L.bb)+(L.ante?" · Ante "+fmt(L.ante):"");
+function soloGo(i){SOLO.i=Math.max(0,Math.min(SOLO_LV.length-1,i));SOLO.left=sDur(SOLO.i);if(SOLO.running)SOLO.endAt=Date.now()+SOLO.left*1000;soloSave();soloRender();}
+function soloCtl(c){if(!soloOn())return false;buzz(12);
+  if(c.op==="play"){if(SOLO.running){SOLO.left=sLeft();SOLO.running=false;SOLO.endAt=null;}else{if(SOLO.left==null||SOLO.left<=0)SOLO.left=sDur(SOLO.i);SOLO.running=true;SOLO.endAt=Date.now()+SOLO.left*1000;wake();}soloSave();}
+  else if(c.op==="next")soloGo(SOLO.i+1);else if(c.op==="prev")soloGo(SOLO.i-1);
+  else if(c.op==="time"){const l=Math.max(1,sLeft()+(c.add||0));SOLO.left=l;if(SOLO.running)SOLO.endAt=Date.now()+l*1000;soloSave();}
+  else if(c.op==="settime"){SOLO.left=Math.max(1,c.sec);if(SOLO.running)SOLO.endAt=Date.now()+SOLO.left*1000;soloSave();}
+  else if(c.op==="level")soloGo(c.i);
+  else return false;
+  soloRender();return true;}
+function soloRender(){
+  let g=0;while(SOLO.running&&SOLO.endAt&&Date.now()>=SOLO.endAt&&g++<40){
+    if(SOLO.i>=SOLO_LV.length-1){SOLO.running=false;SOLO.left=0;SOLO.endAt=null;break;}
+    SOLO.i++;SOLO.endAt+=sDur(SOLO.i)*1000;SOLO.left=sDur(SOLO.i);soloSave();buzz([300,120,300]);
+    toast(SOLO_LV[SOLO.i].brk?"☕ Pause":"Level "+lvNum(SOLO_LV,SOLO.i)+": "+blTxt(SOLO_LV[SOLO.i]),5000,"ok");}
+  const L=SOLO_LV[SOLO.i],N=SOLO_LV[SOLO.i+1],n=lvNum(SOLO_LV,SOLO.i),t=mmss(sLeft());
+  $("lvl").textContent=L.brk?"Pause":"Level "+n;$("bl").textContent=blTxt(L);
+  $("nx").textContent="Als Nächstes "+(N?(N.brk?"Pause "+N.brk+" Min":blTxt(N)):"Letztes Level")+" · "+(n<=SOLO_RE&&!(L.brk&&n===SOLO_RE)?"Rebuy offen bis Level "+SOLO_RE:"Freezeout");
+  $("clk").textContent=t;$("mclk").textContent=t;$("clk").className="ck"+(SOLO.running?"":" p");
+  $("play").textContent=SOLO.running?"❚❚ Pause":"▶ Start";$("play").classList.toggle("run",!!SOLO.running);
+  heroExtra();}
+/* Pause groß zeigen + „Nächste Pause nach Level X · in Y Min“ (Tafel- und Handy-Uhr) */
+function heroExtra(){let L,i,left,durOf,run;
+  if(soloOn()){L=SOLO_LV;i=SOLO.i;left=sLeft();durOf=sDur;run=SOLO.running;}
+  else if(S&&S.levels){L=S.levels;i=S.i||0;left=leftNow();run=S.running;durOf=k=>{const x=L[k];if(!x)return 0;if(x.brk)return x.brk*60;const n=lvNum(L,k);return (n===1?(S.min1||S.min):(S.reLvl!=null&&n>S.reLvl?(S.minLate||S.min):S.min))*60;};}
+  const h=$("hero"),nb=$("nb");h.classList.toggle("solo",soloOn());
+  if(!L||!L[i]){h.classList.remove("brk");nb.textContent="";return;}
+  const cur=L[i];h.classList.toggle("brk",!!cur.brk);
+  const hm=ms=>new Date(ms).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  if(cur.brk){const N=L[i+1];nb.textContent=N?"Weiter um "+(run?hm(Date.now()+left*1000):"–")+" mit Level "+lvNum(L,i+1)+" · "+blTxt(N):"";return;}
+  let sec=left,k=i+1;while(k<L.length&&!L[k].brk){sec+=durOf(k);k++;}
+  nb.textContent=k<L.length?"☕ Pause nach Level "+lvNum(L,k-1)+" · in "+(sec>=3600?Math.floor(sec/3600)+" h "+String(Math.floor(sec%3600/60)).padStart(2,"0")+" Min":Math.ceil(sec/60)+" Min")+(run?" (≈ "+hm(Date.now()+sec*1000)+")":""):"Keine Pause mehr";}
+/* Bildschirm bleibt an, solange eine Uhr läuft */
+let WL=null;async function wake(){try{if(!WL&&navigator.wakeLock&&document.visibilityState==="visible"){WL=await navigator.wakeLock.request("screen");WL.addEventListener("release",()=>WL=null);}}catch(e){}}
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"&&((soloOn()&&SOLO.running)||(S&&S.running)))wake();});
+setInterval(()=>{if((soloOn()&&SOLO.running)||(S&&S.running))wake();},15000);
+function cmode(){$("cmT").classList.toggle("on",!soloOn());$("cmH").classList.toggle("on",soloOn());}
 function leftNow(){if(!S)return 0;if(S.running&&S.endAt)return Math.max(0,(S.endAt-(Date.now()+OFF))/1000);return S.left==null?(D?D.dur:0):S.left;}
 function tick(){
   const fresh=chanOk&&Date.now()-lastAt<20000,d=$("conn");d.className="conn"+(fresh?" on":"");
   d.querySelector("span").textContent=!chanOk?"offline":fresh?"verbunden":"warte auf Tafel";
-  if(!S)return;const t=mmss(leftNow());$("clk").textContent=t;$("mclk").textContent=t;$("clk").className="ck"+(S.running?"":" p");
+  heroExtra();
+  if(soloOn()){soloRender();return;}
+  if(!S){if(Date.now()-T0>8000)$("nx").textContent="Keine Tafel verbunden. Unten „Uhr nur am Handy“ antippen.";return;}
+  const t=mmss(leftNow());$("clk").textContent=t;$("mclk").textContent=t;$("clk").className="ck"+(S.running?"":" p");
 }
 setInterval(tick,500);
 const pinfo=n=>(D.p||{})[n]||{t:1,place:0,cost:0,open:0,canRe:true,seat:""};
@@ -549,9 +612,9 @@ function apply(p){
 function show(st){S=st;D=S.D||{};document.body.classList.toggle("arch",!!ARCH);
   $("archb").hidden=!ARCH;if(ARCH)$("archT").textContent="📁 "+(S.title||"Turnier")+" · "+archDate(ARCH)+" · Archiv";
   $("ttl").textContent=S.title||"Blue Chip";scrBar();feed();
-  $("lvl").textContent=D.lvl||"";$("bl").textContent=D.blinds||"";
+  if(!soloOn()){$("lvl").textContent=D.lvl||"";$("bl").textContent=D.blinds||"";
   $("nx").textContent="Als Nächstes "+(D.next||"–")+" · "+(D.reOpen?"Rebuy offen"+(S.reLvl!=null?" bis Level "+S.reLvl:""):"Freezeout");
-  $("play").textContent=S.running?"❚❚ Pause":"▶ Start";$("play").classList.toggle("run",!!S.running);
+  $("play").textContent=S.running?"❚❚ Pause":"▶ Start";$("play").classList.toggle("run",!!S.running);}
   $("sPot").textContent=fmt(D.pot);$("sPl").textContent=(D.alive||0)+"/"+S.players.length;$("sEn").textContent=D.entries||0;
   $("pays").innerHTML=(D.pays||[]).map((v,k)=>'<div><span>'+(k+1)+'. Platz</span><b>'+fmt(v)+' P</b></div>').join("");
   $("cash").textContent=(S.cash?"💵 "+S.cash:"")+(D.kasse&&D.kasse.open?" · "+fmt(D.kasse.open)+" P noch offen":"");
@@ -692,11 +755,11 @@ $("qDealer").onclick=()=>{if(noS())return;const b=[];
   b.push(["Dealer direkt wählen","",()=>picker("Wer bekommt den Button?","",[["",orderOf(active()),tblSub]],p=>send({op:"dealer",name:p.name},"Dealer: "+p.name))]);
   sheet("Dealer-Button",D.two?"Großer Tisch: "+(D.d1||"–")+" · Tisch 2: "+(D.d2||"–"):"Jetzt: "+(D.d1||"–"),b);};
 $("qMove").onclick=()=>{if(!S||!D.two)return;picker("Wer wechselt den Tisch?","",[["Großer Tisch → Tisch 2",orderOf(active().filter(p=>pinfo(p.name).t===1))],["Tisch 2 → Großer Tisch",orderOf(active().filter(p=>pinfo(p.name).t===2))]],p=>{const to=pinfo(p.name).t===2?1:2;sheet(p.name+" umsetzen?","An "+(to===1?"den großen Tisch":"Tisch 2"),[["Ja, umsetzen","pri",()=>send({op:"move",name:p.name,to},p.name+" wechselt")]]);});};
-$("mLevel").onclick=()=>{if(noS())return;const L=S.levels||[];let n=0;const W=document.createElement("div");W.className="grp";W.style.cssText="margin:14px 0 0";
-  L.forEach((l,k)=>{if(!l.brk)n++;const b=document.createElement("button");b.className="cell press";const cur=k===S.i;
+$("mLevel").onclick=()=>{const SL=soloOn();if(!SL&&noS())return;const L=SL?SOLO_LV:(S.levels||[]),CI=SL?SOLO.i:S.i;let n=0;const W=document.createElement("div");W.className="grp";W.style.cssText="margin:14px 0 0";
+  L.forEach((l,k)=>{if(!l.brk)n++;const b=document.createElement("button");b.className="cell press";const cur=k===CI;
     b.innerHTML='<span class="tx">'+(l.brk?"Pause "+l.brk+" Min":"Level "+n)+'<small>'+(l.brk?(l.note||""):fmt(l.sb)+" / "+fmt(l.bb)+(l.ante?" · Ante "+fmt(l.ante):""))+'</small></span>'+(cur?'<span class="val" style="color:var(--gold)">jetzt</span>':'');
     b.onclick=()=>{closeSheet();send({op:"level",i:k},l.brk?"Pause":"Level "+n);};W.appendChild(b);});
-  sheet("Level wählen","",[],W);setTimeout(()=>{const c=W.children[S.i];if(c)c.scrollIntoView({block:"center"});},350);};
+  sheet("Level wählen","",[],W);setTimeout(()=>{const c=W.children[CI];if(c)c.scrollIntoView({block:"center"});},350);};
 $("mTime").onclick=()=>{const W=document.createElement("div");W.innerHTML='<div class="row2" style="margin:14px 0 0"><input id="tSet" type="number" inputmode="numeric" placeholder="Minuten im Level"><button class="btn pri press" id="tSetOk">Setzen</button></div>';
   sheet("Zeit einstellen","",[["+ 5 Min","",()=>send({op:"time",add:300},"+5 Min")],["+ 1 Min","",()=>send({op:"time",add:60},"+1 Min")],["− 1 Min","",()=>send({op:"time",add:-60},"−1 Min")],["− 5 Min","",()=>send({op:"time",add:-300},"−5 Min")]],W);
   $("tSetOk").onclick=()=>{const m=+$("tSet").value;if(m>0){closeSheet();send({op:"time",set:Math.round(m*60)},"Uhr auf "+m+" Min");}};};
@@ -722,7 +785,7 @@ $("sendMsg").onclick=()=>{const t=$("msg").value.trim();if(!t)return;send({op:"m
 $("restartBtn").onclick=()=>sheet("Turnier neu starten?","Uhr auf Level 1, alle Rebuys und Ausgeschiedenen weg. Spieler und Plätze bleiben.",[["↺ Neu starten","red",()=>send({op:"restart"},"Neustart")]]);
 $("clipStop").onclick=()=>send({op:"clipstop"},"Clip gestoppt");
 $("danceStop").onclick=()=>send({op:"dancestop"},"Tanz gestoppt");
-$("play").onclick=()=>{const run=S&&S.running;send({op:run?"pause":"play"},run?"Pause":"Start");};
+$("play").onclick=()=>{if(soloCtl({op:"play"}))return;const run=S&&S.running;send({op:run?"pause":"play"},run?"Pause":"Start");};
 
 function renderKasse(){if(!S)return;renderKasse2();renderAbr();}
 function renderKasse2(){const k=D.kasse;if(!k){renderKasseOld();return;}const bank=S.bank||"Tim";
@@ -994,6 +1057,10 @@ function hello(){if(chan&&chanOk)try{chan.send({type:"broadcast",event:"hello",p
 connect();
 document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!chanOk)connect();else hello();}});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("app-sw.js",{scope:"./app"}).catch(()=>{});
+$("cmH").onclick=()=>{if(SOLO.on)return;const go=()=>{SOLO.on=true;if(S&&S.levels&&!SOLO.running&&SOLO.left==null){/* Stand der Tafel übernehmen, falls eine verbunden ist */SOLO.i=Math.min(S.i||0,SOLO_LV.length-1);SOLO.left=leftNow();if(S.running){SOLO.running=true;SOLO.endAt=Date.now()+SOLO.left*1000;}}soloSave();cmode();soloRender();buzz(15);toast("Handy-Uhr an. Start, Level und Zeit laufen jetzt nur hier.",3500,"ok");};
+  sheet("Uhr nur am Handy?","Level, Zeit, Blinds und Pause laufen dann komplett auf diesem Handy, auch ohne Laptop oder iPad. Knockouts, Rebuys und Kasse brauchen weiter eine offene Tafel.",[["Ja, Handy-Uhr","pri",go]]);};
+$("cmT").onclick=()=>{if(!SOLO.on)return;SOLO.on=false;soloSave();cmode();buzz(15);if(S)show(S);else{$("lvl").textContent="–";$("bl").textContent="–";$("clk").textContent="--:--";}toast("Uhr kommt wieder von der Tafel",2500);};
+cmode();if(soloOn())soloRender();
 </script>
 </body>
 </html>
