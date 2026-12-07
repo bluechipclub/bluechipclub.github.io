@@ -627,7 +627,7 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 const PREVIEW=false;
 const KEY=PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07"; /* 07.12. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fr-2026-12-04) · 04.12. Friday Night Classic: frischer Speicher (Wednesday-Stand bleibt unter bcc-tafel-wd-2026-12-02) · 02.12. Wednesday Deep Stack: frischer Speicher (Thursday-Stand bleibt unter bcc-tafel-td-2026-11-26) ·  26.11. Thursday Deep Stack Turbo: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-11-23 im App-Archiv) · 23.11. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fc-2026-11-20 im App-Archiv) */
 /* Rolle dieses Geräts: "haupt" = Haupttafel (rechnet, speichert, führt Befehle aus) · "spiegel" = zeigt nur an, was die Haupttafel schickt */
-let ROLE=(()=>{try{const q=new URLSearchParams(location.search).get("rolle");if(q==="haupt"||q==="spiegel"){localStorage.setItem("bcc-tafel-role",q);return q;}return localStorage.getItem("bcc-tafel-role")||"haupt";}catch(e){return "haupt";}})();
+let ROLE=(()=>{try{const q=new URLSearchParams(location.search).get("rolle");if(q==="haupt"||q==="spiegel"){localStorage.setItem("bcc-tafel-role",q);return q;}return "haupt"; /* 07.12. Tim: Tafel blieb als Spiegel hängen (nicht bedienbar, App ohne Verbindung) → ohne ?rolle= immer Haupttafel, gespeicherte Rolle zählt nicht mehr */}catch(e){return "haupt";}})();
 const isHaupt=()=>ROLE==="haupt";
 /* Ansicht dieses Bildschirms (Tim 19.11.): ein Turnier, aber jeder Fernseher zeigt groß die Spieler SEINES Tisches. ?tisch=2 → Tisch 2 groß, der andere Tisch klein darunter. Nach dem Final Table zeigen alle den großen Tisch. */
 let VT=(()=>{try{const q=new URLSearchParams(location.search).get("tisch");if(q==="1"||q==="2"){localStorage.setItem("bcc-tafel-tisch",q);return +q;}return +(localStorage.getItem("bcc-tafel-tisch")||1)===2?2:1;}catch(e){return 1;}})();
@@ -2200,7 +2200,7 @@ async function syncStart(){
   }catch(e){setTimeout(syncStart,10000);}
 }
 setInterval(()=>{if(isHaupt()){bc("ping",{seq,running:S.running});}else if(chanOk&&Date.now()-lastHauptAt>15000)bc("hello",{});mirrorBadge();},5000);
-function setRole(r,quiet){ROLE=r;try{localStorage.setItem("bcc-tafel-role",r);}catch(e){}document.body.classList.toggle("spiegel",r!=="haupt");
+function setRole(r,quiet){ROLE=r;try{if(!quiet)localStorage.setItem("bcc-tafel-role",r);}catch(e){}document.body.classList.toggle("spiegel",r!=="haupt");
   try{if(chan&&chanOk)chan.track({role:ROLE,kind:"tafel",at:Date.now()});}catch(e){}
   if(r==="haupt"){if(!quiet)bc("takeover",{});save();syncState(true);}else{bc("hello",{});}
   mirrorBadge();render();}
