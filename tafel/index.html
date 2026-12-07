@@ -2200,6 +2200,13 @@ async function syncStart(){
   }catch(e){setTimeout(syncStart,10000);}
 }
 setInterval(()=>{if(isHaupt()){bc("ping",{seq,running:S.running});}else if(chanOk&&Date.now()-lastHauptAt>15000)bc("hello",{});mirrorBadge();},5000);
+/* 07.12. Tim: „Das muss nen besseren Weg geben“ – Spiegel ohne lebende Haupttafel bleibt nie mehr hängen:
+   30 s kein Lebenszeichen einer Haupttafel → dieses Gerät wird selbst Haupttafel (mit letztem bekannten Stand). */
+setInterval(()=>{if(isHaupt()||Date.now()-BOOT_AT<30000||Date.now()-lastHauptAt<30000)return;setRole("haupt");toastLocal("Keine Haupttafel gefunden – diese Tafel steuert jetzt selbst.");},5000);
+/* Spiegel antippen oder Taste drücken → sofort fragen „Diese Tafel steuern?“ */
+const spiegelAsk=e=>{if(isHaupt())return;if(e&&e.target&&e.target.closest&&e.target.closest("#mAsk,#syncB"))return;if(spiegelAsk.t&&Date.now()-spiegelAsk.t<4000)return;spiegelAsk.t=Date.now();
+  ask("Diese Tafel ist gerade nur Anzeige (Spiegel). Soll sie ab jetzt die Haupttafel sein und sich bedienen lassen? Eine andere offene Tafel wird dann automatisch Spiegel.","Diese Tafel steuern",()=>setRole("haupt"));};
+document.addEventListener("pointerdown",spiegelAsk,true);document.addEventListener("keydown",e=>{if(!isHaupt()){e.preventDefault();spiegelAsk(e);}},true);
 function setRole(r,quiet){ROLE=r;try{if(!quiet)localStorage.setItem("bcc-tafel-role",r);}catch(e){}document.body.classList.toggle("spiegel",r!=="haupt");
   try{if(chan&&chanOk)chan.track({role:ROLE,kind:"tafel",at:Date.now()});}catch(e){}
   if(r==="haupt"){if(!quiet)bc("takeover",{});save();syncState(true);}else{bc("hello",{});}
