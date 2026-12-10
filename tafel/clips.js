@@ -48,6 +48,7 @@ let pvOk=false;
 /* 10.12. Fix: früher 20 versteckte Videos gleichzeitig vorgeladen -> Hostinger lieferte jeden Clip in 20-40 s, der angetippte Clip
    stand hinten in der Schlange und lud nicht. Jetzt: Clips nacheinander komplett in den Speicher laden (blob), Spieler am Tisch zuerst.
    Tippt jemand einen Clip, der noch nicht da ist, stoppt das Vorladen, damit dieser Clip die ganze Leitung bekommt. */
+const lite=src=>/^clips\/[^/]+\.mp4$/.test(src)?src.replace("clips/","clips/lite/"):src; /* 10.12.: kleine Fassung (640px, ~9 MB statt 42 MB für alle) */
 let Q=[],qBusy=null,qAbort=null,qHold=false;
 function today(){try{return (S&&S.players||[]).map(p=>String(p.name).toLowerCase());}catch(e){return [];}}
 function own(c,names){const ps=Array.isArray(c.p)?c.p:[c.p];return ps.some(x=>names.includes(String(x).toLowerCase()));}
@@ -56,7 +57,7 @@ function pump(){
   if(qBusy||qHold)return;const x=Q.shift();if(!x)return;if(x.u){pump();return;}
   qBusy=x;const ac2=("AbortController" in window)?new AbortController():null;qAbort=ac2;
   const to=setTimeout(()=>{try{ac2&&ac2.abort();}catch(e){}},120000);
-  fetch(x.src,ac2?{signal:ac2.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob();}).then(b=>{
+  fetch(x.fail?x.src:lite(x.src),ac2?{signal:ac2.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob();}).then(b=>{
     if(CL[x.c.id]===x&&b&&b.size>1000)x.u=URL.createObjectURL(b);
   }).catch(()=>{if(qHold)return;x.fail=(x.fail||0)+1;if(x.fail>=3)x.bad=1;}).finally(()=>{clearTimeout(to);qBusy=null;qAbort=null;
     if(!x.u&&!x.bad&&!qHold)Q.push(x);setTimeout(pump,x.u?50:3000);});
@@ -110,7 +111,7 @@ function play(id){
   ub.hidden=true;
   cur=x;const c=x.c;clearTimeout(hideT);
   try{pv.pause();}catch(e){}
-  const url=x.u||c.src;   // fertig geladen = sofort aus dem Speicher, sonst direkt vom Server (Vorladen pausiert)
+  const url=x.u||lite(c.src);   // fertig geladen = sofort aus dem Speicher, sonst direkt vom Server (Vorladen pausiert)
   if(!x.u)hold();
   if(pv.dataset.src!==url){pv.src=url;pv.dataset.src=url;}
   try{pv.currentTime=0;}catch(e){}
