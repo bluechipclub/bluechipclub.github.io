@@ -93,6 +93,15 @@ h1.lt{font-size:34px;font-weight:800;letter-spacing:-.02em;padding:6px 18px 4px}
 .pays div{flex:1 0 auto;min-width:68px;background:var(--card);border-radius:12px;padding:8px 10px;text-align:center}
 .pays div span{display:block;font-size:11px;color:var(--sub)}
 .pays div b{font-size:16px;color:var(--gold2);font-variant-numeric:tabular-nums}
+.zonly{display:none}body.zm .zonly{display:block}body.zm .cmode{display:none!important}
+.zph{margin:4px 16px 12px;aspect-ratio:16/9;border-radius:14px;background:#0b0b0c;border:1px solid var(--sep)}
+.znew[hidden]{display:none}.znew{margin:4px 16px 14px;padding:18px;border-radius:16px;background:var(--card);display:grid;gap:10px;text-align:center}.znew span{color:var(--sub);font-size:14px;line-height:1.4}
+#zhost{position:fixed;z-index:25;overflow:hidden;border-radius:14px;background:#000;display:none}#zhost.on{display:block}
+#zhost iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;pointer-events:none}
+#zhost.big{z-index:55;border-radius:0;left:0!important;top:0!important;width:100vw!important;height:100vh!important;background:#000}#zhost.big iframe{pointer-events:auto}
+#zhost .zx{position:absolute;right:10px;top:calc(env(safe-area-inset-top) + 10px);z-index:2;display:none;background:rgba(20,20,22,.85);color:#fff;border:1px solid rgba(255,255,255,.2);border-radius:20px;padding:8px 14px;font:600 14px system-ui}
+#zhost.big .zx{display:block}#zhost .zt{position:absolute;inset:0;z-index:1}#zhost.big .zt{display:none}
+.zchips{display:flex;flex-wrap:wrap;gap:8px;padding:4px 16px 12px}.zchips button{padding:9px 13px;border-radius:20px;border:1px solid var(--sep);background:var(--card2);color:var(--fg);font:500 14px system-ui}.zchips button.on{background:#e2b857;color:#000;border-color:#e2b857}
 .cash{margin:10px 16px 0;font-size:13px;color:#d8c48f;text-align:center}
 .pend{margin:12px 16px 0;border-radius:18px;padding:14px;background:linear-gradient(180deg,#2b2210,#16110a);border:.5px solid rgba(226,184,87,.6);animation:pin .3s var(--ease)}
 .pend b{display:block;font-size:16px;color:var(--gold2);margin-bottom:10px;line-height:1.35}
@@ -314,6 +323,7 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 <!-- =============== 1 ÜBERSICHT =============== -->
 <section class="page on" id="p0">
   <h1 class="lt">Übersicht</h1>
+  <div class="zonly"><div class="zph" id="zph0"></div><div class="znew" id="znew0" hidden><b>Noch kein Turnier</b><span>Turnier hier am Handy eröffnen. Die Tafel läuft dann im Handy mit, der Fernseher zeigt nur an.</span><button class="btn pri press" id="zNewB0">＋ Neues Turnier eröffnen</button></div></div>
   <div class="hero" id="hero">
     <div class="lv" id="lvl">–</div>
     <div class="ck p" id="clk">--:--</div>
@@ -352,6 +362,7 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 <!-- =============== 3 MANAGEMENT =============== -->
 <section class="page" id="p2">
   <h1 class="lt">Management</h1>
+  <div class="zonly"><div class="zph" id="zph2"></div></div>
   <!-- Tim 20.11.: die zwei Knöpfe für den Abend groß ganz oben, alles andere kleiner darunter -->
   <div class="live-only big2">
     <button class="press ko" id="qOut"><i>✕</i><span>Knockout<small>Wer ist raus, wer hat ihn rausgeworfen</small></span></button>
@@ -412,6 +423,12 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
   <div class="grp">
     <button class="cell press" data-c='{"op":"bvid","play":1}'><span class="ic c-purple">▶</span><span class="tx">Erklärvideo abspielen<small>Bounty-Modus · auf der Haupttafel, mit Ton</small></span></button>
   </div>
+  <div class="sec zonly">Turnier &amp; Fernseher</div>
+  <div class="grp zonly">
+    <button class="cell press" id="zNewB"><span class="ic c-green">＋</span><span class="tx">Neues Turnier eröffnen<small>Titel, Stack, Level, Spieler · Fernseher springt automatisch mit</small></span><span class="chev">›</span></button>
+    <button class="cell press" id="zTvB"><span class="ic c-blue">📺</span><span class="tx">Fernseher verbinden<small>Adresse für Laptop, iPad oder TV</small></span><span class="chev">›</span></button>
+    <button class="cell press" id="zBigB"><span class="ic c-gold">⤢</span><span class="tx">Tafel groß am Handy<small>Die echte Tafel, auch zum Antippen</small></span><span class="chev">›</span></button>
+  </div>
   <div class="sec">Ende</div>
   <div class="grp">
     <button class="cell press" data-c='{"op":"export"}'><span class="ic c-grey">⬇</span><span class="tx">Export an der Haupttafel</span></button>
@@ -456,7 +473,12 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 /* Blue Chip Fernbedienung v2 (19.11.2026): iPhone-Stil, 5 Bereiche unten. Spricht mit der Haupttafel über Supabase Realtime, Fallback ntfy.
    VORSCHAU: Kanal/Topic der Vorschau-Tafel (vorschau.html). Beim finalen Update PREVIEW=false. */
 const PREVIEW=false;
-const KEY=PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07";
+/* 10.12. Tim: ZENTRALE-Modus – die Tafel läuft im Handy mit (unsichtbar eingebettet), jeder Knopf wirkt sofort hier, der Fernseher ist nur Anzeige.
+   Einschalten mit app.html?z=1 (merkt sich das Handy), ausschalten mit ?z=0. */
+const ZM=(()=>{try{const q=new URLSearchParams(location.search).get("z");if(q==="1")localStorage.setItem("bcc-z-on","1");if(q==="0")localStorage.setItem("bcc-z-on","0");return localStorage.getItem("bcc-z-on")==="1";}catch(e){return false;}})();
+const ZT=ZM?(()=>{try{const t=localStorage.getItem("bcc-z-cur")||"";return /^z-[a-z0-9-]{4,60}$/.test(t)?t:"";}catch(e){return "";}})():"";
+let ZC={ok:false,others:0};
+const KEY=ZM?"bcc-"+(ZT||"z-keins"):PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07";
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 const SYNC_CH="tafel-"+KEY.replace(/[^a-z0-9-]/gi,"");
 const RELAY="https://ntfy.sh/",TOPIC=PREVIEW?"bcc-8db9b61c4d84441f-vs":"bcc-8db9b61c4d84441f";
@@ -484,6 +506,7 @@ $("who").onclick=()=>sheet("Angemeldet als "+USER.name,"Jeder Befehl von diesem 
 setWho();if(!USER)showLogin();
 function send(c,label){
   if(ARCH)return archOp(c,label);
+  if(ZM)return zSend(c,label);
   if(soloOn()&&/^(play|pause|next|prev|time|level)$/.test(c.op)){soloCtl(c.op==="time"&&c.set!=null?{op:"settime",sec:c.set}:c.op==="pause"?{op:"play"}:c);toast((label||"")+" · Handy-Uhr");return;}
   if(!USER){showLogin();return;}
   c=Object.assign({},c,{_id:DEV+"-"+(++NC)+"-"+Date.now(),_u:USER.label,_l:label||""});
@@ -548,7 +571,7 @@ const T0=Date.now();
 const SOLO_LV=[{sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}];
 const SOLO_MIN=22,SOLO_RE=8,SOLO_K="bcc-app-solo-"+KEY;
 let SOLO=(()=>{try{return JSON.parse(localStorage.getItem(SOLO_K)||"null");}catch(e){return null;}})()||{on:false,i:0,running:false,endAt:null,left:null};
-const soloOn=()=>!!SOLO.on&&!ARCH;
+const soloOn=()=>!!SOLO.on&&!ARCH&&!ZM;
 const soloSave=()=>{try{localStorage.setItem(SOLO_K,JSON.stringify(SOLO));}catch(e){}};
 const lvNum=(L,i)=>L.slice(0,i+1).filter(l=>!l.brk).length;
 const sDur=i=>{const L=SOLO_LV[i];return L?(L.brk?L.brk:SOLO_MIN)*60:0;};
@@ -592,11 +615,11 @@ setInterval(()=>{if((soloOn()&&SOLO.running)||(S&&S.running))wake();},15000);
 function cmode(){$("cmT").classList.toggle("on",!soloOn());$("cmH").classList.toggle("on",soloOn());}
 function leftNow(){if(!S)return 0;if(S.running&&S.endAt)return Math.max(0,(S.endAt-(Date.now()+OFF))/1000);return S.left==null?(D?D.dur:0):S.left;}
 function tick(){
-  const fresh=chanOk&&Date.now()-lastAt<20000,d=$("conn");d.className="conn"+(fresh?" on":"");
-  d.querySelector("span").textContent=!chanOk?"offline":fresh?"verbunden":"warte auf Tafel";
+  const fresh=ZM?!!S:chanOk&&Date.now()-lastAt<20000,d=$("conn");d.className="conn"+(fresh?" on":"");
+  d.querySelector("span").textContent=ZM?(!ZT?"kein Turnier":!ZC.ok?"offline · läuft hier":ZC.others?"TV verbunden":"kein TV"):!chanOk?"offline":fresh?"verbunden":"warte auf Tafel";
   heroExtra();
   if(soloOn()){soloRender();return;}
-  if(!S){if(Date.now()-T0>8000)$("nx").textContent="Keine Tafel verbunden. Unten „Uhr nur am Handy“ antippen.";return;}
+  if(!S){if(ZM){$("nx").textContent=ZT?"Tafel startet …":"";return;}if(Date.now()-T0>8000)$("nx").textContent="Keine Tafel verbunden. Unten „Uhr nur am Handy“ antippen.";return;}
   const t=mmss(leftNow());$("clk").textContent=t;$("mclk").textContent=t;$("clk").className="ck"+(S.running?"":" p");
 }
 setInterval(tick,500);
@@ -720,7 +743,7 @@ function nameSheet(title,text,val,okLabel,fn){const W=document.createElement("di
 function addFlow(n){n=(n||"").trim();if(!n){nameSheet("Nachmelden","Name des neuen Spielers","","Weiter",addFlow);return;}
   sheet(n+" nachmelden","Buy-in "+(S?fmt(S.buyin):"")+" P · Bargeldregel: bar an der Kasse",payButtons((v,to)=>send({op:"add",name:n,paid:v,to},n+" dazu ("+PAYL(v,to)+")")));}
 /* Knopf ohne Verbindung zur Haupttafel: sagen, warum nichts passiert (Tim 20.11. „ich kann nichts anklicken“) */
-const noS=()=>{if(S)return false;toast("Noch keine Verbindung zur Haupttafel. Ist die Tafel am Laptop offen?",3500,"bad");return true;};
+const noS=()=>{if(S)return false;if(ZM){toast(ZT?"Tafel lädt noch …":"Erst ein Turnier eröffnen (Übersicht oben)",3000,"bad");if(!ZT)zNewSheet();return true;}toast("Noch keine Verbindung zur Haupttafel. Ist die Tafel am Laptop offen?",3500,"bad");return true;};
 const tblSub=p=>D.two?(pinfo(p.name).t===2?"Tisch 2":"Groß"):"";
 
 /* ---------- Management ---------- */
@@ -1053,9 +1076,75 @@ async function connect(){
         if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){chanOk=false;clearTimeout(connect.t);connect.t=setTimeout(connect,4000);}tick();});
   }catch(e){setTimeout(connect,8000);}
 }
-function hello(){if(chan&&chanOk)try{chan.send({type:"broadcast",event:"hello",payload:{from:DEV,role:"app"}});}catch(e){}}
-connect();
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!chanOk)connect();else hello();}});
+function hello(){if(ZM)return;if(chan&&chanOk)try{chan.send({type:"broadcast",event:"hello",payload:{from:DEV,role:"app"}});}catch(e){}}
+if(!ZM){connect();
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!chanOk)connect();else hello();}});}
+
+/* ---------- ZENTRALE (10.12., Tim): Tafel läuft im Handy, Fernseher nur Anzeige ---------- */
+const ZE=()=>{try{return $("zfr").contentWindow.zApi||null;}catch(e){return null;}};
+window.zEngineState=(st,conn)=>{if(conn)ZC=conn;apply({S:st,now:Date.now()});};
+function zSend(c,label){if(!USER){showLogin();return;}const E=ZE();if(!E){if(!ZT){zNewSheet();return;}toast("Tafel lädt noch, gleich nochmal",2500,"bad");return;}
+  try{E.run(Object.assign({},c,{_u:USER.label,_l:label||""}));buzz(15);toast("✓ "+(label||"erledigt"),1400,"ok");}catch(e){toast("Fehler: "+e.message,3500,"bad");}}
+let zBig=false;
+function zPos(){const H=$("zhost");if(H){const F=$("zfr");
+  if(zBig){H.classList.add("on","big");H.style.clipPath="";const W=innerWidth,Hh=innerHeight;
+    if(Hh>W){const sc=Math.min(Hh/1280,W/720);F.style.transform="translate("+((W+720*sc)/2)+"px,"+((Hh-1280*sc)/2)+"px) rotate(90deg) scale("+sc+")";}
+    else{const sc=Math.min(W/1280,Hh/720);F.style.transform="translate("+((W-1280*sc)/2)+"px,"+((Hh-720*sc)/2)+"px) scale("+sc+")";}}
+  else{H.classList.remove("big");const ph=document.querySelector(".page.on .zph");
+    if(!ph||!ph.offsetParent){H.classList.remove("on");}
+    else{const r=ph.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight||!r.width)H.classList.remove("on");
+      else{H.classList.add("on");H.style.left=r.left+"px";H.style.top=r.top+"px";H.style.width=r.width+"px";H.style.height=r.height+"px";F.style.transform="scale("+(r.width/1280)+")";}}}}
+  requestAnimationFrame(zPos);}
+function zBigSet(on){zBig=!!on;buzz(10);if(on)wake();}
+/* Neues Turnier am Handy eröffnen */
+const ZPL=["Tim","Niklas","Manu","Nico","Magg","Kevin","Jonny","Zeno","Philipp","P. Diddy","Dede","Domi C","Oli","Benno","Chris","Jan","Tobi","Max","Felix","Schröder","Severin","Esbi","Pasi","Timo"];
+const ZBL=[[100,200],[200,300],[200,400],[300,600],[400,800],[500,1000],[600,1200],[1000,2000],[1500,3000],[2000,4000],[2500,5000],[3000,6000],[4000,8000],[5000,10000],[6000,12000],[8000,16000],[10000,20000],[15000,30000],[20000,40000]];
+function zLevels(ante,p1,re,pm){const out=[];ZBL.forEach(([sb,bb],k)=>{const n=k+1;out.push(ante>0&&n>=ante?{sb,bb,ante:bb}:{sb,bb});
+  if(n===p1)out.push({brk:pm,note:re&&n<re?"Pause · Rebuys an der Kasse":"Pause"});if(re&&n===re&&n!==p1)out.push({brk:pm,note:"Rebuys vorbei, 100er hochtauschen"});});return out;}
+function zParse(t){const out=[];for(const raw of String(t).split("\n")){const x=raw.trim();if(!x)continue;let m=x.match(/^pause\s+(\d+)\s*(.*)$/i);if(m){out.push({brk:+m[1],note:m[2]||"Pause"});continue;}
+  m=x.match(/^(\d+)\s*\/\s*(\d+)(?:\s*\/\s*(\d+))?$/);if(m){out.push(m[3]?{sb:+m[1],bb:+m[2],ante:+m[3]}:{sb:+m[1],bb:+m[2]});continue;}throw new Error("Blinds-Zeile nicht verstanden: „"+x+"“");}
+  if(!out.some(l=>!l.brk))throw new Error("Mindestens ein Level nötig");return out;}
+const zList=()=>{try{return JSON.parse(localStorage.getItem("bcc-z-list")||"[]");}catch(e){return [];}};
+let zDraft=null;
+function zNewSheet(){const d=zDraft||(zDraft={title:["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"][new Date().getDay()]+" Classic",stack:25000,min:25,eb:0,ante:3,p1:5,re:8,pm:10,pot:15,fee:5,rebuy:15,pl:["Tim"],more:"",bl:null,blEdit:false});
+  if(!d.bl)d.bl=levelsText(zLevels(d.ante,d.p1,d.re,d.pm));
+  const W=document.createElement("div");const f=(id,lab,v,t,cls)=>'<label class="'+(cls||"")+'">'+lab+'<input id="'+id+'" '+(t==="n"?'type="number" inputmode="numeric"':'')+' value="'+esc(v==null?"":v)+'"></label>';
+  const old=zList().filter(x=>x.t!==ZT).slice(-4).reverse();
+  W.innerHTML='<div class="grp" style="margin:10px 0 0"><div class="fg">'+f("zTitle","Turniername",d.title,"","full")+f("zStack","Startstack",d.stack,"n")+f("zMin","Minuten pro Level",d.min,"n")
+    +f("zAnte","BB-Ante ab Level",d.ante,"n")+f("zP1","Pause nach Level",d.p1,"n")+f("zRe","Rebuys bis Ende Level",d.re,"n")+f("zPm","Pause Minuten",d.pm,"n")
+    +f("zPot","Pot pro Entry (P)",d.pot,"n")+f("zFee","Anwesenheit an Tim (P)",d.fee,"n")+f("zRb","Rebuy (P)",d.rebuy,"n")+f("zEb","Early Bird Chips",d.eb,"n")
+    +'<label class="full">Blinds (eine Zeile pro Level: klein/groß/Ante, Pause als „Pause 10“)<textarea id="zBl" spellcheck="false" style="min-height:120px">'+esc(d.bl)+'</textarea></label></div></div>'
+    +'<div class="sec">Spieler antippen</div><div class="zchips" id="zCh"></div><div class="row2"><input id="zMore" placeholder="Weitere Namen, mit Komma" value="'+esc(d.more)+'"></div>'
+    +'<p class="note" style="padding:8px 16px">Tim sitzt immer auf dem Dealerplatz. Plätze werden auf der Tafel ausgelost. Alles lässt sich später unter Einstellungen ändern.</p>'
+    +(old.length?'<div class="sec">Zurück zu einem Turnier</div><div class="grp" id="zOld"></div>':'');
+  const ch=W.querySelector("#zCh");ZPL.forEach(n=>{const b=document.createElement("button");b.type="button";b.textContent=n;b.className=d.pl.includes(n)?"on":"";b.onclick=()=>{buzz(6);if(n==="Tim")return;const i=d.pl.indexOf(n);if(i<0)d.pl.push(n);else d.pl.splice(i,1);b.className=d.pl.includes(n)?"on":"";};ch.appendChild(b);});
+  const g=id=>W.querySelector("#"+id),num=id=>{const v=g(id).value.trim();return v===""?0:+v;};
+  const regen=()=>{if(d.blEdit)return;g("zBl").value=levelsText(zLevels(num("zAnte"),num("zP1"),num("zRe"),num("zPm")||10));};
+  ["zAnte","zP1","zRe","zPm"].forEach(id=>g(id).addEventListener("input",regen));g("zBl").addEventListener("input",()=>{d.blEdit=true;});
+  const keep=()=>{Object.assign(d,{title:g("zTitle").value.trim(),stack:num("zStack"),min:num("zMin"),ante:num("zAnte"),p1:num("zP1"),re:num("zRe"),pm:num("zPm")||10,pot:num("zPot"),fee:num("zFee"),rebuy:num("zRb"),eb:num("zEb"),bl:g("zBl").value,more:g("zMore").value});};
+  W.addEventListener("input",keep);
+  if(old.length){const O=W.querySelector("#zOld");old.forEach(x=>{const b=document.createElement("button");b.className="cell press";b.innerHTML='<span class="tx">'+esc(x.title||"Turnier")+'<small>'+new Date(x.at).toLocaleString("de-DE",{dateStyle:"short",timeStyle:"short"})+'</small></span><span class="chev">›</span>';b.onclick=()=>{try{localStorage.setItem("bcc-z-cur",x.t);}catch(e){}location.reload();};O.appendChild(b);});}
+  sheet("Neues Turnier","Läuft ab sofort hier am Handy. Der Fernseher springt automatisch mit.",[["Turnier eröffnen","pri",()=>{keep();zCreate();}]],W);}
+function zCreate(){const d=zDraft;let lv;try{lv=zParse(d.bl);}catch(e){toast(e.message,4000,"bad");setTimeout(zNewSheet,300);return;}
+  const more=String(d.more||"").split(/[,;\n]/).map(x=>x.trim()).filter(Boolean),names=[];d.pl.concat(more).forEach(n=>{if(!names.some(x=>lc(x)===lc(n)))names.push(n);});
+  const rest=names.filter(n=>lc(n)!=="tim");for(let i=rest.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rest[i],rest[j]]=[rest[j],rest[i]];}
+  /* Tim: Manu bevorzugt Platz 1 (links von Tim) */const mi=rest.findIndex(n=>lc(n)==="manu");if(mi>0)rest.unshift(rest.splice(mi,1)[0]);
+  if(!d.title){toast("Bitte einen Turniernamen",3000,"bad");setTimeout(zNewSheet,300);return;}if(rest.length<1){toast("Mindestens einen Spieler außer Tim antippen",3000,"bad");setTimeout(zNewSheet,300);return;}
+  const ante=d.ante,cfg={title:d.title,sub:"Blue Chip Club · "+fmt(d.stack)+" Chips · "+d.min+"-Minuten-Level"+(ante>0?" · BB-Ante ab Level "+ante:""),stack:d.stack||25000,min:d.min||25,levels:lv,reLvl:d.re||null,
+    buyin:(d.pot||0)+(d.fee||0),fee:d.fee||0,rebuy:d.rebuy||0,feeRe:0,eb:d.eb||0,players:rest.concat("Tim"),bank:"Tim"};
+  const t="z-"+new Date().toISOString().slice(0,10).replace(/-/g,"")+"-"+Math.random().toString(36).slice(2,6);
+  try{localStorage.setItem("bcc-"+t+"-cfg",JSON.stringify(cfg));const L=zList();L.push({t,title:cfg.title,at:Date.now()});localStorage.setItem("bcc-z-list",JSON.stringify(L.slice(-20)));localStorage.setItem("bcc-z-cur",t);}catch(e){toast("Speichern ging nicht: "+e.message,4000,"bad");return;}
+  zDraft=null;toast("Turnier eröffnet",1500,"ok");setTimeout(()=>location.reload(),400);}
+function zTvSheet(){const base=location.origin+location.pathname.replace(/app\.html$/,""),a=base+"anzeige.html",b=base+"?t="+ZT+"&tv=1";const W=document.createElement("div");
+  W.innerHTML='<div class="grp" style="margin:10px 0 0;padding:14px 16px;display:grid;gap:8px"><b>Am Fernseher, Laptop oder iPad öffnen:</b><code style="word-break:break-all;color:#e2b857">'+esc(a)+'</code><span style="color:var(--sub);font-size:13px">Springt immer automatisch auf das Turnier, das hier läuft. Einmal öffnen reicht, auch für die nächsten Turniere.</span></div>'
+   +'<div class="grp" style="margin:10px 0 0;padding:14px 16px;display:grid;gap:8px"><b>Direkt dieses Turnier:</b><code style="word-break:break-all;color:var(--sub)">'+esc(b)+'</code><span style="color:var(--sub);font-size:13px">Für den zweiten Tisch „&amp;tisch=2“ anhängen.</span></div>';
+  const cp=u=>{try{navigator.clipboard.writeText(u);toast("Link kopiert",1500,"ok");}catch(e){toast(u,5000);}};
+  sheet("Fernseher verbinden","Der Fernseher zeigt nur an. Bedient wird hier am Handy (oder direkt an der Tafel, beides geht).",[["Link kopieren","pri",()=>cp(a)],["Direkt-Link kopieren","",()=>cp(b)]],W);}
+if(ZM){document.body.classList.add("zm");
+  $("zNewB").onclick=()=>zNewSheet();$("zNewB0").onclick=()=>zNewSheet();$("zTvB").onclick=()=>{if(!ZT)return zNewSheet();zTvSheet();};$("zBigB").onclick=()=>{if(!ZT)return zNewSheet();zBigSet(true);};
+  if(ZT){document.body.insertAdjacentHTML("beforeend",'<div id="zhost"><iframe id="zfr" title="Tafel" allow="fullscreen; screen-wake-lock"></iframe><div class="zt" id="zt"></div><button class="zx" id="zx" type="button">✕ Klein</button></div>');
+    $("zfr").src="index.html?t="+encodeURIComponent(ZT)+"&embed=1";$("zt").onclick=()=>zBigSet(true);$("zx").onclick=()=>zBigSet(false);requestAnimationFrame(zPos);}
+  else{$("znew0").hidden=false;$("zph0").hidden=true;}}
 if("serviceWorker" in navigator)navigator.serviceWorker.register("app-sw.js",{scope:"./app"}).catch(()=>{});
 $("cmH").onclick=()=>{if(SOLO.on)return;const go=()=>{SOLO.on=true;if(S&&S.levels&&!SOLO.running&&SOLO.left==null){/* Stand der Tafel übernehmen, falls eine verbunden ist */SOLO.i=Math.min(S.i||0,SOLO_LV.length-1);SOLO.left=leftNow();if(S.running){SOLO.running=true;SOLO.endAt=Date.now()+SOLO.left*1000;}}soloSave();cmode();soloRender();buzz(15);toast("Handy-Uhr an. Start, Level und Zeit laufen jetzt nur hier.",3500,"ok");};
   sheet("Uhr nur am Handy?","Level, Zeit, Blinds und Pause laufen dann komplett auf diesem Handy, auch ohne Laptop oder iPad. Knockouts, Rebuys und Kasse brauchen weiter eine offene Tafel.",[["Ja, Handy-Uhr","pri",go]]);};

@@ -625,9 +625,17 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 "use strict";
 /* VORSCHAU (19.11.): eigener Speicher und eigener Kanal, damit nichts mit der Live-Tafel durcheinanderkommt. Beim finalen Update KEY/TOPIC auf die Live-Werte setzen. */
 const PREVIEW=false;
-const KEY=PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07"; /* 07.12. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fr-2026-12-04) · 04.12. Friday Night Classic: frischer Speicher (Wednesday-Stand bleibt unter bcc-tafel-wd-2026-12-02) · 02.12. Wednesday Deep Stack: frischer Speicher (Thursday-Stand bleibt unter bcc-tafel-td-2026-11-26) ·  26.11. Thursday Deep Stack Turbo: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-11-23 im App-Archiv) · 23.11. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fc-2026-11-20 im App-Archiv) */
+/* 10.12. Tim: ZENTRALE-Modus (?t=z-…). Das Handy ist die Zentrale: die Tafel läuft im Handy mit (eingebettet, ?embed=1), jedes Gerät rechnet selbst,
+   Abgleich über eine Versionsnummer (S.rev). Ohne ?t= läuft alles wie bisher (Haupttafel/Spiegel). */
+const ZQ=new URLSearchParams(location.search),ZKEY=(ZQ.get("t")||"").toLowerCase(),MODE2=/^z-[a-z0-9-]{4,60}$/.test(ZKEY),EMBED=MODE2&&ZQ.get("embed")==="1";
+if(EMBED){document.documentElement.classList.add("embed");
+  /* im Handy stumm: Ton und Clips laufen nur auf dem Fernseher */
+  try{const pl0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;this.volume=0;return pl0.call(this);};
+    const A0=window.AudioContext||window.webkitAudioContext;if(A0){const F=function(){const c=new A0();try{c.suspend();}catch(e){}c.resume=()=>Promise.resolve();return c;};window.AudioContext=F;window.webkitAudioContext=F;}}catch(e){}
+  document.head.insertAdjacentHTML("beforeend","<style>.embed #snd,.embed #inTap{display:none!important}</style>");}
+const KEY=MODE2?"bcc-"+ZKEY:PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07"; /* 07.12. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fr-2026-12-04) · 04.12. Friday Night Classic: frischer Speicher (Wednesday-Stand bleibt unter bcc-tafel-wd-2026-12-02) · 02.12. Wednesday Deep Stack: frischer Speicher (Thursday-Stand bleibt unter bcc-tafel-td-2026-11-26) ·  26.11. Thursday Deep Stack Turbo: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-11-23 im App-Archiv) · 23.11. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fc-2026-11-20 im App-Archiv) */
 /* Rolle dieses Geräts: "haupt" = Haupttafel (rechnet, speichert, führt Befehle aus) · "spiegel" = zeigt nur an, was die Haupttafel schickt */
-let ROLE=(()=>{try{const q=new URLSearchParams(location.search).get("rolle");if(q==="haupt"||q==="spiegel"){localStorage.setItem("bcc-tafel-role",q);return q;}return "haupt"; /* 07.12. Tim: Tafel blieb als Spiegel hängen (nicht bedienbar, App ohne Verbindung) → ohne ?rolle= immer Haupttafel, gespeicherte Rolle zählt nicht mehr */}catch(e){return "haupt";}})();
+let ROLE=MODE2?"haupt":(()=>{try{const q=new URLSearchParams(location.search).get("rolle");if(q==="haupt"||q==="spiegel"){localStorage.setItem("bcc-tafel-role",q);return q;}return "haupt"; /* 07.12. Tim: Tafel blieb als Spiegel hängen (nicht bedienbar, App ohne Verbindung) → ohne ?rolle= immer Haupttafel, gespeicherte Rolle zählt nicht mehr */}catch(e){return "haupt";}})();
 const isHaupt=()=>ROLE==="haupt";
 /* Ansicht dieses Bildschirms (Tim 19.11.): ein Turnier, aber jeder Fernseher zeigt groß die Spieler SEINES Tisches. ?tisch=2 → Tisch 2 groß, der andere Tisch klein darunter. Nach dem Final Table zeigen alle den großen Tisch. */
 let VT=(()=>{try{const q=new URLSearchParams(location.search).get("tisch");if(q==="1"||q==="2"){localStorage.setItem("bcc-tafel-tisch",q);return +q;}return +(localStorage.getItem("bcc-tafel-tisch")||1)===2?2:1;}catch(e){return 1;}})();
@@ -671,6 +679,15 @@ let S=fresh();
 let HAD_LOCAL=false;
 try{const s=JSON.parse(localStorage.getItem(KEY)||"null");if(s&&s.v===1){S=Object.assign(fresh(),s);HAD_LOCAL=true;if(!S.fee20){S.fee20=1;if(S.buyin===25&&S.fee===5){S.buyin=20;S.fee=0;}}if(!S.fc20k){S.fc20k=1;if(!S.started){S.levels=DEFAULT_LEVELS.map(l=>Object.assign({},l));S.stack=20000;S.reLvl=8;S.sub=String(S.sub||"").replace("25.000","20.000");}}if(!S.brk5){S.brk5=1;if(!S.started){S.levels=DEFAULT_LEVELS.map(l=>Object.assign({},l));}}if(!S.pko20){S.pko20=1;if(!S.started&&!S.bounty){S.bounty=10;S.mystery=0;}}}}catch(e){}
 if(!AUTO_GAMES){S.games=[];}
+/* ZENTRALE: neues Turnier kommt als Vorgabe vom Handy (localStorage KEY-cfg). Ein Gerät ohne Stand (z. B. Fernseher) wartet auf den Stand der anderen (S.rev=0). */
+function zFromCfg(c){const names=(c.players||[]).map(x=>String(x).trim()).filter(Boolean),min=+c.min||25;
+  const o=Object.assign(fresh(),{title:c.title||"Turnier",sub:c.sub||"",stack:+c.stack||25000,min1:min,min:min,minLate:+c.minLate||min,levels:(c.levels&&c.levels.length?c.levels:DEFAULT_LEVELS).map(l=>Object.assign({},l)),
+    reLvl:c.reLvl==null||c.reLvl===""?null:+c.reLvl,maxRe:null,buyin:c.buyin==null?20:+c.buyin,fee:c.fee==null?5:+c.fee,rebuy:c.rebuy==null?15:+c.rebuy,feeRe:+c.feeRe||0,eb:+c.eb||0,
+    bounty:+c.bounty||0,bank:c.bank||"Tim",champ:c.champ||"",cash:c.cash||"Buy-in und Rebuys bar an der Kasse",zt:ZKEY,zcfg:1,rev:1,revBy:"cfg",
+    players:names.map(n=>({name:n,entries:[{t:null,lvl:0,paid:"bar"}],out:null})),syncSeen:names.slice(),dealer:Math.max(0,names.length-1)});
+  return o;}
+if(MODE2&&!HAD_LOCAL){let c=null;try{c=JSON.parse(localStorage.getItem(KEY+"-cfg")||"null");}catch(e){}
+  if(c){S=zFromCfg(c);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}else{S.rev=0;S.revBy="";S.zt=ZKEY;}}
 /* 12.11.: Rebuy kostet heute 15 P (nicht 25) */
 /* 22.11. Monday Classic: Entry 15 P in den Pot (+5 P Anwesenheit separat an Tim, nie im Pot), jeder Rebuy 15 P, unbegrenzt bis Ende Level 8, kein Bounty */
 function fixRebuy(){let ch=false;if(!S.rb15){if(S.rebuy===25)S.rebuy=15;S.rb15=1;ch=true;}if(!S.mc15){S.mc15=1;ch=true;if(!S.started){S.buyin=20;S.fee=5;S.rebuy=15;S.feeRe=0;S.maxRe=null;S.reLvl=8;S.bounty=0;S.mystery=0;S.bchips=0;S.title="Monday Classic";}}return ch;}
@@ -678,7 +695,8 @@ const LOCAL_AT=S.savedAt||0; /* when this device last saved, before this page lo
 if(fixRebuy()){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
 let LEVELS=S.levels;
-const save=()=>{if(!isHaupt())return;S.savedAt=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof pushState==="function")pushState();if(typeof pushBackup==="function")pushBackup();if(typeof syncState==="function")syncState();};
+let ZAUTO=false; /* ZENTRALE: automatischer Levelwechsel rechnet jedes Gerät selbst, ohne neue Version */
+const save=()=>{if(!isHaupt())return;S.savedAt=Date.now();if(MODE2&&!ZAUTO&&S.rev!==0)zBump();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(typeof pushState==="function")pushState();if(typeof pushBackup==="function")pushBackup();if(typeof syncState==="function")syncState();};
 function log(type,data){S.log.push(Object.assign({t:new Date().toISOString(),lvl:playNum(S.i),type},data||{}));if(S.log.length>2000)S.log.shift();}
 
 const playNum=i=>LEVELS.slice(0,i+1).filter(l=>!l.brk).length;
@@ -773,7 +791,7 @@ function pickPre(a){S.pre=null;if(SIMPLE||!CUR.pre||!a.some(p=>/^tim$/i.test(Str
 const NOT_AT_TABLE=[]; /* 20.11.: war ["jan"] (altes Turnier) und hat Jan beim Neuladen der Tafel gelöscht. Leer lassen. */
 function dropNotAtTable(){const n=S.players.length;S.players=S.players.filter(p=>!NOT_AT_TABLE.includes(String(p.name).trim().toLowerCase()));if(S.players.length!==n){if(S.dealer>=S.players.length)S.dealer=0;S.pre=null;return true;}return false;}
 /* Nie leere Namensschilder ohne Figuren: wurde für genau diese Spieler noch nicht ausgelost, wird einmal automatisch ausgelost. */
-function autoSeat(){try{if(SIMPLE||!T10||!T10.pre||!T10.lib)return;const n=S.players.length,tim=S.players.some(p=>/^tim$/i.test(String(p.name).trim()));if(n<2||n>T10.seats.length+1||!tim||S.players.some(p=>p.out))return;
+function autoSeat(){try{if(MODE2&&(!S.rev||(!EMBED&&zOthers()>0)))return;if(SIMPLE||!T10||!T10.pre||!T10.lib)return;const n=S.players.length,tim=S.players.some(p=>/^tim$/i.test(String(p.name).trim()));if(n<2||n>T10.seats.length+1||!tim||S.players.some(p=>p.out))return;
   const key=a=>a.map(x=>String(x).toLowerCase()).sort().join(),cur=key(S.players.map(p=>p.name));
   pickCfg();if(CUR===T10&&preFor())return;
   if(CUR===T10&&!S.fix&&!S.started&&fixFor(S.players).length){drawSeats();return;}
@@ -1084,7 +1102,7 @@ function advance(){
 function tick(){
   const d=new Date();$("now").textContent=d.toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
   if(S.running&&S.endAt){
-    let guard=0;if(isHaupt())while(S.running&&Date.now()>=S.endAt&&guard++<40)advance();
+    let guard=0;if(isHaupt()){ZAUTO=MODE2;try{while(S.running&&Date.now()>=S.endAt&&guard++<40)advance();}finally{ZAUTO=false;}}
     const s=Math.ceil(leftNow());
     if(s!==lastSec){
       if(lastSec!==null){if(s===60&&LEVEL_SOUND)minuteBeep();if(s<=10&&s>=1)countdown(s);}
@@ -1795,7 +1813,7 @@ function stateSnap(){
     tb:{two:twoT(),mt:!!S.mt,n1:atTbl(1).length,n2:atTbl(2).length,d1:(S.mt?(dealerOf(1)||{}).name:dealerName())||"",d2:(twoT()&&dealerOf(2)||{}).name||"",pend:S.pend||null,ft:!!S.ft}};
 }
 // ntfy.sh limits messages per network: state goes out at most every 10 s
-function pushState(){if(pushState.t)return;const w=Math.max(800,10000-(Date.now()-(pushState.last||0)));pushState.t=setTimeout(()=>{pushState.t=null;pushState.last=Date.now();fetch(RELAY+TOPIC+"-state",{method:"POST",body:JSON.stringify(stateSnap())}).catch(()=>{});},w);}
+function pushState(){if(MODE2||pushState.t)return;const w=Math.max(800,10000-(Date.now()-(pushState.last||0)));pushState.t=setTimeout(()=>{pushState.t=null;pushState.last=Date.now();fetch(RELAY+TOPIC+"-state",{method:"POST",body:JSON.stringify(stateSnap())}).catch(()=>{});},w);}
 let es=null,remoteOk=false;
 function openRemote(){
   try{if(es)es.close();}catch(e){}
@@ -1812,7 +1830,7 @@ function openRemote(){
   };
   es.onerror=()=>{remoteOk=false;};
 }
-openRemote();setInterval(()=>{if(es&&es.readyState===2)openRemote();},10000);
+if(!MODE2){openRemote();setInterval(()=>{if(es&&es.readyState===2)openRemote();},10000);}
 
 /* ---------- cloud backup: the whole state (seats, dealer, rebuys, places, clock, settings) ----------
    Every change is mirrored to ntfy.sh (big bodies become an attachment). A device without local state
@@ -1833,6 +1851,7 @@ const hm=t=>new Date(t).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-dig
 function bkInfo(){const e=$("sCloudInfo");if(e)e.textContent=bkLast?"Letzte Cloud-Sicherung: "+hm(bkLast)+" Uhr":"Noch keine Cloud-Sicherung in dieser Sitzung";}
 (async()=>{
   /* load the cloud state if this device has none, or if the cloud one is newer (switching devices back and forth) */
+  if(MODE2)return;
   try{const b=isHaupt()?await fetchBackup():null;if(b&&(!HAD_LOCAL||(b.S.savedAt||0)>LOCAL_AT+3000)){applyBackup(b);toast("Gespeicherter Stand von "+hm(b.at)+" Uhr geladen");}}catch(e){}
   bkReady=true;pushBackup();
 })();
@@ -2002,7 +2021,7 @@ $("bLobby").onclick=lobbyShow;
 /* ---------- players = sign-ups on the website (manual list + Google-Sheet sign-ups), until the first hand ----------
    first sync replaces the default list; later syncs only add NEW names, so players Tim removes by hand stay removed */
 async function syncSignups(){
-  if(S.started||!isHaupt())return;const L=await ligaLoad();if(!L||S.started)return;const n=L.settings.next;if(!n||!n.title)return;
+  if(MODE2||S.started||!isHaupt())return;const L=await ligaLoad();if(!L||S.started)return;const n=L.settings.next;if(!n||!n.title)return;
   let names=NAMES.concat(n.signups||[]).map(x=>String(typeof x==="string"?x:x.name||"").trim()); /* 23.11.: feste Liste (NAMES) bleibt immer drin, auch wenn die Google-Tabelle nicht antwortet */
   if(L.settings.api){try{const j=await (await fetch(L.settings.api+"?event="+encodeURIComponent(n.event||n.title),{credentials:"omit"})).json();if(j.ok)(j.signups||[]).forEach(x=>names.push(String(x.name||"").trim()));}catch(e){/* Google-Tabelle nicht erreichbar: mit den Zusagen von der Website weitermachen */}}
   const DISP={"niklas":"Niklas","p. diddy":"P. Diddy","jonny":"Jonny","philipp":"Philipp","tobi":"Tobi","magg":"Magg","oli":"Oli","anonym":"Schröder","mystery guest":"Schröder","patrick":"Schröder","schröder":"Schröder","schroeder":"Schröder","domi c":"Domi C"};names=names.map(x=>DISP[canonName(x)]||x);
@@ -2128,29 +2147,30 @@ function stateLite(){const o=Object.assign({},S);delete o.log;o.logN=(S.log||[])
 function scrState(){const a=$("ann"),h=a&&!a.hidden?(a.querySelector("h3")||{}).textContent||"":"",ok=a&&!a.hidden&&$("annOk")?$("annOk").textContent:"";
   return {ann:!!(a&&!a.hidden),annT:h,annB:ok,intro:!!intro&&!intro.bvid,bvid:!!(intro&&intro.bvid),lobby:!$("lobby").hidden};}
 setInterval(()=>{if(!isHaupt())return;const k=JSON.stringify(scrState());if(k!==scrState.k){scrState.k=k;syncState(true);}},600);
-function syncState(now){if(!isHaupt())return;if(now){clearTimeout(syncState.t);syncState.t=null;bc("state",{seq:++seq,S:stateLite()});return;}
+function syncState(now){if(!isHaupt())return;if(MODE2){zNotify();if(!S.rev)return;}if(now){clearTimeout(syncState.t);syncState.t=null;bc("state",{seq:++seq,S:stateLite()});return;}
   if(syncState.t)return;syncState.t=setTimeout(()=>{syncState.t=null;bc("state",{seq:++seq,S:stateLite()});},250);}
 let mirrorKey="";
 function onState(p){
-  if(p.from===DEV)return;
+  if(p.from===DEV)return;if(MODE2)return zAdopt(p);
   if(isHaupt()){ /* zweite Haupttafel im Kanal */ if(p.role==="haupt"){warnTwo(p.from,p.S&&p.S.savedAt);if(isHaupt()&&!(onState.r&&Date.now()-onState.r<10000)){onState.r=Date.now();syncState(true);}}return;}
   lastHauptAt=Date.now();lastHauptDev=p.from;
   const off=p.now-Date.now();CLK_OFF=Math.abs(off-CLK_OFF)>1500?off:CLK_OFF*.8+off*.2;
   const keepLog=S.log;S=Object.assign(fresh(),p.S,{log:keepLog});LEVELS=S.levels;
   const k=S.players.map(p=>p.name+(p.out?"x":"")).join()+"|"+(S.t2||[]).join()+"|"+S.mt;
   if(k!==mirrorKey){mirrorKey=k;buildSeats();}if(S.running&&!$("lobby").hidden)lobbyClose();render();mirrorBadge();}
-function onCmd(p){if(!isHaupt()||!p||!p.c)return;const c=p.c;if(c._id&&seenCmd(c._id)){bc("ack",{id:c._id});return;}/* 20.11.: schon über ntfy gekommen → trotzdem bestätigen, sonst meldet die App „Keine Bestätigung“ */runCmd(Object.assign({src:p.src||"app"},c));if(c._id)bc("ack",{id:c._id});if(c._u&&c._l)bc("fx",{k:"done",u:c._u,l:c._l,dev:p.from});}
+function onCmd(p){if(MODE2||!isHaupt()||!p||!p.c)return;const c=p.c;if(c._id&&seenCmd(c._id)){bc("ack",{id:c._id});return;}/* 20.11.: schon über ntfy gekommen → trotzdem bestätigen, sonst meldet die App „Keine Bestätigung“ */runCmd(Object.assign({src:p.src||"app"},c));if(c._id)bc("ack",{id:c._id});if(c._u&&c._l)bc("fx",{k:"done",u:c._u,l:c._l,dev:p.from});}
 /* 20.11. (Tim): Shot Clock 30 s – großer Countdown auf beiden Fernsehern, ändert nichts am Turnierstand */
 function shotShow(sec){let o=$("shotO");if(!o){o=document.createElement("div");o.id="shotO";o.style.cssText="position:fixed;inset:0;z-index:9990;display:grid;place-items:center;background:rgba(0,0,0,.82);pointer-events:auto;cursor:pointer";o.innerHTML='<div style="text-align:center"><div style="font:600 3vh var(--mono,monospace);letter-spacing:.4em;color:#e2b857;text-transform:uppercase">Shot Clock</div><div id="shotN" style="font:800 38vh/1 Geist,system-ui,sans-serif;color:#f4f4f2;text-shadow:0 0 6vh rgba(226,184,87,.35)"></div></div>';o.onclick=()=>shotStop();document.body.appendChild(o);}
   clearInterval(shotShow.t);clearTimeout(shotShow.h);const end=Date.now()+sec*1000;o.hidden=false;o.style.display="grid";const n=$("shotN");
   const tick=()=>{const r=Math.max(0,Math.ceil((end-Date.now())/1000));n.textContent=r;n.style.color=r<=5?"#e5675c":"#f4f4f2";if(r<=0){clearInterval(shotShow.t);n.textContent="TIME";shotShow.h=setTimeout(()=>shotStop(true),2000);}};tick();shotShow.t=setInterval(tick,200);}
 function shotStop(local){clearInterval(shotShow.t);clearTimeout(shotShow.h);const o=$("shotO");if(o){o.hidden=true;o.style.display="none";} /* 23.11. Fix: inline display:grid hat hidden überstimmt, Shot Clock blieb nach 0 stehen */if(!local&&isHaupt()&&typeof fx==="function")fx("shotstop",{});}
-function onFx(p){if(isHaupt()||p.from===DEV)return;lastHauptAt=Date.now();
+function onFx(p){if(MODE2&&!onFx.in){if(p.from===DEV)return;const was=ROLE;ROLE="__";ZQUIET=Date.now();onFx.in=1;try{onFx(p);}finally{ROLE=was;onFx.in=0;}return;}
+  if(isHaupt()||p.from===DEV)return;lastHauptAt=Date.now();
   if(p.k==="ann"){announceLocal(p.o);}
   if(p.k==="bvid"){bvidShow(true,null);}
   else if(p.k==="shot"){shotShow(p.s||30);}
   else if(p.k==="shotstop"){shotStop(true);}
-  else if(p.k==="annhide"){$("ann").hidden=true;}
+  else if(p.k==="annhide"){if(!$("ann").hidden)$("ann").hidden=true;}
   else if(p.k==="toast"){toastLocal(p.t);}
   else if(p.k==="cmd"){runVis(p.c);}
   else if(p.k==="intro"){setTimeout(()=>{if(intro)intro.stop();const L=(p.names||[]).map(n=>S.players.find(x=>x.name===n)).filter(Boolean);introShow(L,null,twoT()?{sec:5,placeFn:q=>seatLabel(q)+(dealerOf(tblOf(q))===q?" · Dealer-Button":""),isDealer:q=>dealerOf(tblOf(q))===q}:{sec:6});},600);}
@@ -2180,8 +2200,8 @@ function warnTwo(other,theirSave){
   if(!/[?&]rolle=haupt\b/.test(location.search)&&Date.now()-BOOT_AT<30000&&theirSave&&theirSave>(S.savedAt||0)){setRole("spiegel",true);toastLocal("Es läuft schon eine Haupttafel. Dieses Gerät ist jetzt Spiegel und holt den aktuellen Stand.");return;}
   if(warnTwo.t&&Date.now()-warnTwo.t<60000)return;warnTwo.t=Date.now();toastLocal("⚠ Noch eine Haupttafel ist offen. Eine davon auf „Spiegel“ stellen (⚙).");}
 /* Haupttafel: Ann/Intro zu → auf den Spiegeln auch zu */
-new MutationObserver(()=>{if(isHaupt()&&$("ann").hidden)fx("annhide");}).observe($("ann"),{attributes:true,attributeFilter:["hidden"]});
-new MutationObserver(()=>{if(isHaupt()&&$("intro").hidden)fx("introhide");}).observe($("intro"),{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if(MODE2&&Date.now()-ZQUIET<400)return;if(isHaupt()&&$("ann").hidden)fx("annhide");}).observe($("ann"),{attributes:true,attributeFilter:["hidden"]});
+new MutationObserver(()=>{if(MODE2&&Date.now()-ZQUIET<400)return;if(isHaupt()&&$("intro").hidden)fx("introhide");}).observe($("intro"),{attributes:true,attributeFilter:["hidden"]});
 function loadSb(){return window.supabase?Promise.resolve():new Promise((ok,no)=>{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";sc.onload=ok;sc.onerror=no;document.head.appendChild(sc);});}
 async function syncStart(){
   try{await loadSb();}catch(e){setTimeout(syncStart,10000);return;}
@@ -2191,18 +2211,18 @@ async function syncStart(){
     chan.on("broadcast",{event:"state"},({payload})=>onState(payload))
         .on("broadcast",{event:"cmd"},({payload})=>onCmd(payload))
         .on("broadcast",{event:"fx"},({payload})=>onFx(payload))
-        .on("broadcast",{event:"hello"},({payload})=>{if(isHaupt())syncState(true);})
-        .on("broadcast",{event:"ping"},({payload})=>{if(!isHaupt()&&payload.role==="haupt"){lastHauptAt=Date.now();const off=payload.now-Date.now();CLK_OFF=Math.abs(off-CLK_OFF)>1500?off:CLK_OFF*.8+off*.2;if(payload.seq>seq+0&&payload.seq!==seq){} }else if(isHaupt()&&payload.role==="haupt"&&payload.from!==DEV)warnTwo(payload.from);})
-        .on("broadcast",{event:"takeover"},({payload})=>{if(payload.from!==DEV&&isHaupt()){setRole("spiegel",true);toastLocal("Andere Tafel ist jetzt Haupttafel. Dieses Gerät ist Spiegel.");}})
+        .on("broadcast",{event:"hello"},({payload})=>{if(MODE2){zReply();return;}if(isHaupt())syncState(true);})
+        .on("broadcast",{event:"ping"},({payload})=>{if(MODE2){zPing(payload);return;}if(!isHaupt()&&payload.role==="haupt"){lastHauptAt=Date.now();const off=payload.now-Date.now();CLK_OFF=Math.abs(off-CLK_OFF)>1500?off:CLK_OFF*.8+off*.2;if(payload.seq>seq+0&&payload.seq!==seq){} }else if(isHaupt()&&payload.role==="haupt"&&payload.from!==DEV)warnTwo(payload.from);})
+        .on("broadcast",{event:"takeover"},({payload})=>{if(!MODE2&&payload.from!==DEV&&isHaupt()){setRole("spiegel",true);toastLocal("Andere Tafel ist jetzt Haupttafel. Dieses Gerät ist Spiegel.");}})
         .on("presence",{event:"sync"},()=>{try{peers=chan.presenceState();}catch(e){}mirrorBadge();})
-        .subscribe(st=>{chanOk=st==="SUBSCRIBED";mirrorBadge();if(chanOk){try{chan.track({role:ROLE,kind:"tafel",at:Date.now()});}catch(e){}if(isHaupt())syncState(true);else bc("hello",{});}
+        .subscribe(st=>{chanOk=st==="SUBSCRIBED";mirrorBadge();if(chanOk){try{chan.track({role:ROLE,kind:EMBED?"zentrale":"tafel",at:Date.now()});}catch(e){}if(MODE2){if(S.rev)syncState(true);bc("hello",{});}else if(isHaupt())syncState(true);else bc("hello",{});}
           if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){chanOk=false;clearTimeout(syncStart.t);syncStart.t=setTimeout(syncStart,5000);}});
   }catch(e){setTimeout(syncStart,10000);}
 }
-setInterval(()=>{if(isHaupt()){bc("ping",{seq,running:S.running});}else if(chanOk&&Date.now()-lastHauptAt>15000)bc("hello",{});mirrorBadge();},5000);
+setInterval(()=>{if(MODE2){bc("ping",{rev:S.rev||0,revBy:S.revBy||""});mirrorBadge();return;}if(isHaupt()){bc("ping",{seq,running:S.running});}else if(chanOk&&Date.now()-lastHauptAt>15000)bc("hello",{});mirrorBadge();},5000);
 /* 07.12. Tim: „Das muss nen besseren Weg geben“ – Spiegel ohne lebende Haupttafel bleibt nie mehr hängen:
    30 s kein Lebenszeichen einer Haupttafel → dieses Gerät wird selbst Haupttafel (mit letztem bekannten Stand). */
-setInterval(()=>{if(isHaupt()||Date.now()-BOOT_AT<30000||Date.now()-lastHauptAt<30000)return;setRole("haupt");toastLocal("Keine Haupttafel gefunden – diese Tafel steuert jetzt selbst.");},5000);
+setInterval(()=>{if(MODE2||isHaupt()||Date.now()-BOOT_AT<30000||Date.now()-lastHauptAt<30000)return;setRole("haupt");toastLocal("Keine Haupttafel gefunden – diese Tafel steuert jetzt selbst.");},5000);
 /* Spiegel antippen oder Taste drücken → sofort fragen „Diese Tafel steuern?“ */
 const spiegelAsk=e=>{if(isHaupt())return;if(e&&e.target&&e.target.closest&&e.target.closest("#mAsk,#syncB"))return;if(spiegelAsk.t&&Date.now()-spiegelAsk.t<4000)return;spiegelAsk.t=Date.now();
   ask("Diese Tafel ist gerade nur Anzeige (Spiegel). Soll sie ab jetzt die Haupttafel sein und sich bedienen lassen? Eine andere offene Tafel wird dann automatisch Spiegel.","Diese Tafel steuern",()=>setRole("haupt"));};
@@ -2212,14 +2232,59 @@ function setRole(r,quiet){ROLE=r;try{if(!quiet)localStorage.setItem("bcc-tafel-r
   if(r==="haupt"){if(!quiet)bc("takeover",{});save();syncState(true);}else{bc("hello",{});}
   mirrorBadge();render();}
 function mirrorBadge(){vtBadge();const b=$("syncB");if(!b)return;const n=Object.values(peers||{}).flat(),tv=n.filter(x=>x.kind==="tafel").length,ph=n.filter(x=>x.kind==="app").length;
+  if(MODE2){const o=zOthers();b.className="syncB "+(chanOk?"ok":"bad");b.textContent=!S.rev?"Wartet auf die Zentrale (Handy) …":(EMBED?"Zentrale":"Anzeige")+" · "+(chanOk?(o?o+" Gerät"+(o===1?"":"e")+" verbunden":"allein"):"offline, läuft lokal weiter");zWait();return;}
   const ok=isHaupt()?chanOk:(chanOk&&Date.now()-lastHauptAt<20000);
   b.className="syncB "+(ok?"ok":"bad");
   b.textContent=(isHaupt()?"Haupttafel":"Spiegel")+" · "+(chanOk?(isHaupt()?(tv>1?(tv-1)+" Spiegel":"kein Spiegel")+" · "+ph+" Handy"+(ph===1?"":"s"):(ok?"verbunden":"wartet auf Haupttafel …")):"offline");}
 document.body.insertAdjacentHTML("beforeend",'<button type="button" class="syncB" id="syncB">…</button><button type="button" class="syncB vtB" id="vtB" hidden></button>');
 function vtBadge(){const b=$("vtB");if(!b)return;b.hidden=!twoT();b.textContent="📺 Dieser Bildschirm: "+tName(VT)+" ⇄";}
 $("vtB").onclick=()=>{VT=3-VT;try{localStorage.setItem("bcc-tafel-tisch",String(VT));}catch(e){}vtBadge();buildSeats();render();toast("Dieser Bildschirm zeigt jetzt "+(VT===1?"den großen Tisch":"Tisch 2")+" groß");};
-$("syncB").onclick=()=>{if(isHaupt())ask("Dieses Gerät zur Spiegel-Tafel machen? Es zeigt dann nur noch an, was die Haupttafel schickt.","Zum Spiegel machen",()=>setRole("spiegel"));else ask("Dieses Gerät zur Haupttafel machen? (z. B. wenn der andere Laptop ausgefallen ist) Die andere Tafel wird automatisch zum Spiegel.","Zur Haupttafel machen",()=>setRole("haupt"));};
+$("syncB").onclick=()=>{if(MODE2){toast(S.rev?"Zentrale-Modus: jedes Gerät rechnet selbst und gleicht sich ab. Bedienen geht am Handy oder hier.":"Diese Tafel wartet auf den Stand vom Handy. Am Handy die Fernbedienung öffnen.");return;}if(isHaupt())ask("Dieses Gerät zur Spiegel-Tafel machen? Es zeigt dann nur noch an, was die Haupttafel schickt.","Zum Spiegel machen",()=>setRole("spiegel"));else ask("Dieses Gerät zur Haupttafel machen? (z. B. wenn der andere Laptop ausgefallen ist) Die andere Tafel wird automatisch zum Spiegel.","Zur Haupttafel machen",()=>setRole("haupt"));};
 document.body.classList.toggle("spiegel",!isHaupt());
+/* ---------- ZENTRALE (10.12., Tim): jedes Gerät rechnet selbst, das Handy ist die Zentrale ----------
+   Jede Änderung erhöht S.rev. Wer einen neueren Stand bekommt, übernimmt ihn. Eigene Befehle (mit _id), die im neueren Stand fehlen,
+   werden obendrauf nachgeholt (z. B. Handy kurz offline). Levelwechsel nach Uhr rechnet jedes Gerät selbst (ohne neue Version). */
+var ZQUIET=0,zMaxRev=0,zN=0,ZMY=[];
+function zOthers(){try{return Object.keys(peers||{}).filter(k=>k!==DEV).length;}catch(e){return 0;}}
+function zBump(){let d="x";try{d=DEV;}catch(e){}S.rev=Math.max(S.rev||0,zMaxRev||0)+1;S.revBy=d;}
+function zNewer(a,b){const x=a.rev||0,y=b.rev||0;return x!==y?x>y:String(a.revBy||"")>String(b.revBy||"");}
+function zReply(){if(!S.rev||!chanOk)return;if(zReply.t&&Date.now()-zReply.t<1500){clearTimeout(zReply.q);zReply.q=setTimeout(zReply,1600);return;}zReply.t=Date.now();syncState(true);}
+function zPing(p){if(p.from===DEV)return;zMaxRev=Math.max(zMaxRev,p.rev||0);if(zNewer(p,S))bc("hello",{});else if(S.rev&&zNewer(S,p))zReply();}
+function zMergeLog(a,b){if(!b||!b.length)return a;const k=l=>l.t+"|"+l.type+"|"+(l.name||"")+"|"+(l.cmd&&l.cmd._id||""),have=new Set(a.map(k));let add=false;b.forEach(l=>{if(!have.has(k(l))){a.push(l);add=true;}});if(add)a.sort((x,y)=>String(x.t).localeCompare(String(y.t)));if(a.length>2000)a.splice(0,a.length-2000);return a;}
+function zAdopt(p){const R=p&&p.S;if(!R||!R.rev)return;zMaxRev=Math.max(zMaxRev,R.rev);
+  if(!zNewer(R,S)){if(S.rev&&zNewer(S,R))zReply();return;}
+  const ids=new Set(R.opIds||[]),mine=ZMY.filter(o=>!ids.has(o.id)&&Date.now()-o.at<20*60000),log=zMergeLog(S.log||[],R.lastLog||[]);
+  S=Object.assign(fresh(),R,{log});delete S.lastLog;delete S.D;delete S.logN;LEVELS=S.levels;
+  try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}
+  const k=S.players.map(p=>p.name+(p.out?"x":"")).join()+"|"+(S.t2||[]).join()+"|"+S.mt+"|"+(S.pre&&S.pre.file||"");
+  if(k!==mirrorKey){mirrorKey=k;buildSeats();}if(S.running&&!$("lobby").hidden)lobbyClose();lastSec=null;render();mirrorBadge();
+  if(mine.length){mine.forEach(o=>zExec(o.c,true));toastLocal(mine.length===1?"Befehl nachgeholt":mine.length+" Befehle nachgeholt");}
+  zNotify();}
+/* Befehl hier ausführen (Handy: sofort, ohne Netz) */
+function zExec(c,replay){c=Object.assign({},c);if(!c._id)c._id=DEV+"-"+(++zN)+"-"+Date.now();
+  if(!replay){ZMY.push({id:c._id,c,at:Date.now()});if(ZMY.length>80)ZMY.shift();}
+  if(!S.rev){S.rev=1;S.revBy=DEV;}
+  S.opIds=(S.opIds||[]).filter(x=>x!==c._id).concat(c._id).slice(-200);
+  runCmd(Object.assign({src:"app"},c));return c._id;}
+/* Eltern-Seite (Handy-App) bekommt jeden neuen Stand sofort */
+function zNotify(){if(!EMBED)return;if(zNotify.t)return;zNotify.t=setTimeout(()=>{zNotify.t=null;try{if(parent&&parent!==window&&parent.zEngineState)parent.zEngineState(stateLite(),{ok:chanOk,others:zOthers()});}catch(e){}},120);}
+if(MODE2)setInterval(zNotify,2000);
+window.zApi={run:c=>zExec(c),state:()=>stateLite(),key:ZKEY,conn:()=>({ok:chanOk,others:zOthers()})};
+/* Warten auf den ersten Stand (Fernseher ohne Speicher) */
+function zWait(){if(!MODE2)return;let o=$("zWait");if(S.rev){if(o)o.remove();return;}
+  if(!o){document.body.insertAdjacentHTML("beforeend",'<div id="zWait" style="position:fixed;inset:0;z-index:8000;display:grid;place-items:center;background:#070707;color:#f4f4f2;text-align:center;font-family:Geist,system-ui,sans-serif"><div><div style="font:600 2.2vh var(--mono,monospace);letter-spacing:.35em;color:#e2b857;text-transform:uppercase">Blue Chip Club</div><div style="font-size:5vh;font-weight:700;margin:2vh 0">Warte auf die Fernbedienung …</div><div style="font-size:2.4vh;color:#8c8c88">Am Handy die Blue-Chip-App öffnen. Die Tafel holt sich dann den Stand von selbst.</div></div></div>');}}
+/* Handy meldet allen Fernsehern, welches Turnier gerade läuft (Kanal tafel-zentrale). Ein Fernseher mit ?tv=1 springt automatisch mit. */
+let zLob=null;
+async function zLobby(){if(!MODE2)return;try{await loadSb();if(!sbc)sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  zLob=sbc.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});
+  const cur=()=>{if(EMBED&&zLob)try{zLob.send({type:"broadcast",event:"cur",payload:{t:ZKEY,title:S.title||"",at:Date.now(),from:DEV}});}catch(e){}};
+  zLob.on("broadcast",{event:"wer"},()=>cur()).on("broadcast",{event:"cur"},({payload})=>{if(EMBED||ZQ.get("tv")!=="1"||!payload||!payload.t||payload.t===ZKEY)return;if(!/^z-[a-z0-9-]{4,60}$/.test(payload.t))return;
+      try{localStorage.setItem("bcc-z-tv",payload.t);}catch(e){}const q=new URLSearchParams(location.search);q.set("t",payload.t);location.replace(location.pathname+"?"+q.toString());})
+    .subscribe(st=>{if(st==="SUBSCRIBED"){cur();if(!EMBED)try{zLob.send({type:"broadcast",event:"wer",payload:{}});}catch(e){}}if(st==="CHANNEL_ERROR"||st==="TIMED_OUT"||st==="CLOSED"){setTimeout(()=>{try{sbc.removeChannel(zLob);}catch(e){}zLobby();},8000);}});
+  if(EMBED)setInterval(cur,10000);
+}catch(e){setTimeout(zLobby,10000);}}
+if(MODE2){try{if(ZQ.get("tv")==="1")localStorage.setItem("bcc-z-tv",ZKEY);}catch(e){}zWait();zLobby();
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!chanOk)syncStart();else bc("hello",{});}});}
 syncStart();
 
 function potPop(v,local){if(!v)return;const run=()=>{[$("pot"),$("potc")].forEach(el=>{if(!el||!el.offsetParent)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="potpop";d.textContent="+"+fmt(v)+" P";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top-10)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1900);});};
@@ -2243,9 +2308,9 @@ const EMO_SET=new Set(Object.values(EMO));
 document.body.insertAdjacentHTML("beforeend",'<div class="dance" id="dance" hidden></div>');
 $("dance").onclick=()=>danceStop();
 buildSeats();render();setInterval(tick,250);tick();pushState();
-poll();setInterval(poll,POLL_MS);setTimeout(pollApi,4000);setInterval(pollApi,65000);
+if(!MODE2){poll();setInterval(poll,POLL_MS);setTimeout(pollApi,4000);setInterval(pollApi,65000);}else{const lv=$("live");if(lv)lv.style.display="none";}
 showCtrl();
 </script>
-<script src="clips.js?v=5"></script>
+<script>if(!/[?&]embed=1/.test(location.search))document.write('<script src="clips.js?v=5"><\/script>');</script>
 </body>
 </html>
