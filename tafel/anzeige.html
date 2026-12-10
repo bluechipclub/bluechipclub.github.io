@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Blue Chip Club · Tafel</title>
+<style>
+html,body{margin:0;height:100%;background:#070707;color:#f4f4f2;font-family:Geist,system-ui,-apple-system,sans-serif}
+.w{height:100%;display:grid;place-items:center;text-align:center;padding:4vh}
+.e{font:600 2.2vh ui-monospace,monospace;letter-spacing:.35em;color:#e2b857;text-transform:uppercase}
+h1{font-size:5.5vh;margin:2.4vh 0}
+p{font-size:2.4vh;color:#8c8c88;max-width:60ch;margin:0 auto;line-height:1.5}
+.chip{width:12vh;height:12vh;border-radius:50%;margin:0 auto 3vh;background:radial-gradient(circle at 50% 50%,#2f6bff 0 34%,#173a99 35% 46%,#f4f4f2 47% 53%,#2f6bff 54%);box-shadow:0 0 6vh rgba(47,107,255,.35);animation:s 3s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="w"><div>
+  <div class="chip"></div>
+  <div class="e">Blue Chip Club</div>
+  <h1 id="h">Warte auf die Fernbedienung …</h1>
+  <p id="t">Am Handy die Blue-Chip-App öffnen. Diese Tafel springt automatisch auf das Turnier, das dort läuft.</p>
+</div></div>
+<script>
+/* 10.12. Tim: Fernseher-Adresse für den Zentrale-Modus. Fragt im Kanal tafel-zentrale, welches Turnier das Handy gerade führt, und springt dorthin. */
+"use strict";
+const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
+const Q=new URLSearchParams(location.search),ok=t=>/^z-[a-z0-9-]{4,60}$/.test(t||"");
+function go(t){const q=new URLSearchParams();q.set("t",t);q.set("tv","1");if(Q.get("tisch"))q.set("tisch",Q.get("tisch"));location.replace("./?"+q.toString());}
+let last="";try{last=localStorage.getItem("bcc-z-tv")||"";}catch(e){}
+/* niemand antwortet (Handy gesperrt): nach 8 s das zuletzt gezeigte Turnier öffnen, es holt sich den Stand selbst */
+const DEF="z-20261210-tnc"; /* aktuelles Turnier, falls das Handy gerade gesperrt ist */
+setTimeout(()=>go(ok(last)?last:DEF),4000);
+const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+sc.onload=()=>{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
+  const ch=c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});
+  ch.on("broadcast",{event:"cur"},({payload})=>{if(payload&&ok(payload.t)){try{localStorage.setItem("bcc-z-tv",payload.t);}catch(e){}go(payload.t);}})
+    .subscribe(st=>{if(st==="SUBSCRIBED"){const ask=()=>{try{ch.send({type:"broadcast",event:"wer",payload:{}});}catch(e){}};ask();setInterval(ask,5000);}});};
+sc.onerror=()=>{document.getElementById("t").textContent="Keine Internetverbindung. Seite neu laden, sobald das WLAN da ist.";};
+document.head.appendChild(sc);
+</script>
+</body>
+</html>
