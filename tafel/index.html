@@ -1540,7 +1540,7 @@ function bgPause(){if(bg)bg.pause();}
 function bgResume(){if(bg&&bgActive&&bg.paused)bg.play().catch(()=>{});}
 function bgStop(){bgActive=false;if(!bg||bg.paused)return;clearInterval(bgFade);bgFade=setInterval(()=>{if(bg.volume>.04)bg.volume=Math.max(0,bg.volume-.03);else{clearInterval(bgFade);bg.pause();}},60);}
 function stopAnn(){try{if(annAudio)annAudio.pause();}catch(e){}annAudio=null;try{speechSynthesis.cancel();}catch(e){}}
-const VIDS={"nico":"karten/nico.mp4?v=1","niklas":"karten/niklas.mp4?v=2","niki":"karten/niklas.mp4?v=2"};
+const VIDS={}; /* 10.12.: Karten-Videos aus (luden nicht), vorher {"nico":"karten/nico.mp4?v=1","niklas":"karten/niklas.mp4?v=2","niki":"karten/niklas.mp4?v=2"} */
 /* birthday boy gets a special announcement in the seat draw */
 const BDAY_NAMES=[];   /* Nikis Geburtstag war am 02.11. */
 const AV={"tim":"tim","niklas":"niklas","niki":"niklas","nico":"nico","manu":"manu","domi m":"magg","magg":"magg","domi c":"domi-c","oli":"oli","olli":"oli","philipp":"philipp","phillip":"philipp","phil":"philipp","jonny":"jonny","jonas":"jonny","johnny":"jonny","benno":"benno","chris":"chris","kevin":"kevin","jan":"jan","zeno":"zeno","pasi":"pasi","p. diddy":"p-diddy","pdiddy":"p-diddy","p diddy":"p-diddy","p.diddy":"p-diddy","dede":"dede","max":"max","severin":"severin","tobi":"tobi","tobias":"tobi","schröder":"patrick-schroeder","patrick":"patrick-schroeder","schroeder":"patrick-schroeder","anonym":"anonym","mystery guest":"anonym"};
@@ -1560,7 +1560,8 @@ let INTRO_CLIPS={};const INTRO_CLIP_MAX=9;
 /* 26.11. Tim: bei Max zuerst die Ansage (Champion vom letzten 2-Tische-Turnier), dann sein Clip KOMPLETT (nicht nach 9 s abbrechen). Danach Karte ohne zweite Ansage. */
 const INTRO_FULL={"max":"clips/max-1.mp4"};
 fetch("clips/clips.json?v="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{const m={};(j.clips||[]).forEach(c=>{if(typeof c.p!=="string"||c.p==="Alle"||!c.src)return;const k=canonName(c.p);if(!m[k])m[k]=c.src;});INTRO_CLIPS=m;}).catch(()=>{});
-const introClip=n=>INTRO_FULL[canonName(n)]||INTRO_CLIPS[canonName(n)]||null;
+const INTRO_VIDEOS=false; /* 10.12. Tim: Auslosen blieb schwarz, weil Spieler-Clips nicht luden → Vorstellung ohne Videos (true = wieder an) */
+const introClip=n=>INTRO_VIDEOS?(INTRO_FULL[canonName(n)]||INTRO_CLIPS[canonName(n)]||null):null;
 /* 23.11. Tim: Musik unter Severins Vorstellung (Big Yahu, 20 s). Läuft ab seinem Schritt (Clip oder Karte) bis zum nächsten Spieler; Karte bleibt dann etwas länger. */
 const INTRO_MUSIC={}; /* 23.11. 17:50 Tim: Severin hat jetzt seinen Torjubel-Clip mit Big Yahu, keine Extra-Musik mehr */
 function introShow(list,done,o){o=o||{};
