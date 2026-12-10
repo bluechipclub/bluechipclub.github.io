@@ -83,7 +83,8 @@ function unlockAll(){
   try{pv.src="clips/still.mp4";pv.dataset.src="";pv.muted=false;
     const p=pv.play();
     const ok=()=>{pvOk=true;ub.hidden=true;try{pv.pause();}catch(e){}};
-    if(p&&p.then)p.then(ok).catch(()=>{});else ok();
+    pvOk=true;ub.hidden=true;   // 10.12.: Knopf sofort weg – bei langsamem Netz blieb er stehen, obwohl der Tipp den Ton schon freigegeben hatte
+    if(p&&p.then)p.then(ok).catch(e=>{if(e&&e.name==="NotAllowedError")pvOk=false;});else ok();
   }catch(e){}
   try{bgv.muted=true;bgv.play().then(()=>bgv.pause()).catch(()=>{});}catch(e){}
 }
