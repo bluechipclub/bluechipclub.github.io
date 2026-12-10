@@ -36,7 +36,7 @@ const ov=document.createElement("div");ov.className="clipov";ov.hidden=true;
 ov.innerHTML='<video class="cbg" muted playsinline></video><div class="crek" hidden><div class="ey"></div><b></b><i></i></div><div class="ccap"><div class="ey">Blue Chip Club</div><h2></h2><p></p></div>';
 document.body.appendChild(ov);
 const bgv=ov.querySelector(".cbg");
-const ub=document.createElement("button");ub.id="clipUnlock";ub.type="button";ub.innerHTML="🔊 Einmal hier tippen für Ton<small>danach laufen die Clips mit Musik</small>";
+const ub=document.createElement("button");ub.id="clipUnlock";ub.type="button";ub.innerHTML="";ub.hidden=true;ub.style.display="none"; /* 10.12. Tim: Ton-Knopf komplett weg. Jeder normale Tipp auf die Tafel gibt den Ton frei (unlockAll). */
 document.body.appendChild(ub);
 let CL={},cur=null,bgWas=false,hideT=null;
 /* iPad/iPhone: only a video element that was started once by a finger tap may play sound later.
@@ -89,9 +89,8 @@ function unlockAll(){
   try{bgv.muted=true;bgv.play().then(()=>bgv.pause()).catch(()=>{});}catch(e){}
 }
 ["touchend","pointerdown","click","keydown"].forEach(t=>addEventListener(t,unlockAll,true));
-const chime=new Audio("ton-test.mp3?v=1");chime.preload="auto";
-ub.onclick=()=>{unlockAll();try{chime.currentTime=0;chime.play().catch(()=>{});}catch(e){}if(typeof toast==="function")toast("🔊 Ton ist an");};
-setInterval(()=>{if(!pvOk&&!cur)ub.hidden=false;},4000);
+
+
 function duckOn(){try{if(typeof bg!=="undefined"&&bg&&!bg.paused){bgWas=true;bg.pause();}else bgWas=false;}catch(e){}
   try{if(typeof annAudio!=="undefined"&&annAudio)annAudio.pause();}catch(e){}
   document.querySelectorAll("#lobby video,#intro video").forEach(v=>{if(!v.paused){v.dataset.clipPaused="1";v.pause();}});}
@@ -124,7 +123,7 @@ function play(id){
   const p=pv.play();
   if(p&&p.catch)p.catch(()=>{ // browser blocked sound: play silent instead and ask for one tap
     if(cur!==x)return;pv.muted=true;pv.play().catch(()=>{});
-    pvOk=false;ub.hidden=false;if(typeof toast==="function")toast("🔇 Einmal auf die Tafel tippen, dann kommt der Ton");});
+    pvOk=false;});
   try{if(x.u){bgv.src=x.u;bgv.currentTime=0;bgv.play().catch(()=>{});}else{bgv.removeAttribute("src");}}catch(e){}  // Hintergrund nur aus dem Speicher, sonst lädt der Clip doppelt
   ld.hidden=pv.readyState>=3;
   const arm=()=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(cur===x)stop();},((isFinite(pv.duration)&&pv.duration?pv.duration:60)+3)*1000);};
