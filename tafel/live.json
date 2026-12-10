@@ -1173,6 +1173,11 @@
    "id": 164,
    "op": "reload",
    "note": "Monday Classic 07.12. Spieler"
+  },
+  {
+   "id": 165,
+   "op": "reload",
+   "note": "Thursday Night Classic 10.12. laden"
   }
  ]
 }

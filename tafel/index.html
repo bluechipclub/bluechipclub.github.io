@@ -633,7 +633,7 @@ if(EMBED){document.documentElement.classList.add("embed");
   try{const pl0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;this.volume=0;return pl0.call(this);};
     const A0=window.AudioContext||window.webkitAudioContext;if(A0){const F=function(){const c=new A0();try{c.suspend();}catch(e){}c.resume=()=>Promise.resolve();return c;};window.AudioContext=F;window.webkitAudioContext=F;}}catch(e){}
   document.head.insertAdjacentHTML("beforeend","<style>.embed #snd,.embed #inTap{display:none!important}</style>");}
-const KEY=MODE2?"bcc-"+ZKEY:PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-07"; /* 07.12. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fr-2026-12-04) · 04.12. Friday Night Classic: frischer Speicher (Wednesday-Stand bleibt unter bcc-tafel-wd-2026-12-02) · 02.12. Wednesday Deep Stack: frischer Speicher (Thursday-Stand bleibt unter bcc-tafel-td-2026-11-26) ·  26.11. Thursday Deep Stack Turbo: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-11-23 im App-Archiv) · 23.11. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fc-2026-11-20 im App-Archiv) */
+const KEY=MODE2?"bcc-"+ZKEY:PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-tn-2026-12-10"; /* 10.12. Thursday Night Classic: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-12-07) · 07.12. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fr-2026-12-04) · 04.12. Friday Night Classic: frischer Speicher (Wednesday-Stand bleibt unter bcc-tafel-wd-2026-12-02) · 02.12. Wednesday Deep Stack: frischer Speicher (Thursday-Stand bleibt unter bcc-tafel-td-2026-11-26) ·  26.11. Thursday Deep Stack Turbo: frischer Speicher (Monday-Stand bleibt unter bcc-tafel-mc-2026-11-23 im App-Archiv) · 23.11. Monday Classic: frischer Speicher (Friday-Stand bleibt unter bcc-tafel-fc-2026-11-20 im App-Archiv) */
 /* Rolle dieses Geräts: "haupt" = Haupttafel (rechnet, speichert, führt Befehle aus) · "spiegel" = zeigt nur an, was die Haupttafel schickt */
 let ROLE=MODE2?"haupt":(()=>{try{const q=new URLSearchParams(location.search).get("rolle");if(q==="haupt"||q==="spiegel"){localStorage.setItem("bcc-tafel-role",q);return q;}return "haupt"; /* 07.12. Tim: Tafel blieb als Spiegel hängen (nicht bedienbar, App ohne Verbindung) → ohne ?rolle= immer Haupttafel, gespeicherte Rolle zählt nicht mehr */}catch(e){return "haupt";}})();
 const isHaupt=()=>ROLE==="haupt";
@@ -649,10 +649,10 @@ const fmt=n=>Math.round(n).toLocaleString("de-DE");
 const P=n=>fmt(n)+" P";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-const DEFAULT_LEVELS=[ /* 07.12. Monday Classic (Tim): 22-Min-Level, Level 1 = 100/200, 25.000 Stack, BB-Ante ab Level 3, Pause nach Level 5, Rebuys bis Ende Level 8, danach zweite Pause */
+const DEFAULT_LEVELS=[ /* 10.12. Thursday Night Classic (Tim): 25-Min-Level, sonst wie Monday Classic 07.12. · 07.12. Monday Classic (Tim): 22-Min-Level, Level 1 = 100/200, 25.000 Stack, BB-Ante ab Level 3, Pause nach Level 5, Rebuys bis Ende Level 8, danach zweite Pause */
  {sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}
 ];
-const NAMES=["Niklas", "Nico", "Jonny", "Domi C", "Magg", "Zeno", "Tim"]; /* 07.12. 18:55 Tim: Jonny, Magg (Mark), Nico, Zeno, Niki, Domi C + Tim. Reihenfolge = zufällig ausgeloste Plätze, Tim zuletzt = Dealer */ /* 07.12. Monday Classic: Zusagen kommen per syncSignups („Monday Classic 07.12.“) oder per App „Nachmelden“; Tim bleibt zuletzt = Dealerplatz */ /* 04.12. alt: ["Jonny","Zeno","Max","Manu","Dede","Magg","Tim"] */ /* 04.12. Tim: Friday Night Classic, 7 Spieler (Dede neu). Reihenfolge = zufällig ausgeloste Plätze 1–6, Tim Platz 7 = Dealer */ /* 02.12. Tim: Wednesday Deep Stack, Esben raus, Kevin rein. Reihenfolge = zufällig ausgeloste Plätze 1–5, Tim Platz 6 = Dealer */ /* 26.11. Tim: Jonas (=Jonny), Max, Niklas, Magg „The Poet“, Sino (=Zeno), Manu + Tim. Tim zuletzt = Dealerplatz, Manu direkt davor. Weitere Zusagen kommen per syncSignups („Thursday Deep Stack Turbo 26.11.“) dazu. */ /* 23.11. 15:57 Tim: Niki kommt dazu (10 Spieler). Reihenfolge = Platz 1 … 10 vor dem Auslosen: Severin links neben Tim, dann Anonym, Manu direkt rechts neben Tim, Tim zuletzt = Dealerplatz an der Chip-Ablage */ /* 23.11.: Zusagen aus der Google-Tabelle („Monday Classic 23.11.“), Anonym = Severins Gast. Neue Zusagen kommen weiter per syncSignups dazu. */
+const NAMES=["Manu","Kevin","Dede","Niklas","Philipp","Magg","Nico","P. Diddy","Jonny","Tim"]; /* 10.12. Tim: 10 Spieler (Johnny = Jonny, „Mac, The Poet“ = Magg, P. Diddy = Alex). Manu Platz 1 (Tim 23.11.), Tim Platz 10 = Dealer, Rest zufällig ausgelost */ /* 07.12. alt: ["Niklas","Nico","Jonny","Domi C","Magg","Zeno","Tim"] */ /* 07.12. 18:55 Tim: Jonny, Magg (Mark), Nico, Zeno, Niki, Domi C + Tim. Reihenfolge = zufällig ausgeloste Plätze, Tim zuletzt = Dealer */ /* 07.12. Monday Classic: Zusagen kommen per syncSignups („Monday Classic 07.12.“) oder per App „Nachmelden“; Tim bleibt zuletzt = Dealerplatz */ /* 04.12. alt: ["Jonny","Zeno","Max","Manu","Dede","Magg","Tim"] */ /* 04.12. Tim: Friday Night Classic, 7 Spieler (Dede neu). Reihenfolge = zufällig ausgeloste Plätze 1–6, Tim Platz 7 = Dealer */ /* 02.12. Tim: Wednesday Deep Stack, Esben raus, Kevin rein. Reihenfolge = zufällig ausgeloste Plätze 1–5, Tim Platz 6 = Dealer */ /* 26.11. Tim: Jonas (=Jonny), Max, Niklas, Magg „The Poet“, Sino (=Zeno), Manu + Tim. Tim zuletzt = Dealerplatz, Manu direkt davor. Weitere Zusagen kommen per syncSignups („Thursday Deep Stack Turbo 26.11.“) dazu. */ /* 23.11. 15:57 Tim: Niki kommt dazu (10 Spieler). Reihenfolge = Platz 1 … 10 vor dem Auslosen: Severin links neben Tim, dann Anonym, Manu direkt rechts neben Tim, Tim zuletzt = Dealerplatz an der Chip-Ablage */ /* 23.11.: Zusagen aus der Google-Tabelle („Monday Classic 23.11.“), Anonym = Severins Gast. Neue Zusagen kommen weiter per syncSignups dazu. */
 // minigames: bb = stake in big blinds of the current level
 const GAMES={
  "Blind Pot":{bb:1,pay:"Jeder legt # in die Mitte",short:"Alle Karten offen · Board komplett · keine Setzrunde",rules:"Nächste Hand ist ein Blind Pot. Jeder legt den Einsatz in die Mitte, alle Karten werden offen ausgeteilt und das Board komplett aufgedeckt. Keine Setzrunde. Die beste Hand gewinnt den ganzen Pot."},
@@ -670,8 +670,8 @@ const DEFAULT_GAMES=[]; /* Monday Classic: no automatic minigames, only by hand 
 const AUTO_GAMES=false;
 const LEVEL_SOUND=false; /* Tim 09.11.: no beeps at level end, countdown only visual (clips keep their sound) */
 
-const fresh=()=>({v:1,title:"Monday Classic",mc23b:1,maggDS:1,sw2039:1,mc15:1,fee20:1,fc20k:1,brk5:1,pko20:1,sub:"Blue Chip Club · 25.000 Chips · 22-Minuten-Level · BB-Ante ab Level 3",eb:2000,t2:[],mt:false,dn:null,pend:null,bounty:0,mystery:0,mpaid:0,mdeck:null,champ:"Tim",lostHeads:0,i:0,running:false,endAt:null,left:null,
-  levels:DEFAULT_LEVELS.map(l=>Object.assign({},l)),min1:22,min:22,minLate:22,stack:25000,reLvl:8,maxRe:null,
+const fresh=()=>({v:1,title:"Thursday Night Classic",mc23b:1,maggDS:1,sw2039:1,mc15:1,fee20:1,fc20k:1,brk5:1,pko20:1,sub:"Blue Chip Club · 25.000 Chips · 25-Minuten-Level · BB-Ante ab Level 3",eb:2000,t2:[],mt:false,dn:null,pend:null,bounty:0,mystery:0,mpaid:0,mdeck:null,champ:"Tim",lostHeads:0,i:0,running:false,endAt:null,left:null,
+  levels:DEFAULT_LEVELS.map(l=>Object.assign({},l)),min1:25,min:25,minLate:25,stack:25000,reLvl:8,maxRe:null,
   buyin:20,fee:5,rebuy:15,feeRe:0, /* Tim 22.11.: erster Entry 20 P = 15 P Pot + 5 P Anwesenheit an Tim (nie im Pot), Rebuy 15 P komplett Pot; Tim zahlt sich selbst keine 5 P */notes:[],rb15:1,pay:{auto:true,places:3,third:25,split:65,round:5,pcts:[50,30,20]},bank:"Tim",cash:"Bargeldregel: Buy-in und Rebuys bar an der Kasse",
   players:NAMES.map(n=>({name:n,entries:[{t:null,lvl:0,paid:"bar"}],out:null})),
   outOrder:[],dealer:NAMES.length-1,rot:1,games:DEFAULT_GAMES.slice(),fired:{},active:null,msgs:[],log:[],started:null,ended:null});
@@ -690,7 +690,7 @@ if(MODE2&&!HAD_LOCAL){let c=null;try{c=JSON.parse(localStorage.getItem(KEY+"-cfg
   if(c){S=zFromCfg(c);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}else{S.rev=0;S.revBy="";S.zt=ZKEY;}}
 /* 12.11.: Rebuy kostet heute 15 P (nicht 25) */
 /* 22.11. Monday Classic: Entry 15 P in den Pot (+5 P Anwesenheit separat an Tim, nie im Pot), jeder Rebuy 15 P, unbegrenzt bis Ende Level 8, kein Bounty */
-function fixRebuy(){let ch=false;if(!S.rb15){if(S.rebuy===25)S.rebuy=15;S.rb15=1;ch=true;}if(!S.mc15){S.mc15=1;ch=true;if(!S.started){S.buyin=20;S.fee=5;S.rebuy=15;S.feeRe=0;S.maxRe=null;S.reLvl=8;S.bounty=0;S.mystery=0;S.bchips=0;S.title="Monday Classic";}}return ch;}
+function fixRebuy(){let ch=false;if(!S.rb15){if(S.rebuy===25)S.rebuy=15;S.rb15=1;ch=true;}if(!S.mc15){S.mc15=1;ch=true;if(!S.started){S.buyin=20;S.fee=5;S.rebuy=15;S.feeRe=0;S.maxRe=null;S.reLvl=8;S.bounty=0;S.mystery=0;S.bchips=0;S.title="Thursday Night Classic";}}return ch;}
 const LOCAL_AT=S.savedAt||0; /* when this device last saved, before this page load changes anything */
 if(fixRebuy()){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
 
@@ -1417,7 +1417,7 @@ $("rClose").onclick=()=>$("mResult").hidden=true;
 const FIXED=[{kevin:1,benno:2,"domi-c":3,magg:4,manu:5,niklas:6,jonny:7},{magg:1,niklas:2,kevin:3,manu:4,benno:5,"domi-c":6,jonny:7}];
 function fixFor(a){const ks=a.filter(p=>!/^tim$/i.test(String(p.name).trim())).map(p=>pKey(p.name)).sort().join();return FIXED.map((f,i)=>i).filter(i=>Object.keys(FIXED[i]).sort().join()===ks);}
 /* 26.11. Tim (Thursday Deep Stack): heute sitzt MAX fest auf dem Dealerplatz (letzter Platz), alle anderen inkl. Tim und Manu komplett zufällig. Morgen wieder "Tim". */
-const SEAT_ANCHOR="Tim"; /* 02.12. Tim: Tim immer Dealerplatz, alle anderen komplett zufällig (auch Manu) */ const MANU_FIX=false; /* 26.11. 18:38 Tim: „Mark“ = Magg (The Poet) sitzt auf dem Dealerplatz, nicht Max */
+const SEAT_ANCHOR="Tim"; /* 02.12. Tim: Tim immer Dealerplatz, alle anderen komplett zufällig (auch Manu) */ const MANU_FIX=true; /* 10.12.: Manu wieder fest neben Tim, auf Platz 1 (Tim 23.11.: bevorzugt Platz 1) ·  26.11. 18:38 Tim: „Mark“ = Magg (The Poet) sitzt auf dem Dealerplatz, nicht Max */
 function drawSeats(){
   closeAll();lobbyClose();S.dealerFree=false;
   S.timV=Math.random()<.5?1:0;
@@ -1442,7 +1442,7 @@ function drawSeats(){
   /* feste Regeln (Tim 14.11.): Tim immer Dealerplatz (letzter Platz), Manu zu 100 % direkt neben Tim (Platz 1 oder vorletzter Platz, zufällig), Rest zufällig (20.11.: Jonny nicht mehr fest). */
   if(anc&&a.length>=3){const n=a.length,jo=null,ma=ancTim&&MANU_FIX?a.find(p=>canonName(p.name)==="manu"):null; /* 26.11.: Manu fest nur, wenn Tim auf dem Dealerplatz sitzt */
     const slots=new Array(n).fill(null);slots[n-1]=anc;
-    if(ma)slots[n-2]=ma; /* Tim 23.11. 15:56: Manu immer direkt neben Tim auf dem letzten Platz vor dem Dealerplatz (bei 10 Spielern Platz 9) */
+    if(ma)slots[0]=ma; /* 10.12.: Manu Platz 1 = direkt links neben Tim */ /* Tim 23.11. 15:56: Manu immer direkt neben Tim auf dem letzten Platz vor dem Dealerplatz (bei 10 Spielern Platz 9) */
     if(jo&&ma!==jo){const want=Math.min(5,n-2);let k=want;if(slots[k]){k=[...Array(n).keys()].find(i=>!slots[i]);}slots[k]=jo;}
     const rest=a.filter(x=>x!==anc&&x!==ma&&x!==jo);let q=0;for(let k=0;k<n;k++)if(!slots[k])slots[k]=rest[q++];a=slots;}
   S.players=a;S.forceOld=false;pickCfg();a=pickPre(a);
@@ -2020,8 +2020,9 @@ function lobbyClose(){if(isHaupt()&&!$("lobby").hidden&&typeof fx==="function")f
 $("bLobby").onclick=lobbyShow;
 /* ---------- players = sign-ups on the website (manual list + Google-Sheet sign-ups), until the first hand ----------
    first sync replaces the default list; later syncs only add NEW names, so players Tim removes by hand stay removed */
+const SYNC_SIGNUPS=false; /* 10.12.: Spielerliste kommt fest aus NAMES (Tim). Website-„nächstes Turnier“ ist ein anderes, daher keine Zusagen von dort ziehen. Nachzügler per App „Nachmelden“. */
 async function syncSignups(){
-  if(MODE2||S.started||!isHaupt())return;const L=await ligaLoad();if(!L||S.started)return;const n=L.settings.next;if(!n||!n.title)return;
+  if(MODE2||!SYNC_SIGNUPS||S.started||!isHaupt())return;const L=await ligaLoad();if(!L||S.started)return;const n=L.settings.next;if(!n||!n.title)return;
   let names=NAMES.concat(n.signups||[]).map(x=>String(typeof x==="string"?x:x.name||"").trim()); /* 23.11.: feste Liste (NAMES) bleibt immer drin, auch wenn die Google-Tabelle nicht antwortet */
   if(L.settings.api){try{const j=await (await fetch(L.settings.api+"?event="+encodeURIComponent(n.event||n.title),{credentials:"omit"})).json();if(j.ok)(j.signups||[]).forEach(x=>names.push(String(x.name||"").trim()));}catch(e){/* Google-Tabelle nicht erreichbar: mit den Zusagen von der Website weitermachen */}}
   const DISP={"niklas":"Niklas","p. diddy":"P. Diddy","jonny":"Jonny","philipp":"Philipp","tobi":"Tobi","magg":"Magg","oli":"Oli","anonym":"Schröder","mystery guest":"Schröder","patrick":"Schröder","schröder":"Schröder","schroeder":"Schröder","domi c":"Domi C"};names=names.map(x=>DISP[canonName(x)]||x);
