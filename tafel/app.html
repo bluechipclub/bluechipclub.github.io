@@ -475,8 +475,9 @@ input,select,textarea{background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5
 const PREVIEW=false;
 /* 10.12. Tim: ZENTRALE-Modus – die Tafel läuft im Handy mit (unsichtbar eingebettet), jeder Knopf wirkt sofort hier, der Fernseher ist nur Anzeige.
    Einschalten mit app.html?z=1 (merkt sich das Handy), ausschalten mit ?z=0. */
-const ZM=(()=>{try{const q=new URLSearchParams(location.search).get("z");if(q==="1")localStorage.setItem("bcc-z-on","1");if(q==="0")localStorage.setItem("bcc-z-on","0");return localStorage.getItem("bcc-z-on")==="1";}catch(e){return false;}})();
-const ZT=ZM?(()=>{try{const t=localStorage.getItem("bcc-z-cur")||"";return /^z-[a-z0-9-]{4,60}$/.test(t)?t:"";}catch(e){return "";}})():"";
+const ZM=(()=>{try{const q=new URLSearchParams(location.search).get("z");if(q==="1")localStorage.setItem("bcc-z-on","1");if(q==="0")localStorage.setItem("bcc-z-on","0");return localStorage.getItem("bcc-z-on")!=="0";}catch(e){return true;}})(); /* 10.12. abends: Zentrale ist Standard */
+const Z_TODAY="z-20261210-tnc";
+const ZT=ZM?(()=>{try{const t=localStorage.getItem("bcc-z-cur")||"";return /^z-[a-z0-9-]{4,60}$/.test(t)?t:Z_TODAY;}catch(e){return Z_TODAY;}})():"";
 let ZC={ok:false,others:0};
 const KEY=ZM?"bcc-"+(ZT||"z-keins"):PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-tn-2026-12-10";
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";

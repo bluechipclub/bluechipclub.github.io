@@ -30,7 +30,8 @@ const Q=new URLSearchParams(location.search),ok=t=>/^z-[a-z0-9-]{4,60}$/.test(t|
 function go(t){const q=new URLSearchParams();q.set("t",t);q.set("tv","1");if(Q.get("tisch"))q.set("tisch",Q.get("tisch"));location.replace("./?"+q.toString());}
 let last="";try{last=localStorage.getItem("bcc-z-tv")||"";}catch(e){}
 /* niemand antwortet (Handy gesperrt): nach 8 s das zuletzt gezeigte Turnier öffnen, es holt sich den Stand selbst */
-if(ok(last))setTimeout(()=>go(last),8000);
+const DEF="z-20261210-tnc"; /* aktuelles Turnier, falls das Handy gerade gesperrt ist */
+setTimeout(()=>go(ok(last)?last:DEF),4000);
 const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 sc.onload=()=>{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
   const ch=c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});

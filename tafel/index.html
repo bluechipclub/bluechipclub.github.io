@@ -628,6 +628,9 @@ const PREVIEW=false;
 /* 10.12. Tim: ZENTRALE-Modus (?t=z-…). Das Handy ist die Zentrale: die Tafel läuft im Handy mit (eingebettet, ?embed=1), jedes Gerät rechnet selbst,
    Abgleich über eine Versionsnummer (S.rev). Ohne ?t= läuft alles wie bisher (Haupttafel/Spiegel). */
 const ZQ=new URLSearchParams(location.search),ZKEY=(ZQ.get("t")||"").toLowerCase(),MODE2=/^z-[a-z0-9-]{4,60}$/.test(ZKEY),EMBED=MODE2&&ZQ.get("embed")==="1";
+const Z_TODAY="z-20261210-tnc"; /* 10.12. Tim: Thursday Night Classic läuft schon im Zentrale-Modus, Handy legt es aus fresh() an */
+/* 10.12. Tim: bluechipclub.de/tafel/ (Code 007) ist nur noch Anzeige → anzeige.html. Alte Haupttafel nur noch mit ?rolle=haupt */
+if(!MODE2&&!ZQ.get("rolle")&&window.top===window){location.replace("anzeige.html"+(ZQ.get("tisch")?"?tisch="+ZQ.get("tisch"):""));}
 if(EMBED){document.documentElement.classList.add("embed");
   /* im Handy stumm: Ton und Clips laufen nur auf dem Fernseher */
   try{const pl0=HTMLMediaElement.prototype.play;HTMLMediaElement.prototype.play=function(){this.muted=true;this.volume=0;return pl0.call(this);};
@@ -687,7 +690,7 @@ function zFromCfg(c){const names=(c.players||[]).map(x=>String(x).trim()).filter
     players:names.map(n=>({name:n,entries:[{t:null,lvl:0,paid:"bar"}],out:null})),syncSeen:names.slice(),dealer:Math.max(0,names.length-1)});
   return o;}
 if(MODE2&&!HAD_LOCAL){let c=null;try{c=JSON.parse(localStorage.getItem(KEY+"-cfg")||"null");}catch(e){}
-  if(c){S=zFromCfg(c);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}else{S.rev=0;S.revBy="";S.zt=ZKEY;}}
+  if(c){S=zFromCfg(c);try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}else if(EMBED&&ZKEY===Z_TODAY){S.rev=1;S.revBy="cfg";S.zt=ZKEY;try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}else{S.rev=0;S.revBy="";S.zt=ZKEY;}}
 /* 12.11.: Rebuy kostet heute 15 P (nicht 25) */
 /* 22.11. Monday Classic: Entry 15 P in den Pot (+5 P Anwesenheit separat an Tim, nie im Pot), jeder Rebuy 15 P, unbegrenzt bis Ende Level 8, kein Bounty */
 function fixRebuy(){let ch=false;if(!S.rb15){if(S.rebuy===25)S.rebuy=15;S.rb15=1;ch=true;}if(!S.mc15){S.mc15=1;ch=true;if(!S.started){S.buyin=20;S.fee=5;S.rebuy=15;S.feeRe=0;S.maxRe=null;S.reLvl=8;S.bounty=0;S.mystery=0;S.bchips=0;S.title="Thursday Night Classic";}}return ch;}
