@@ -1,5 +1,5 @@
 /* Stream Deck: the phone remote sends {op:"clip",id}; the clip plays at once, full screen, with sound.
-   All clips are preloaded when the board opens, so a tap only has to travel phone -> ntfy -> laptop. */
+   Clips are downloaded one after another into memory when the board opens (see load()). */
 (function(){
 "use strict";
 const css=document.createElement("style");
@@ -22,6 +22,11 @@ css.textContent=`
 .clipov .crek b{display:block;font-size:4.2vw;line-height:1.05;font-weight:850;color:#fff;margin-top:.4vw}
 .clipov .crek i{display:block;font-style:normal;font-size:2vw;color:#f3d68f;margin-top:.5vw;font-weight:650}
 @keyframes crek{0%{opacity:0;transform:translate(-50%,-30%) scale(.8)}60%{opacity:1;transform:translate(-50%,0) scale(1.06)}100%{transform:translate(-50%,0) scale(1)}}
+.clipov .cld{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:1vw;padding:1vw 2vw;border-radius:99px;background:rgba(10,10,10,.8);border:1px solid rgba(226,184,87,.5);color:#f3d68f;font:700 1.6vw/1.2 var(--sans,system-ui)}
+.clipov .cld[hidden]{display:none}
+.clipov .cld i{width:1.6vw;height:1.6vw;border-radius:50%;border:.25vw solid rgba(226,184,87,.3);border-top-color:#e2b857;animation:cldr .8s linear infinite}
+.clipov .cld small{font-weight:500;color:#bdbdb8}
+@keyframes cldr{to{transform:rotate(360deg)}}
 #clipUnlock{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);z-index:95;font:800 3vw/1.2 var(--sans,system-ui);padding:2.4vw 4vw;border-radius:1.6vw;border:2px solid #e2b857;background:rgba(10,10,10,.94);color:#f3d68f;box-shadow:0 2vh 6vh rgba(0,0,0,.8);cursor:pointer;text-align:center}
 #clipUnlock small{display:block;font-size:1.4vw;font-weight:500;color:#bdbdb8;margin-top:.8vw}
 #clipUnlock[hidden]{display:none}
@@ -38,20 +43,40 @@ let CL={},cur=null,bgWas=false,hideT=null;
    So ALL clips play in this one element (pv); the tap on "Ton" unlocks it with a silent mini clip. */
 const pv=document.createElement("video");pv.className="cv";pv.playsInline=true;pv.setAttribute("playsinline","");pv.setAttribute("webkit-playsinline","");pv.preload="auto";
 ov.insertBefore(pv,ov.querySelector(".ccap"));
+const ld=document.createElement("div");ld.className="cld";ld.hidden=true;ld.innerHTML='<i></i><b>Clip lädt …</b><small></small>';ov.appendChild(ld);
 let pvOk=false;
-const box=document.createElement("div");box.style.cssText="position:fixed;width:1px;height:1px;left:-9px;top:-9px;overflow:hidden;opacity:0;pointer-events:none";
-document.body.appendChild(box);
-function load(){   // hidden muted copies only warm the browser cache so a clip starts fast
+/* 10.12. Fix: früher 20 versteckte Videos gleichzeitig vorgeladen -> Hostinger lieferte jeden Clip in 20-40 s, der angetippte Clip
+   stand hinten in der Schlange und lud nicht. Jetzt: Clips nacheinander komplett in den Speicher laden (blob), Spieler am Tisch zuerst.
+   Tippt jemand einen Clip, der noch nicht da ist, stoppt das Vorladen, damit dieser Clip die ganze Leitung bekommt. */
+let Q=[],qBusy=null,qAbort=null,qHold=false;
+function today(){try{return (S&&S.players||[]).map(p=>String(p.name).toLowerCase());}catch(e){return [];}}
+function own(c,names){const ps=Array.isArray(c.p)?c.p:[c.p];return ps.some(x=>names.includes(String(x).toLowerCase()));}
+function queue(){const n=today();Q=Object.values(CL).filter(x=>!x.u&&!x.bad).sort((a,b)=>(own(b.c,n)?1:0)-(own(a.c,n)?1:0));pump();}
+function pump(){
+  if(qBusy||qHold)return;const x=Q.shift();if(!x)return;if(x.u){pump();return;}
+  qBusy=x;const ac2=("AbortController" in window)?new AbortController():null;qAbort=ac2;
+  const to=setTimeout(()=>{try{ac2&&ac2.abort();}catch(e){}},120000);
+  fetch(x.src,ac2?{signal:ac2.signal}:{}).then(r=>{if(!r.ok)throw new Error(r.status);return r.blob();}).then(b=>{
+    if(CL[x.c.id]===x&&b&&b.size>1000)x.u=URL.createObjectURL(b);
+  }).catch(()=>{if(qHold)return;x.fail=(x.fail||0)+1;if(x.fail>=3)x.bad=1;}).finally(()=>{clearTimeout(to);qBusy=null;qAbort=null;
+    if(!x.u&&!x.bad&&!qHold)Q.push(x);setTimeout(pump,x.u?50:3000);});
+}
+function hold(){qHold=true;if(qBusy&&qAbort){try{qAbort.abort();}catch(e){}}}
+function release(){if(!qHold)return;qHold=false;setTimeout(queue,1500);}
+function load(){
   fetch("clips/clips.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{
     (j.clips||[]).forEach(c=>{
       if(CL[c.id]&&CL[c.id].src===c.src){CL[c.id].c=c;return;}
-      const v=document.createElement("video");v.muted=true;v.src=c.src;v.preload="auto";v.playsInline=true;
-      box.appendChild(v);try{v.load();}catch(e){}
-      CL[c.id]={c,v,src:c.src};
+      if(CL[c.id]&&CL[c.id].u)try{URL.revokeObjectURL(CL[c.id].u);}catch(e){}
+      CL[c.id]={c,src:c.src,u:null};
     });
+    queue();
   }).catch(()=>{});
 }
 load();setInterval(load,5*60000);
+setInterval(()=>{if(!qBusy&&!qHold&&!cur)queue();},60000);
+window.clipUrl=src=>{for(const k in CL){const x=CL[k];if(x.src===src&&x.u)return x.u;}return src;};
+window.clipLoadState=()=>{const a=Object.values(CL);return {ready:a.filter(x=>x.u).length,total:a.length,busy:qBusy&&qBusy.c.id,hold:qHold};};
 function unlockAll(){
   try{if(typeof ac==="function")ac();}catch(e){}
   if(pvOk||cur)return;
@@ -75,6 +100,7 @@ function stop(){
   if(!cur)return false;
   cur=null;clearTimeout(hideT);
   try{pv.pause();}catch(e){}try{bgv.pause();bgv.removeAttribute("src");}catch(e){}
+  ld.hidden=true;release();
   ov.classList.remove("on");setTimeout(()=>{if(!cur)ov.hidden=true;},160);
   duckOff();return true;
 }
@@ -84,7 +110,9 @@ function play(id){
   ub.hidden=true;
   cur=x;const c=x.c;clearTimeout(hideT);
   try{pv.pause();}catch(e){}
-  if(pv.dataset.src!==c.src){pv.src=c.src;pv.dataset.src=c.src;}
+  const url=x.u||c.src;   // fertig geladen = sofort aus dem Speicher, sonst direkt vom Server (Vorladen pausiert)
+  if(!x.u)hold();
+  if(pv.dataset.src!==url){pv.src=url;pv.dataset.src=url;}
   try{pv.currentTime=0;}catch(e){}
   pv.muted=false;pv.volume=1;
   ov.querySelector("h2").textContent=c.p==="Alle"?"":c.p;ov.querySelector("p").textContent=c.t||"";
@@ -96,8 +124,13 @@ function play(id){
   if(p&&p.catch)p.catch(()=>{ // browser blocked sound: play silent instead and ask for one tap
     if(cur!==x)return;pv.muted=true;pv.play().catch(()=>{});
     pvOk=false;ub.hidden=false;if(typeof toast==="function")toast("🔇 Einmal auf die Tafel tippen, dann kommt der Ton");});
-  try{bgv.src=c.src;bgv.currentTime=0;bgv.play().catch(()=>{});}catch(e){}
-  hideT=setTimeout(()=>{if(cur===x)stop();},((isFinite(pv.duration)&&pv.duration&&pv.dataset.src===c.src?pv.duration:60)+3)*1000);
+  try{if(x.u){bgv.src=x.u;bgv.currentTime=0;bgv.play().catch(()=>{});}else{bgv.removeAttribute("src");}}catch(e){}  // Hintergrund nur aus dem Speicher, sonst lädt der Clip doppelt
+  ld.hidden=pv.readyState>=3;
+  const arm=()=>{clearTimeout(hideT);hideT=setTimeout(()=>{if(cur===x)stop();},((isFinite(pv.duration)&&pv.duration?pv.duration:60)+3)*1000);};
+  pv.onplaying=()=>{if(cur!==x)return;ld.hidden=true;arm();};pv.onwaiting=()=>{if(cur===x)ld.hidden=false;};
+  arm();
+  clearTimeout(play.slow);play.slow=setTimeout(()=>{if(cur===x&&pv.readyState<3)ld.querySelector("small").textContent="Netz ist langsam – Clip kommt gleich";},6000);
+  ld.querySelector("small").textContent="";
 }
 window.clipStop=stop;
 window.clipCmd=function(c){

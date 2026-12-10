@@ -1574,7 +1574,7 @@ function introShow(list,done,o){o=o||{};
     const cl=!o.label&&!o.noClips?introClip(list[k].name):null;
     if(cl&&clipK!==k){clipK=k;inClip=true;const p=list[k],me=k,lastC=k===list.length-1;
       const plc=o.placeFn?esc(o.placeFn(p,k)):lastC?'Platz '+(k+1)+' · Dealer-Platz':'Platz '+(k+1)+' von '+list.length;
-      box.classList.remove("bd");box.innerHTML='<div class="inClip"><video src="'+cl+'" playsinline preload="auto"></video></div><div class="inT"><div class="eyebrow">'+plc+'</div><h3>'+esc(p.name)+'</h3><div class="dots">'+list.map((_,j)=>'<i class="'+(j<k?"d":j===k?"on":"")+'"></i>').join("")+'</div></div>';
+      box.classList.remove("bd");box.innerHTML='<div class="inClip"><video src="'+(window.clipUrl?clipUrl(cl):cl)+'" playsinline preload="auto"></video></div><div class="inT"><div class="eyebrow">'+plc+'</div><h3>'+esc(p.name)+'</h3><div class="dots">'+list.map((_,j)=>'<i class="'+(j<k?"d":j===k?"on":"")+'"></i>').join("")+'</div></div>';
       box.hidden=false;box.classList.remove("go");void box.offsetWidth;box.classList.add("go");
       const v=box.querySelector("video");const fin=()=>{if(!intro||k!==me||!inClip)return;clearTimeout(intro.t);inClip=false;step();};
       intro.stopVid=()=>{try{v.pause();}catch(e){}};v.onended=fin;v.onerror=fin;
@@ -2315,6 +2315,6 @@ buildSeats();render();setInterval(tick,250);tick();pushState();
 if(!MODE2){poll();setInterval(poll,POLL_MS);setTimeout(pollApi,4000);setInterval(pollApi,65000);}else{const lv=$("live");if(lv)lv.style.display="none";}
 showCtrl();
 </script>
-<script>if(!/[?&]embed=1/.test(location.search))document.write('<script src="clips.js?v=5"><\/script>');</script>
+<script>if(!/[?&]embed=1/.test(location.search))document.write('<script src="clips.js?v=6"><\/script>');</script>
 </body>
 </html>
