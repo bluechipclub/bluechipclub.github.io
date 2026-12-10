@@ -1330,7 +1330,7 @@ if(window.ResizeObserver)new ResizeObserver(zFit).observe($("zhost"));
 
 /* ---------- Neues Turnier am Handy eröffnen ---------- */
 const ZPL=["Tim","Niklas","Manu","Nico","Magg","Kevin","Jonny","Zeno","Philipp","P. Diddy","Dede","Domi C","Oli","Benno","Chris","Jan","Tobi","Max","Felix","Schröder","Severin","Esbi","Pasi","Timo"];
-const ZBL=[[100,200],[200,300],[200,400],[300,600],[400,800],[500,1000],[600,1200],[1000,2000],[1500,3000],[2000,4000],[2500,5000],[3000,6000],[4000,8000],[5000,10000],[6000,12000],[8000,16000],[10000,20000],[15000,30000],[20000,40000]];
+const ZBL=[[100,200],[200,300],[200,400],[300,600],[400,800],[500,1000],[600,1200],[800,1600],[1000,2000],[1500,3000],[2000,4000],[2500,5000],[3000,6000],[4000,8000],[5000,10000],[6000,12000],[8000,16000],[10000,20000],[15000,30000],[20000,40000]];
 function zLevels(ante,p1,re,pm){const out=[];ZBL.forEach(([sb,bb],k)=>{const n=k+1;out.push(ante>0&&n>=ante?{sb,bb,ante:bb}:{sb,bb});
   if(n===p1)out.push({brk:pm,note:re&&n<re?"Pause · Rebuys an der Kasse":"Pause"});if(re&&n===re&&n!==p1)out.push({brk:pm,note:"Rebuys vorbei, 100er hochtauschen"});});return out;}
 function zParse(t){const out=[];for(const raw of String(t).split("\n")){const x=raw.trim();if(!x)continue;let m=x.match(/^pause\s+(\d+)\s*(.*)$/i);if(m){out.push({brk:+m[1],note:m[2]||"Pause"});continue;}

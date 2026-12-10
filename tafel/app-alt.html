@@ -569,7 +569,7 @@ const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padSta
    „Uhr nur am Handy“: Level, Zeit, Blinds, nächstes Level und Pause laufen komplett hier, ohne Haupttafel.
    Knockouts/Rebuys brauchen weiter eine Haupttafel (z. B. iPad). Struktur = Tafel Thursday Night Classic 10.12. (wie Monday Classic 07.12., aber 25-Min-Level) */
 const T0=Date.now();
-const SOLO_LV=[{sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}];
+const SOLO_LV=[{sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:800,bb:1600,ante:1600},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}];
 const SOLO_MIN=25,SOLO_RE=8,SOLO_K="bcc-app-solo-"+KEY;
 let SOLO=(()=>{try{return JSON.parse(localStorage.getItem(SOLO_K)||"null");}catch(e){return null;}})()||{on:false,i:0,running:false,endAt:null,left:null};
 const soloOn=()=>!!SOLO.on&&!ARCH&&!ZM;
@@ -1099,7 +1099,7 @@ function zPos(){const H=$("zhost");if(H){const F=$("zfr");
 function zBigSet(on){zBig=!!on;buzz(10);if(on)wake();}
 /* Neues Turnier am Handy eröffnen */
 const ZPL=["Tim","Niklas","Manu","Nico","Magg","Kevin","Jonny","Zeno","Philipp","P. Diddy","Dede","Domi C","Oli","Benno","Chris","Jan","Tobi","Max","Felix","Schröder","Severin","Esbi","Pasi","Timo"];
-const ZBL=[[100,200],[200,300],[200,400],[300,600],[400,800],[500,1000],[600,1200],[1000,2000],[1500,3000],[2000,4000],[2500,5000],[3000,6000],[4000,8000],[5000,10000],[6000,12000],[8000,16000],[10000,20000],[15000,30000],[20000,40000]];
+const ZBL=[[100,200],[200,300],[200,400],[300,600],[400,800],[500,1000],[600,1200],[800,1600],[1000,2000],[1500,3000],[2000,4000],[2500,5000],[3000,6000],[4000,8000],[5000,10000],[6000,12000],[8000,16000],[10000,20000],[15000,30000],[20000,40000]];
 function zLevels(ante,p1,re,pm){const out=[];ZBL.forEach(([sb,bb],k)=>{const n=k+1;out.push(ante>0&&n>=ante?{sb,bb,ante:bb}:{sb,bb});
   if(n===p1)out.push({brk:pm,note:re&&n<re?"Pause · Rebuys an der Kasse":"Pause"});if(re&&n===re&&n!==p1)out.push({brk:pm,note:"Rebuys vorbei, 100er hochtauschen"});});return out;}
 function zParse(t){const out=[];for(const raw of String(t).split("\n")){const x=raw.trim();if(!x)continue;let m=x.match(/^pause\s+(\d+)\s*(.*)$/i);if(m){out.push({brk:+m[1],note:m[2]||"Pause"});continue;}
