@@ -95,7 +95,7 @@ const stufen = lv ? Function('return [' + lv[1] + ']')().map((l) => l.brk
 
 const n = S.next || {};
 const club = {
-  hinweis: 'Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielgeld: Einheit P.',
+  hinweis: 'Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.',
   erzeugt: new Date().toISOString(),
   einheit: S.unit || 'P',
   punkteregel: { platz: [1, 2, 3, 4, 5, 6].map((i) => Number(P['p' + i]) || 0), teilnahme: Number(P.teil) || 0 },

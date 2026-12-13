@@ -434,6 +434,8 @@ body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;bac
 .seat2.mw .av,.seat2.mw img{box-shadow:0 0 0 3px #e2b857,0 0 22px rgba(226,184,87,.6)}
 .seat2 .hd2{color:#f3d68f}
 </style>
+<script>/* 13.12. Tim: öffentliche Anzeige geldfrei (Stream). Kein Preisgeld, keine Kasse auf dem Fernseher. ?geld=1 zeigt es wie früher. */window.GELDFREI=!/[?&]geld=1/.test(location.search);if(window.GELDFREI)document.documentElement.classList.add("geldfrei");</script>
+<style>.geldfrei .box.pot,.geldfrei #potc{display:none!important}</style>
 </head>
 <body>
 <canvas id="fx" aria-hidden="true"></canvas>
@@ -653,7 +655,7 @@ const P=n=>fmt(n)+" P";
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 const DEFAULT_LEVELS=[ /* 10.12. Thursday Night Classic (Tim): 25-Min-Level, sonst wie Monday Classic 07.12. · 07.12. Monday Classic (Tim): 22-Min-Level, Level 1 = 100/200, 25.000 Stack, BB-Ante ab Level 3, Pause nach Level 5, Rebuys bis Ende Level 8, danach zweite Pause */
- {sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:800,bb:1600,ante:1600},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}
+ {sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys möglich"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:800,bb:1600,ante:1600},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}
 ];
 const NAMES=["Manu","Kevin","Dede","Niklas","Philipp","Magg","Nico","P. Diddy","Jonny","Tim"]; /* 10.12. Tim: 10 Spieler (Johnny = Jonny, „Mac, The Poet“ = Magg, P. Diddy = Alex). Manu Platz 1 (Tim 23.11.), Tim Platz 10 = Dealer, Rest zufällig ausgelost */ /* 07.12. alt: ["Niklas","Nico","Jonny","Domi C","Magg","Zeno","Tim"] */ /* 07.12. 18:55 Tim: Jonny, Magg (Mark), Nico, Zeno, Niki, Domi C + Tim. Reihenfolge = zufällig ausgeloste Plätze, Tim zuletzt = Dealer */ /* 07.12. Monday Classic: Zusagen kommen per syncSignups („Monday Classic 07.12.“) oder per App „Nachmelden“; Tim bleibt zuletzt = Dealerplatz */ /* 04.12. alt: ["Jonny","Zeno","Max","Manu","Dede","Magg","Tim"] */ /* 04.12. Tim: Friday Night Classic, 7 Spieler (Dede neu). Reihenfolge = zufällig ausgeloste Plätze 1–6, Tim Platz 7 = Dealer */ /* 02.12. Tim: Wednesday Deep Stack, Esben raus, Kevin rein. Reihenfolge = zufällig ausgeloste Plätze 1–5, Tim Platz 6 = Dealer */ /* 26.11. Tim: Jonas (=Jonny), Max, Niklas, Magg „The Poet“, Sino (=Zeno), Manu + Tim. Tim zuletzt = Dealerplatz, Manu direkt davor. Weitere Zusagen kommen per syncSignups („Thursday Deep Stack Turbo 26.11.“) dazu. */ /* 23.11. 15:57 Tim: Niki kommt dazu (10 Spieler). Reihenfolge = Platz 1 … 10 vor dem Auslosen: Severin links neben Tim, dann Anonym, Manu direkt rechts neben Tim, Tim zuletzt = Dealerplatz an der Chip-Ablage */ /* 23.11.: Zusagen aus der Google-Tabelle („Monday Classic 23.11.“), Anonym = Severins Gast. Neue Zusagen kommen weiter per syncSignups dazu. */
 // minigames: bb = stake in big blinds of the current level
@@ -1024,7 +1026,7 @@ function render(){
   $("lvl").textContent=L.brk?"Pause":"Level "+playNum(S.i);
   const c=$("clock");c.innerHTML=mmss(left).replace(/\d/g,'<span class="d">$&</span>');
   c.className="clock"+(!S.running?" paused":left<=10?" crit":left<=60?" warn":"");
-  $("cur").innerHTML=L.brk?esc(L.note||"Pause")+"<small>"+L.brk+" Minuten</small>":fmt(L.sb)+" / "+fmt(L.bb)+"<small>Small / Big Blind"+(L.ante?" · BB-Ante "+fmt(L.ante):"")+"</small>";
+  $("cur").innerHTML=L.brk?esc(gf(L.note||"Pause"))+"<small>"+L.brk+" Minuten</small>":fmt(L.sb)+" / "+fmt(L.bb)+"<small>Small / Big Blind"+(L.ante?" · BB-Ante "+fmt(L.ante):"")+"</small>";
   $("bar").style.width=(d?100*(1-left/d):0)+"%";
   const st=$("state");st.textContent=S.running?(L.brk?"Pause läuft":"Läuft"):(S.started?"Pausiert":"Bereit · Shuffle up and deal");st.className="state"+(S.running?" go":"");
   const N=LEVELS[S.i+1];$("nxt").innerHTML=N?(N.brk?"Pause <small>"+N.brk+" Min</small>":fmt(N.sb)+" / "+fmt(N.bb)+(N.ante?" <small>Ante "+fmt(N.ante)+"</small>":"")+" <small>Level "+playNum(S.i+1)+"</small>"):"Letztes Level";
@@ -1043,7 +1045,7 @@ function render(){
   $("ent").textContent=te;
   const avg=a?(te*S.stack+allP().filter(p=>p.eb).length*(S.eb||0))/a:0;$("avg").textContent=fmt(avg);$("avgbb").textContent=curBB()?fmt(avg/curBB()):"–";
   const rb=$("reb");
-  if(rebuyOpen()){const n=S.reLvl;rb.textContent=n==null?"Rebuy offen":"Rebuy offen bis Ende Level "+n+" · "+P(S.rebuy);rb.className="full rebuy";}
+  if(rebuyOpen()){const n=S.reLvl;rb.textContent=n==null?"Rebuy offen":"Rebuy offen bis Ende Level "+n+(window.GELDFREI?"":" · "+P(S.rebuy));rb.className="full rebuy";}
   else{rb.textContent="Rebuy-Phase vorbei · Freezeout";rb.className="full rebuy closed";}
   const g=S.active&&GAMES[S.active];
   $("gameBox").hidden=!g;if(g){$("gameT").textContent=S.active;$("gameS").textContent=g.short+(g.bb?" · "+stakeTxt(S.active):"");}
@@ -1060,10 +1062,10 @@ function renderTicker(){
   if(S.pend&&S.pend.op==="merge")parts.push("🏆 Final Table: alle an den großen Tisch");
   if(S.pend&&S.pend.op==="swap")parts.push("⇄ Tischwechsel: großer Tisch und Tisch 2 tauschen komplett");
   if(twoT())parts.push("Großer Tisch "+atTbl(1).length+" · Tisch 2 "+atTbl(2).length+" Spieler");
-  if(rebuyOpen())parts.push("Rebuy "+P(S.rebuy)+" bis Ende Level "+(S.reLvl??"∞")+(S.maxRe!=null?" · max. "+S.maxRe:""));
-  if(S.cash)parts.push("💵 "+S.cash);
-  {const op=allP().filter(p=>p.entries.some(e=>e.paid==="offen")).map(p=>p.name);if(op.length)parts.push("Noch offen an der Kasse: "+op.join(", "));}
-  const pays=payouts();parts.push("Preise: "+pays.map((v,k)=>(k+1)+". "+P(v)).join(" · "));
+  if(rebuyOpen())parts.push((window.GELDFREI?"Rebuys":"Rebuy "+P(S.rebuy))+" bis Ende Level "+(S.reLvl??"∞")+(S.maxRe!=null?" · max. "+S.maxRe:""));
+  if(S.cash&&!window.GELDFREI)parts.push("💵 "+S.cash);
+  if(!window.GELDFREI){const op=allP().filter(p=>p.entries.some(e=>e.paid==="offen")).map(p=>p.name);if(op.length)parts.push("Noch offen an der Kasse: "+op.join(", "));}
+  if(!window.GELDFREI){const pays=payouts();parts.push("Preise: "+pays.map((v,k)=>(k+1)+". "+P(v)).join(" · "));}
   if(rule&&parts.length>3)parts.splice(Math.ceil(parts.length/2),0,rule); /* Regel kommt pro Durchlauf zweimal */
   parts.push("Ein Abend, zehn Plätze, ein Name auf dem Wanderpokal");
   const txt=parts.join("      ◆      ");
@@ -1099,7 +1101,7 @@ function advance(){
   if(S.active&&S.active!=="7-2 Bonus")S.active=null;
   if(LEVEL_SOUND)levelSound();save();
   const L=LEVELS[S.i];
-  announce({eyebrow:L.brk?"Pause":"Neues Level",title:L.brk?(L.note||"Pause"):"Level "+playNum(S.i),text:L.brk?L.brk+" Minuten. Rebuys jetzt an der Kasse.":"Blinds jetzt "+fmt(L.sb)+" / "+fmt(L.bb)+(L.ante?", Big-Blind-Ante "+fmt(L.ante):"")+".",sec:8});
+  announce({eyebrow:L.brk?"Pause":"Neues Level",title:L.brk?gf(L.note||"Pause"):"Level "+playNum(S.i),text:L.brk?L.brk+" Minuten."+(rebuyOpen()?" Rebuys jetzt möglich.":""):"Blinds jetzt "+fmt(L.sb)+" / "+fmt(L.bb)+(L.ante?", Big-Blind-Ante "+fmt(L.ante):"")+".",sec:8});
   if(L.brk)setTimeout(swapCheck,9000);
 }
 function tick(){
@@ -1151,6 +1153,7 @@ const CHIPC={blau:["🔵","Blau"],gelb:["🟡","Gelb"],rot:["🔴","Rot"],gruen:
 const bcol=()=>Object.assign({keep:"blau",cash:"gelb"},S.bcol||{});
 const CE=k=>(CHIPC[bcol()[k]]||CHIPC[k==="keep"?"blau":"gelb"])[0],CN=k=>(CHIPC[bcol()[k]]||CHIPC[k==="keep"?"blau":"gelb"])[1];
 function bRuleText(){return "🎯 Bounty-Chips: "+CE("cash")+" "+CN("cash")+" = auszahlbar, sofort in die Tasche (am Ende 5 P pro Chip)  ·  "+CE("keep")+" "+CN("keep")+" = dein Kopfgeld, bleibt vor dir auf dem Tisch  ·  Rauswurf: Wer rausfliegt, gibt dem Werfer alle "+CE("keep")+". Die Hälfte tauscht der Werfer bei "+(S.bank||"Tim")+" gegen "+CE("cash")+", die andere Hälfte bleibt als "+CE("keep")+" auf seinem Kopf. Geht es nicht auf: die größere Hälfte bleibt auf dem Kopf, die kleinere wird ausgezahlt  ·  Rebuy = neuer Kopf mit 2 "+CE("keep");}
+function gf(s){return window.GELDFREI?String(s||"").replace(/ an der Kasse/g," möglich"):s;}
 function announce(o){if(isHaupt()&&typeof fx==="function")fx("ann",{o:{eyebrow:o.eyebrow,title:o.title,text:o.text,stake:o.stake,stakesub:o.stakesub,html:o.html,btn:o.btn,sec:o.sec}});
   const b=$("annBox");
   b.innerHTML='<div class="eyebrow">'+esc(o.eyebrow||"")+'</div><h3>'+esc(o.title||"")+'</h3>'+(o.text?'<p>'+esc(o.text)+'</p>':"")+(o.stake?'<div class="stake">'+esc(o.stake)+'</div>':"")+(o.stakesub?'<div class="stakesub">'+esc(o.stakesub)+'</div>':"")+(o.html||"")+'<div><button class="b pri" type="button" id="annOk">'+esc(o.btn||"OK")+'</button></div>';
@@ -1772,7 +1775,7 @@ function runCmd(c){
     case "players":openPlayers();break;
     case "spotlight":spotlight(c);break;
     case "cards":if(intro)intro.stop();closeAll();$("ann").hidden=true;introShow(S.players.filter(p=>c.all||!p.out),null,{mute:c.mute!==false,label:c.label||"Die Spieler",sec:c.sec||6});break;
-    case "entries":{const te=totalEntries(),re=te-S.players.length;announce({eyebrow:"Heute Abend",title:te+" Entries",text:S.players.length+" Buy-ins + "+re+(re===1?" Rebuy":" Rebuys")+" · Preisgeld "+P(potOf()),sec:c.sec||25});break;}
+    case "entries":{const te=totalEntries(),re=te-S.players.length;announce({eyebrow:"Heute Abend",title:te+" Entries",text:S.players.length+" Spieler + "+re+(re===1?" Rebuy":" Rebuys")+(window.GELDFREI?"":" · Preisgeld "+P(potOf())),sec:c.sec||25});break;}
     case "restart":restartTournament();break;
     case "swapseat":if(swapSeat(c.a,c.b)){buildSeats();toast(c.a+" ⇄ "+c.b);}break;
     case "undo":{const p=pl(c.name);if(p)undoRebuy(p);break;}

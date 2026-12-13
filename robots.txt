@@ -1,0 +1,3 @@
+# Private Seite einer Freundesrunde. Bitte nicht indexieren.
+User-agent: *
+Disallow: /
