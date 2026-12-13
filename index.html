@@ -1,4 +1,4 @@
-<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04070e"><meta name="description" content="Wednesday Deep Stack heute, Mi 02.12. um 18:00. Nur 9 Plätze, jetzt anmelden."><meta property="og:type" content="website"><meta property="og:title" content="Blue Chip Club"><meta property="og:description" content="Wednesday Deep Stack heute, Mi 02.12. um 18:00. Nur 9 Plätze, jetzt anmelden."><meta property="og:url" content="https://bluechipclub.github.io/"><meta property="og:image" content="https://bluechipclub.github.io/og.jpg?v=3"><meta property="og:image:secure_url" content="https://bluechipclub.github.io/og.jpg?v=3"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bluechipclub.github.io/og.jpg?v=3"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0;padding:0}[hidden]{display:none!important}/* Hero „Blue Chip. Jetzt auch online.“ (19.11.) – schlicht wie die NFP-Promo: Titel, ein Knopf, schräges Bild */
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#04070e"><meta name="description" content="Wednesday Deep Stack heute, Mi 02.12. um 18:00. Nur 9 Plätze, jetzt anmelden."><meta property="og:type" content="website"><meta property="og:title" content="Blue Chip Club"><meta property="og:description" content="Wednesday Deep Stack heute, Mi 02.12. um 18:00. Nur 9 Plätze, jetzt anmelden."><meta property="og:url" content="https://bluechipclub.github.io/"><meta property="og:image" content="https://bluechipclub.github.io/og.jpg?v=3"><meta property="og:image:secure_url" content="https://bluechipclub.github.io/og.jpg?v=3"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://bluechipclub.github.io/og.jpg?v=3"><link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="apple-touch-icon" href="icon-180.png"><style>body{margin:0;padding:0}[hidden]{display:none!important}/* Hero „Blue Chip. Jetzt auch online.“ (19.11.) – schlicht wie die NFP-Promo: Titel, ein Knopf, schräges Bild */
 .kino .ob-copy { gap: 22px; }
 .ob-new { display: inline-flex; align-items: center; gap: 9px; padding: 7px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--blue2, #8fb0ff); border: 1px solid rgb(143 176 255 / .5); background: rgb(47 107 255 / .14); }
 .ob-new i { width: 8px; height: 8px; border-radius: 50%; background: #e5675c; animation: obPulse 1.6s infinite; }
@@ -145,11 +145,9 @@
 @keyframes rokIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:none}}@keyframes rokTick{to{stroke-dashoffset:0}}
 </style></head><body><title>Blue Chip Club</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@300..700&family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
-/* Layout: Poker-Lobby. Feste Kopfleiste, darunter ein Bento-Raster (12 Spalten): großes Siegerbild links, Preispool und Champion rechts, darunter Rangliste, beste Hand, Siegerwand. Eine Schrift (Geist) plus Geist Mono für Zahlen. Gold, Schwarz, Grau. */
+/* Layout: Poker-Lobby. Feste Kopfleiste, darunter ein Bento-Raster (12 Spalten): großes Siegerbild links, Champion rechts, darunter Rangliste, beste Hand, Siegerwand. Eine Schrift (Geist) plus Geist Mono für Zahlen. Gold, Schwarz, Grau. */
 :root {
   --bg: #0a0a0a;
   --surface: #121212;
@@ -249,7 +247,7 @@ section.view { display: grid; gap: 16px; }
 .hero .meta { color: rgb(244 244 242 / .72); font-size: 15px; }
 .hero .row { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-top: 8px; }
 
-/* Preispool */
+/* Kachel */
 .pot { display: grid; gap: 20px; align-content: start; }
 .pot .big { display: flex; align-items: baseline; gap: 8px; }
 .pot .big b { font-family: var(--mono); font-weight: 500; font-size: clamp(56px, 6vw, 80px); letter-spacing: -.05em; line-height: 1; font-variant-numeric: tabular-nums; }
@@ -436,6 +434,7 @@ article.post.noimg { grid-template-columns: 1fr; }
 
 footer.foot { color: var(--grey2); font-size: 12px; padding-block: 0 40px; }
 footer.foot .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 24px; }
+footer.foot .legal a { color: var(--grey2); text-decoration: none; } footer.foot .legal a:hover { color: var(--fg); }
 
 /* Einstieg: Bewegung ohne unsichtbaren Startzustand */
 @media (prefers-reduced-motion: no-preference) {
@@ -1009,7 +1008,7 @@ main .wrap { max-width: 1180px; }
 /* Ewige Nummer 1, Beste Hand */
 .scene.sc-champ, .scene.sc-hand { justify-items: center; text-align: center; grid-template-columns: minmax(0, 1fr); }
 .scene.sc-hand .fan.big { transform: scale(1.6); margin: 40px 0; }
-/* Galgen als Bühne */
+/* Bühne */
 #v-rangliste > .bento { margin-top: clamp(80px, 12vw, 160px); }
 /* Siegerwand zum Wischen */
 .wall.swipe { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(240px, 1fr); grid-template-columns: none; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding-bottom: 8px; scrollbar-width: none; }
@@ -1303,7 +1302,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   <section class="view" id="v-turniere" hidden></section>
   <section class="view" id="v-regeln" hidden></section>
 </div></main>
-<footer class="foot"><div class="wrap"><span id="brandSub"></span><span id="footText"></span></div></footer>
+<footer class="foot"><div class="wrap"><span id="brandSub"></span><span id="footText"></span><span class="legal"><a href="/impressum/">Impressum</a> · <a href="/datenschutz/">Datenschutz</a></span></div></footer>
 
 <div class="evov" id="evov" hidden><div class="evm" id="evm" role="dialog" aria-modal="true" aria-labelledby="evTitle"></div></div>
 <div class="overlay" id="overlay" hidden><div class="drawer" id="drawer"></div></div>
@@ -1314,7 +1313,6 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
  "settings": {
   "name": "Blue Chip Club",
   "tagline": "The Void · jede Woche ab 18 Uhr · seit Oktober 2026",
-  "buyin": 15,
   "unit": "P",
   "points": {
    "p1": 17,
@@ -1346,185 +1344,189 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "Severin": "The Sire"
   },
   "next": {
- "date": "2026-12-10T18:00",
- "title": "Thursday Night Classic",
- "event": "Thursday Night Classic 10.12.",
- "sub": "Treffpunkt 18:00 · Start 18:30 · 25.000 Chips · 25-Minuten-Level",
- "buyin": 15,
- "rebuy": 15,
- "fee": 0,
- "cards": "A♠ A♥ Q♣ Q♦ 7♠",
- "facts": [
-  {
-   "v": "18:30 Uhr",
-   "l": "Erste Hand · pünktlich"
+   "date": "2026-12-10T18:00",
+   "title": "Thursday Night Classic",
+   "event": "Thursday Night Classic 10.12.",
+   "sub": "Treffpunkt 18:00 · Start 18:30 · 25.000 Chips · 25-Minuten-Level",
+   "cards": "A♠ A♥ Q♣ Q♦ 7♠",
+   "facts": [
+    {
+     "v": "18:30 Uhr",
+     "l": "Erste Hand · pünktlich"
+    },
+    {
+     "v": "25.000 Chips",
+     "l": "Startstack"
+    },
+    {
+     "v": "+2.000 Chips",
+     "l": "Early Bird zur ersten Hand"
+    },
+    {
+     "v": "25 Min",
+     "l": "Jedes Level"
+    },
+    {
+     "v": "10 Plätze",
+     "l": "Ein voller Tisch"
+    },
+    {
+     "v": "Rebuys unbegrenzt",
+     "l": "bis Ende Level 8"
+    }
+   ],
+   "program": [
+    {
+     "t": "18:00",
+     "l": "Treffpunkt",
+     "s": "Ankommen, die Tafel lost die Plätze aus"
+    },
+    {
+     "t": "18:30",
+     "l": "Erste Hand",
+     "s": "Early Bird: Wer bei der ersten Hand am Tisch sitzt, bekommt 2.000 Chips extra. Es wird nicht gewartet."
+    },
+    {
+     "t": "Level 3",
+     "l": "Ab jetzt mit Ante",
+     "s": "Big-Blind-Ante: der Big Blind legt die Ante für den ganzen Tisch"
+    },
+    {
+     "t": "Nach Level 5",
+     "l": "Pause",
+     "s": "10 Minuten Pause, Rebuys möglich"
+    },
+    {
+     "t": "Level 8",
+     "l": "Letzte Chance auf den Rebuy",
+     "s": "Rebuys unbegrenzt, möglich bis Ende Level 8 (gut 3,5 Stunden nach Start)"
+    },
+    {
+     "t": "Am Ende",
+     "l": "Ein Champion",
+     "s": "Ein Tisch, einer nimmt alles mit"
+    }
+   ],
+   "trophyTitle": "Thursday Night Classic",
+   "trophy": "Donnerstagabend, ein voller Tisch: 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8.",
+   "info": "Thursday Night Classic am Donnerstag, 10.12. (vorgezogen vom Freitag). Treffpunkt 18:00 Uhr, erste Hand pünktlich um 18:30 Uhr. 10 Plätze, ein voller Tisch. 25.000 Chips Startstack und 25-Minuten-Level. Level 1 startet mit 100/200, ab Level 3 gibt es eine Big-Blind-Ante. Pause nach Level 5.\n\nRebuys sind unbegrenzt, bis Ende Level 8. Alles wird an der Tafel mitgeschrieben.",
+   "blinds": [
+    {
+     "sb": 100,
+     "bb": 200,
+     "ante": 0
+    },
+    {
+     "sb": 200,
+     "bb": 300,
+     "ante": 0
+    },
+    {
+     "sb": 200,
+     "bb": 400,
+     "ante": 400
+    },
+    {
+     "sb": 300,
+     "bb": 600,
+     "ante": 600
+    },
+    {
+     "sb": 400,
+     "bb": 800,
+     "ante": 800
+    },
+    {
+     "brk": 10,
+     "note": "Pause · Rebuys möglich"
+    },
+    {
+     "sb": 500,
+     "bb": 1000,
+     "ante": 1000
+    },
+    {
+     "sb": 600,
+     "bb": 1200,
+     "ante": 1200
+    },
+    {
+     "sb": 1000,
+     "bb": 2000,
+     "ante": 2000
+    },
+    {
+     "brk": 10,
+     "note": "Pause · Rebuys möglich"
+    },
+    {
+     "sb": 1500,
+     "bb": 3000,
+     "ante": 3000
+    },
+    {
+     "sb": 2000,
+     "bb": 4000,
+     "ante": 4000
+    },
+    {
+     "sb": 2500,
+     "bb": 5000,
+     "ante": 5000
+    },
+    {
+     "sb": 3000,
+     "bb": 6000,
+     "ante": 6000
+    },
+    {
+     "sb": 4000,
+     "bb": 8000,
+     "ante": 8000
+    },
+    {
+     "sb": 5000,
+     "bb": 10000,
+     "ante": 10000
+    },
+    {
+     "sb": 6000,
+     "bb": 12000,
+     "ante": 12000
+    },
+    {
+     "sb": 8000,
+     "bb": 16000,
+     "ante": 16000
+    },
+    {
+     "sb": 10000,
+     "bb": 20000,
+     "ante": 20000
+    }
+   ],
+   "blindMin": 25,
+   "seats": 10,
+   "times": [],
+   "votes": {},
+   "signups": [
+    "Tim",
+    "Manu",
+    "Kevin",
+    "Dede",
+    "Niklas",
+    "Philipp",
+    "Magg",
+    "Nico",
+    "P. Diddy",
+    "Jonny"
+   ],
+   "tbd": "",
+   "dvotes": {},
+   "timeLabel": "Treffpunkt · Start 18:30",
+   "hand0": 30,
+   "hidden": false
   },
-  {
-   "v": "25.000 Chips",
-   "l": "Startstack"
-  },
-  {
-   "v": "+2.000 Chips",
-   "l": "Early Bird zur ersten Hand"
-  },
-  {
-   "v": "25 Min",
-   "l": "Jedes Level"
-  },
-  {
-   "v": "10 Plätze",
-   "l": "Ein voller Tisch"
-  },
-  {
-   "v": "Rebuys unbegrenzt",
-   "l": "bis Ende Level 8"
-  },
-  {
-   "v": "+5 P Anwesenheit",
-   "l": "einmal beim ersten Entry"
-  }
- ],
- "program": [
-  {
-   "t": "18:00",
-   "l": "Treffpunkt",
-   "s": "Ankommen, Platz auslosen, Buy-in bar an der Kasse"
-  },
-  {
-   "t": "18:30",
-   "l": "Erste Hand",
-   "s": "Early Bird: Wer bei der ersten Hand am Tisch sitzt, bekommt 2.000 Chips extra. Es wird nicht gewartet."
-  },
-  {
-   "t": "Level 3",
-   "l": "Ab jetzt mit Ante",
-   "s": "Big-Blind-Ante: der Big Blind legt die Ante für den ganzen Tisch"
-  },
-  {
-   "t": "Nach Level 5",
-   "l": "Pause",
-   "s": "10 Minuten Pause, Rebuys an der Kasse"
-  },
-  {
-   "t": "Level 8",
-   "l": "Letzte Chance auf den Rebuy",
-   "s": "Rebuys unbegrenzt, je 15 P, möglich bis Ende Level 8 (gut 3,5 Stunden nach Start)"
-  },
-  {
-   "t": "Am Ende",
-   "l": "Ein Champion",
-   "s": "Ein Tisch, einer nimmt alles mit"
-  }
- ],
- "trophyTitle": "Thursday Night Classic",
- "trophy": "Donnerstagabend, ein voller Tisch: 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8.",
- "info": "Thursday Night Classic am Donnerstag, 10.12. (vorgezogen vom Freitag). Treffpunkt 18:00 Uhr, erste Hand pünktlich um 18:30 Uhr. 10 Plätze, ein voller Tisch. 25.000 Chips Startstack und 25-Minuten-Level. Level 1 startet mit 100/200, ab Level 3 gibt es eine Big-Blind-Ante. Pause nach Level 5.\n\nPreise: Der erste Entry kostet 20 P: 15 P gehen in den Pot, 5 P sind die Anwesenheit. Danach kostet jeder Rebuy 15 P und geht komplett in den Pot. Rebuys sind unbegrenzt, bis Ende Level 8.\n\nBargeldregel: Der erste Buy-in wird bar bezahlt, direkt beim Hinsetzen. Rebuys am besten auch bar. Alles wird an der Tafel mitgeschrieben.",
- "blinds": [
-  {
-   "sb": 100,
-   "bb": 200,
-   "ante": 0
-  },
-  {
-   "sb": 200,
-   "bb": 300,
-   "ante": 0
-  },
-  {
-   "sb": 200,
-   "bb": 400,
-   "ante": 400
-  },
-  {
-   "sb": 300,
-   "bb": 600,
-   "ante": 600
-  },
-  {
-   "sb": 400,
-   "bb": 800,
-   "ante": 800
-  },
-  {
-   "brk": 10,
-   "note": "Pause · Rebuys an der Kasse"
-  },
-  {
-   "sb": 500,
-   "bb": 1000,
-   "ante": 1000
-  },
-  {
-   "sb": 600,
-   "bb": 1200,
-   "ante": 1200
-  },
-  {
-   "sb": 1000,
-   "bb": 2000,
-   "ante": 2000
-  },
-  {
-   "brk": 10,
-   "note": "Pause · Rebuys an der Kasse"
-  },
-  {
-   "sb": 1500,
-   "bb": 3000,
-   "ante": 3000
-  },
-  {
-   "sb": 2000,
-   "bb": 4000,
-   "ante": 4000
-  },
-  {
-   "sb": 2500,
-   "bb": 5000,
-   "ante": 5000
-  },
-  {
-   "sb": 3000,
-   "bb": 6000,
-   "ante": 6000
-  },
-  {
-   "sb": 4000,
-   "bb": 8000,
-   "ante": 8000
-  },
-  {
-   "sb": 5000,
-   "bb": 10000,
-   "ante": 10000
-  },
-  {
-   "sb": 6000,
-   "bb": 12000,
-   "ante": 12000
-  },
-  {
-   "sb": 8000,
-   "bb": 16000,
-   "ante": 16000
-  },
-  {
-   "sb": 10000,
-   "bb": 20000,
-   "ante": 20000
-  }
- ],
- "blindMin": 25,
- "seats": 10,
- "times": [],
- "votes": {},
- "signups": ["Tim", "Manu", "Kevin", "Dede", "Niklas", "Philipp", "Magg", "Nico", "P. Diddy", "Jonny"],
- "tbd": "",
- "dvotes": {},
- "timeLabel": "Treffpunkt · Start 18:30",
- "hand0": 30,
- "hidden": false
-},
   "extraRecords": [
    {
     "l": "Meiste Rebuys",
@@ -1534,16 +1536,12 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    {
     "l": "Größtes Feld",
     "v": "12 Spieler",
-    "s": "12 Max Special, 30 Buy-ins"
+    "s": "12 Max Special, 30 Entries"
    }
   ],
-  "debts": [],
-  "shameText": "Das Volk des Blue Chip Club duldet keine offenen Ehrenschulden. Wer eine verlorene Wette oder eine Club-Strafe nicht einlöst, hängt ab dem nächsten Tag hier, für alle sichtbar, bis sie eingelöst ist.",
   "rules": [
-   "Spielpunkte, kein Geld: P sind reine Spielpunkte des Clubs. Es wird nicht um echtes Geld gespielt.",
-   "Zusage ist Zusage: Wer zugesagt hat und nicht kommen kann, sagt spätestens am Vortag in der Gruppe ab.",
-   "Ehrenschuld, Galgen: Wer eine verlorene Wette oder eine Club-Strafe nicht einlöst, hängt hier, für alle sichtbar, bis sie eingelöst ist.",
-   "Bann bis eingelöst: Wer am Galgen hängt, bekommt keinen Platz beim nächsten Turnier."
+   "Spielpunkte: Gewertet werden nur Platzierungen und Punkte für die Rangliste.",
+   "Zusage ist Zusage: Wer zugesagt hat und nicht kommen kann, sagt spätestens am Vortag in der Gruppe ab."
   ],
   "wa": "491733185745",
   "api": "https://script.google.com/macros/s/AKfycbxYrsXVWbBsE37FTwgFCIpTHBgko5G4AHIiYT7w5jVEyiRrYwZrr2oNTQVZVJoU8J4h/exec"
@@ -1579,25 +1577,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 1,
    "date": "2026-10-03",
    "title": "Weekly Standard",
-   "buyin": 15,
    "entries": 19,
    "rebuys": "",
-   "pot": 285,
    "results": [
     {
      "place": 1,
-     "name": "Oli",
-     "prize": ""
+     "name": "Oli"
     },
     {
      "place": 2,
-     "name": "Manu",
-     "prize": ""
+     "name": "Manu"
     },
     {
      "place": 3,
-     "name": "Kevin",
-     "prize": ""
+     "name": "Kevin"
     }
    ],
    "participants": [
@@ -1613,7 +1606,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Zeno"
    ],
    "headline": "",
-   "report": "Ein ganz normaler Abend, mit einer Ausnahme: Esben hat sich mit 90 P am meisten am Pot beteiligt. Der Rebuy-Rekord ist gefallen.\n\nAm Ende holt sich Two Pair Oli den ersten Titel der Clubgeschichte, vor Manu und Kevin.",
+   "report": "Ein ganz normaler Abend, mit einer Ausnahme: Esben hat die meisten Rebuys des Abends gebraucht. Der Rebuy-Rekord ist gefallen.\n\nAm Ende holt sich Two Pair Oli den ersten Titel der Clubgeschichte, vor Manu und Kevin.",
    "img": "",
    "imgCaption": "",
    "winHand": ""
@@ -1623,25 +1616,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 2,
    "date": "2026-10-09",
    "title": "Weekly Standard II",
-   "buyin": 15,
    "entries": null,
    "rebuys": "",
-   "pot": 480,
    "results": [
     {
      "place": 1,
-     "name": "Manu",
-     "prize": 280
+     "name": "Manu"
     },
     {
      "place": 2,
-     "name": "Tobi",
-     "prize": 150
+     "name": "Tobi"
     },
     {
      "place": 3,
-     "name": "Niklas",
-     "prize": 45
+     "name": "Niklas"
     }
    ],
    "participants": [
@@ -1657,7 +1645,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Oli"
    ],
    "headline": "",
-   "report": "Esben sorgte erneut für Unruhe: 11 Rebuys und 150 P. Damit sprengt er jeden Rekord.\n\nTobi und Niklas saßen den ganzen Abend auf dem Big Stack. Manu spielte undercover als Shortstack, wartete mit viel Geduld und fand am Ende die richtigen Spots zum Sieg.",
+   "report": "Esben sorgte erneut für Unruhe: 11 Rebuys an einem Abend. Damit sprengt er jeden Rekord.\n\nTobi und Niklas saßen den ganzen Abend auf dem Big Stack. Manu spielte undercover als Shortstack, wartete mit viel Geduld und fand am Ende die richtigen Spots zum Sieg.",
    "img": "",
    "imgCaption": "",
    "winHand": ""
@@ -1667,25 +1655,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 3,
    "date": "2026-10-18",
    "title": "Seven Special",
-   "buyin": 15,
    "entries": 7,
    "rebuys": "",
-   "pot": 225,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": ""
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Benno",
-     "prize": 60
+     "name": "Benno"
     },
     {
      "place": 3,
-     "name": "Manu",
-     "prize": ""
+     "name": "Manu"
     }
    ],
    "participants": [
@@ -1698,7 +1681,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Benno"
    ],
    "headline": "",
-   "report": "Ein ruhiger Abend. Weniger Leute am Tisch, dafür mehr Konzentration. Nur sieben Spieler, rund 15 Buy-ins, und Niklas holt sich den Sieg vor Benno und Manu.",
+   "report": "Ein ruhiger Abend. Weniger Leute am Tisch, dafür mehr Konzentration. Nur sieben Spieler, rund 15 Entries, und Niklas holt sich den Sieg vor Benno und Manu.",
    "img": "",
    "imgCaption": "",
    "winHand": ""
@@ -1708,25 +1691,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 4,
    "date": "2026-10-23",
    "title": "12 Max Special",
-   "buyin": 15,
    "entries": 12,
    "rebuys": 18,
-   "pot": 450,
    "results": [
     {
      "place": 1,
-     "name": "Magg",
-     "prize": 225
+     "name": "Magg"
     },
     {
      "place": 2,
-     "name": "Oli",
-     "prize": 135
+     "name": "Oli"
     },
     {
      "place": 3,
-     "name": "Tim",
-     "prize": 90
+     "name": "Tim"
     }
    ],
    "participants": [
@@ -1768,26 +1746,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 5,
    "date": "2026-10-28",
    "title": "Dead Man's Hand Deepstack",
-   "buyin": 25,
-   "rebuyPrice": 20,
    "entries": 10,
    "rebuys": 9,
-   "pot": 380,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 195
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Manu",
-     "prize": 110
+     "name": "Manu"
     },
     {
      "place": 3,
-     "name": "Benno",
-     "prize": 75
+     "name": "Benno"
     }
    ],
    "participants": [
@@ -1803,7 +1775,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Manu"
    ],
    "headline": "Niklas bezwingt Manu im Heads-up und holt seinen zweiten Sieg in The Void",
-   "report": "Halloween in The Void: zehn Spieler und 10.000 Chips Deepstack. Am Ende standen 19 Entries auf der Tafel, und es war die Nacht der Vierlinge.\n\nManu legte früh los. Mit Q♥ 9♥ gegen J♥ J♠ fiel auf dem Flop 9♣ K♥ 9♦ die Trips, Turn 10♦ und River 8♥ änderten nichts mehr. Double-up, und Neverfold machte seinem Namen von da an alle Ehre.\n\nDann kam Oli. Mit K♦ K♠ traf er auf 5♠ 9♣ K♥ das Set, der Turn brachte den K♣. Vier Könige, Jubel am ganzen Tisch, und für ein paar Stunden die beste Hand der Clubgeschichte.\n\nDomi C bekam an diesem Abend einen neuen Namen. Weil er gefühlt in jeder Hand ein Ass hielt, wurde er live auf der Tafel zu „The Ace Factory“ getauft. Wenig später lieferte er prompt: Full House mit Assen, Pot gewonnen, und Oli war raus.\n\nNico war mit vier Entries der Kämpfer des Abends und der Erste, der den Tisch verlassen musste. Danach gingen Oli, Jonny, Tim und Philipp. Tim schied zwar früh aus, hatte vorher aber den Rekord geholt: A♥ K♦ auf J♠ 3♦ A♦ A♣ A♠, Vier Asse gegen J♥ 8♥. Damit löste er Olis Vier Könige noch am selben Abend als beste Hand im Club ab.\n\nThe Ace Factory ging als Fünfter. Dann die Bubble: Titelverteidiger Domi M fliegt als Vierter und verpasst die Preisränge nur knapp. Niklas schlägt ihn auf dem Board J♦ 4♣ J♣ 2♠ J♠ raus. Damit standen Benno, Niklas und Manu auf den Preisrängen.\n\nBenno erwischte Q♦ Q♥ gegen Manus A♣ K♥ und lag lange vorne, bis der K♠ auf dem Turn kam. Platz drei für Benno.\n\nIm Heads-up hielt Niklas A♣ J♦ gegen Manus A♠ Q♥. Das Board 3♣ 9♥ 5♦ J♥ 2♣ brachte den Buben auf dem Turn, und das war es. Niklas gewinnt das Dead Man's Hand Deepstack. Es ist schon sein zweiter Sieg in The Void, daher die zwei Finger auf dem Siegerfoto.",
+   "report": "Halloween in The Void: zehn Spieler und 10.000 Chips Deepstack. Am Ende standen 19 Entries auf der Tafel, und es war die Nacht der Vierlinge.\n\nManu legte früh los. Mit Q♥ 9♥ gegen J♥ J♠ fiel auf dem Flop 9♣ K♥ 9♦ die Trips, Turn 10♦ und River 8♥ änderten nichts mehr. Double-up, und Neverfold machte seinem Namen von da an alle Ehre.\n\nDann kam Oli. Mit K♦ K♠ traf er auf 5♠ 9♣ K♥ das Set, der Turn brachte den K♣. Vier Könige, Jubel am ganzen Tisch, und für ein paar Stunden die beste Hand der Clubgeschichte.\n\nDomi C bekam an diesem Abend einen neuen Namen. Weil er gefühlt in jeder Hand ein Ass hielt, wurde er live auf der Tafel zu „The Ace Factory“ getauft. Wenig später lieferte er prompt: Full House mit Assen, Pot gewonnen, und Oli war raus.\n\nNico war mit vier Entries der Kämpfer des Abends und der Erste, der den Tisch verlassen musste. Danach gingen Oli, Jonny, Tim und Philipp. Tim schied zwar früh aus, hatte vorher aber den Rekord geholt: A♥ K♦ auf J♠ 3♦ A♦ A♣ A♠, Vier Asse gegen J♥ 8♥. Damit löste er Olis Vier Könige noch am selben Abend als beste Hand im Club ab.\n\nThe Ace Factory ging als Fünfter. Dann die Bubble: Titelverteidiger Domi M fliegt als Vierter und verpasst das Podium nur knapp. Niklas schlägt ihn auf dem Board J♦ 4♣ J♣ 2♠ J♠ raus. Damit standen Benno, Niklas und Manu auf dem Podium.\n\nBenno erwischte Q♦ Q♥ gegen Manus A♣ K♥ und lag lange vorne, bis der K♠ auf dem Turn kam. Platz drei für Benno.\n\nIm Heads-up hielt Niklas A♣ J♦ gegen Manus A♠ Q♥. Das Board 3♣ 9♥ 5♦ J♥ 2♣ brachte den Buben auf dem Turn, und das war es. Niklas gewinnt das Dead Man's Hand Deepstack. Es ist schon sein zweiter Sieg in The Void, daher die zwei Finger auf dem Siegerfoto.",
    "img": "dmh-sieger-niklas-2",
    "imgCaption": "Sieg Nummer zwei in The Void: Niklas mit der Siegerhand A♣ J♦",
    "winHand": "A♣ J♦",
@@ -1839,26 +1811,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 6,
    "date": "2026-11-01",
    "title": "Midnight Birthday Deepstack",
-   "buyin": 25,
-   "rebuyPrice": 20,
    "entries": 11,
    "rebuys": 18,
-   "pot": 580,
    "results": [
     {
      "place": 1,
-     "name": "Tim",
-     "prize": 295
+     "name": "Tim"
     },
     {
      "place": 2,
-     "name": "Chris",
-     "prize": 170
+     "name": "Chris"
     },
     {
      "place": 3,
-     "name": "Domi C",
-     "prize": 115
+     "name": "Domi C"
     }
    ],
    "participants": [
@@ -1876,7 +1842,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Magg"
    ],
    "headline": "Tim dreht das Heads-up gegen Big Stack Chris und gewinnt Nikis Geburtstagsturnier",
-   "report": "Nikis Geburtstag in The Void: elf Spieler, 29 Entries, 580 P im Pot und Schluss erst um kurz vor drei.\n\nDas Geburtstagskind musste früh zittern. Kevin flushte Niki gleich am Anfang raus, Niki kaufte nach und revanchierte sich später mit einem Set Könige gegen Jan. Chris zeigte schon in den ersten Stunden, warum er seit dieser Nacht „Der Top-Raiser“ heißt: Asse all-in, Benno und Tim legten Buben und Zehnen weg. Kurz darauf gewann er auch noch einen Dreier-Pot, der Special Guest Pasi den Abend kostete.\n\nDen fettesten Pot vor Mitternacht holte Kevin. Benno ging mit einem Paar Zweien all-in, und Kevin traf am Turn das Wheel. Dann kam die krasse Hand des Abends: Magg, erst um 22 Uhr eingetroffen, drehte mit Vier Buben Jans Full House um. Eine Hand später war Jan nach sechs Entries endgültig raus.\n\nUm Mitternacht hielt der Tisch kurz an, Prost auf Niki. Danach schlug Benno Boss doppelt zu: Full House, und Kevin und Zeno waren in derselben Hand weg. Chris schickte später Magg nach Hause, Benno verpasste als Vierter knapp die Preisränge, und Domi C ging als Dritter.\n\nIm Heads-up war Debütant Chris klar der Big Stack. Doch Tim gewann die Flips, auf die es ankam: erst hielt Ass-Fünf gegen König-Dame, dann in der letzten Hand K♥ K♣ gegen Ass-Dame. Tim holt das Midnight Birthday Deepstack, Chris kassiert bei seinem Debüt direkt 170 P.",
+   "report": "Nikis Geburtstag in The Void: elf Spieler, 29 Entries und Schluss erst um kurz vor drei.\n\nDas Geburtstagskind musste früh zittern. Kevin flushte Niki gleich am Anfang raus, Niki nahm einen Rebuy und revanchierte sich später mit einem Set Könige gegen Jan. Chris zeigte schon in den ersten Stunden, warum er seit dieser Nacht „Der Top-Raiser“ heißt: Asse all-in, Benno und Tim legten Buben und Zehnen weg. Kurz darauf gewann er auch noch einen Dreier-Pot, der Special Guest Pasi den Abend kostete.\n\nDen fettesten Pot vor Mitternacht holte Kevin. Benno ging mit einem Paar Zweien all-in, und Kevin traf am Turn das Wheel. Dann kam die krasse Hand des Abends: Magg, erst um 22 Uhr eingetroffen, drehte mit Vier Buben Jans Full House um. Eine Hand später war Jan nach sechs Entries endgültig raus.\n\nUm Mitternacht hielt der Tisch kurz an, Prost auf Niki. Danach schlug Benno Boss doppelt zu: Full House, und Kevin und Zeno waren in derselben Hand weg. Chris schickte später Magg nach Hause, Benno verpasste als Vierter knapp das Podium, und Domi C ging als Dritter.\n\nIm Heads-up war Debütant Chris klar der Big Stack. Doch Tim gewann die Flips, auf die es ankam: erst hielt Ass-Fünf gegen König-Dame, dann in der letzten Hand K♥ K♣ gegen Ass-Dame. Tim holt das Midnight Birthday Deepstack, Chris wird bei seinem Debüt direkt Zweiter.",
    "img": "mbd-sieger-tim",
    "imgCaption": "Der Gastgeber holt den Titel: Tim mit den Königen, die das Heads-up entschieden",
    "winHand": "K♥ K♣",
@@ -1905,26 +1871,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 7,
    "date": "2026-11-09",
    "title": "Monday Classic",
-   "buyin": 30,
-   "rebuyPrice": 25,
    "entries": 7,
    "rebuys": 6,
-   "pot": 325,
    "results": [
     {
      "place": 1,
-     "name": "Magg",
-     "prize": 210
+     "name": "Magg"
     },
     {
      "place": 2,
-     "name": "Niklas",
-     "prize": 115
+     "name": "Niklas"
     },
     {
      "place": 3,
-     "name": "Manu",
-     "prize": ""
+     "name": "Manu"
     }
    ],
    "participants": [
@@ -1949,33 +1909,27 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Domi C": 1,
     "Jonny": 1
    },
-   "report": "Montagabend in The Void: sieben Spieler, 13 Entries, 325 P im Pot. Diesmal mit Ante ab Level 3 und dem tiefen 25.000er-Stack.\n\nFrüh ging es schon zur Sache. Domi C, „The Ace Factory“, machte seinem Namen alle Ehre und schlug Tim mit Assen voll. Tim holte sich das gegen Kevin zurück, Kevin musste nachkaufen, und Manu schickte ihn kurz darauf mit einem Full House erneut an die Kasse.\n\nDer Abend gehörte aber Magg. Er kam als Letzter, sparte sich drei Stunden Spielzeit und war trotzdem der Spieler des Abends. Niki erwischte es gleich zweimal: Erst lag er mit Damen vorne, bis Maggs Buben am River zum Drilling wurden, kurz darauf schlug Magg ihn noch einmal. Niki kaufte insgesamt dreimal nach und kämpfte sich trotzdem zurück.\n\nDann kam die Hand der Clubgeschichte: Manu trifft einen Straight Flush von der Zwei bis zur Sechs, und ausgerechnet Niki läuft mit zwei Achtern hinein. Der erste Straight Flush im Blue Chip Club und die neue beste Hand des Hauses. Manus Abend endete trotzdem an Magg, dessen Fünfen am Turn die Straße machten. Manu wurde Dritter.\n\nIm Heads-up hielten Magg und Niki lange dagegen, viele Hände ohne Entscheidung. Am Ende traf Magg mit Ass-Acht das Ass am Flop, Nikis Dame-Drei fand nur noch die Drei. Magg holt nach dem 12 Max Special seinen zweiten Titel und ist neuer Champion, Niki kassiert als Zweiter. Und Magg fuhr natürlich als Erster nach Hause."
+   "report": "Montagabend in The Void: sieben Spieler, 13 Entries. Diesmal mit Ante ab Level 3 und dem tiefen 25.000er-Stack.\n\nFrüh ging es schon zur Sache. Domi C, „The Ace Factory“, machte seinem Namen alle Ehre und schlug Tim mit Assen voll. Tim holte sich das gegen Kevin zurück, Kevin brauchte einen Rebuy, und Manu schickte ihn kurz darauf mit einem Full House gleich zum nächsten.\n\nDer Abend gehörte aber Magg. Er kam als Letzter, sparte sich drei Stunden Spielzeit und war trotzdem der Spieler des Abends. Niki erwischte es gleich zweimal: Erst lag er mit Damen vorne, bis Maggs Buben am River zum Drilling wurden, kurz darauf schlug Magg ihn noch einmal. Niki brauchte insgesamt drei Rebuys und kämpfte sich trotzdem zurück.\n\nDann kam die Hand der Clubgeschichte: Manu trifft einen Straight Flush von der Zwei bis zur Sechs, und ausgerechnet Niki läuft mit zwei Achtern hinein. Der erste Straight Flush im Blue Chip Club und die neue beste Hand des Hauses. Manus Abend endete trotzdem an Magg, dessen Fünfen am Turn die Straße machten. Manu wurde Dritter.\n\nIm Heads-up hielten Magg und Niki lange dagegen, viele Hände ohne Entscheidung. Am Ende traf Magg mit Ass-Acht das Ass am Flop, Nikis Dame-Drei fand nur noch die Drei. Magg holt nach dem 12 Max Special seinen zweiten Titel und ist neuer Champion, Niki wird Zweiter. Und Magg fuhr natürlich als Erster nach Hause."
   },
   {
    "id": "t8",
    "nr": 8,
    "date": "2026-11-12",
    "title": "Thursday Classic",
-   "buyin": 20,
-   "rebuyPrice": 15,
    "entries": 8,
    "rebuys": 8,
-   "pot": 240,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 125
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "P. Diddy",
-     "prize": 70
+     "name": "P. Diddy"
     },
     {
      "place": 3,
-     "name": "Philipp",
-     "prize": 45
+     "name": "Philipp"
     }
    ],
    "participants": [
@@ -2002,7 +1956,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Manu": 3,
     "Magg": 1
    },
-   "report": "Donnerstagabend in The Void: acht Spieler, 16 Entries, 240 P im Pot. Deepstack mit 20.000 Chips, Ante ab Level 3 und einem Tisch, an dem kaum eine Hand leise zu Ende ging.\n\nJonny erwischte es zuerst und am bittersten. Er lag mit Drilling Zehnen vorne und machte am River sogar noch die Straße. Tim brauchte genau einen Buben, den letzten im Deck, und der kam. Full House, Jonny raus. Er kaufte nach, kämpfte sich durch den Abend und ging am Ende trotzdem als Sechster, als Benno mit Zehn-Vier zwei Paare gegen ihn und Philipp traf. Pechvogel des Hauses, Kapitel zwei.\n\nPhilipp lieferte die Hand der Clubgeschichte: ein Straight Flush von der Neun bis zum König, eine Stufe unter dem Royal Flush. Neue beste Hand des Hauses. Vorher hatte er schon Manu mit einem Flush am River nach Hause geschickt. Magg flog früh raus, holte sich per Flip das Comeback und gewann direkt einen fetten Pot.\n\nDer Mann des Abends hieß aber P. Diddy. Erstes Turnier im Club und sofort zu Hause: Er foldete mit Vorliebe dann, wenn er umsonst hätte checken können, und brachte damit den halben Tisch zur Weißglut. Rage-Bait auf höchstem Niveau, und trotzdem bis ins Heads-up. Der Spitzname sitzt.\n\nAm Ende gehörte der Abend Niki. Erst schickte er Benno raus, dann hielten seine Damen gegen Philipps All-in, und im Heads-up traf er mit König-Drei die Drei am Turn. Zwei Paare gegen P. Diddys Paar Buben. Niki holt nach dem Seven Special und dem Dead Man's Hand seinen dritten Titel und ist neuer Champion. Drei Finger auf dem Siegerfoto, mehr muss man nicht sagen.",
+   "report": "Donnerstagabend in The Void: acht Spieler, 16 Entries. Deepstack mit 20.000 Chips, Ante ab Level 3 und einem Tisch, an dem kaum eine Hand leise zu Ende ging.\n\nJonny erwischte es zuerst und am bittersten. Er lag mit Drilling Zehnen vorne und machte am River sogar noch die Straße. Tim brauchte genau einen Buben, den letzten im Deck, und der kam. Full House, Jonny raus. Er nahm einen Rebuy, kämpfte sich durch den Abend und ging am Ende trotzdem als Sechster, als Benno mit Zehn-Vier zwei Paare gegen ihn und Philipp traf. Pechvogel des Hauses, Kapitel zwei.\n\nPhilipp lieferte die Hand der Clubgeschichte: ein Straight Flush von der Neun bis zum König, eine Stufe unter dem Royal Flush. Neue beste Hand des Hauses. Vorher hatte er schon Manu mit einem Flush am River nach Hause geschickt. Magg flog früh raus, holte sich per Flip das Comeback und gewann direkt einen fetten Pot.\n\nDer Mann des Abends hieß aber P. Diddy. Erstes Turnier im Club und sofort zu Hause: Er foldete mit Vorliebe dann, wenn er umsonst hätte checken können, und brachte damit den halben Tisch zur Weißglut. Rage-Bait auf höchstem Niveau, und trotzdem bis ins Heads-up. Der Spitzname sitzt.\n\nAm Ende gehörte der Abend Niki. Erst schickte er Benno raus, dann hielten seine Damen gegen Philipps All-in, und im Heads-up traf er mit König-Drei die Drei am Turn. Zwei Paare gegen P. Diddys Paar Buben. Niki holt nach dem Seven Special und dem Dead Man's Hand seinen dritten Titel und ist neuer Champion. Drei Finger auf dem Siegerfoto, mehr muss man nicht sagen.",
    "places": [
     {
      "place": 5,
@@ -2019,26 +1973,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 9,
    "date": "2026-11-14",
    "title": "Saturday Deep Stack",
-   "buyin": 25,
-   "rebuyPrice": 20,
    "entries": 9,
    "rebuys": 10,
-   "pot": 380,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 195
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Felix",
-     "prize": 110
+     "name": "Felix"
     },
     {
      "place": 3,
-     "name": "Zeno",
-     "prize": 75
+     "name": "Zeno"
     }
    ],
    "participants": [
@@ -2067,7 +2015,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Kevin": 1,
     "Jonny": 3
    },
-   "report": "Samstagabend in The Void: neun Spieler, 19 Entries, 380 P im Pot. Deep Stack mit 25.000 Chips, 25-Minuten-Level, Ante ab Level 3, und kein Level wurde übersprungen.\n\nDen ersten Knall lieferte Philipp: 3-Way all-in, am River die 8♠ zum Set Achten. Jonny fliegt als Erster raus, Niki direkt hinterher.\n\nFür Niki war das nur der Anlauf, denn ab da hatte er den River gemietet. Zweimal hintereinander Drilling Asse, beim zweiten Mal gegen Tim, der damit raus ist. Dann die beste Hand des Tages gegen Felix: 6♣ 6♦, Set am Flop, Vierling Sechser am Turn.\n\nDer Mann des Abends neben Niki hieß Zeno. Er spielte richtig stark, war zwischendurch der Big Stack und saß mit einer Confidence am Tisch, die man von ihm so noch nicht kannte. Manu schickte er mit Ass-Dame gegen Ass-Zehn auf Platz 5, der Kicker entschied. Dann kam Niki in Fahrt, und mit der Confidence war es vorbei: Zeno ließ sich von ihm sichtlich einschüchtern und ging am Ende als Dritter, als Niki mit Ass-König am Turn die Straße machte. Trotzdem ein großer Abend: Zum ersten Mal in den Punkten und im Geld.\n\nNico hörte den ganzen Abend nicht auf, nach Diamanten zu graben, und biss sich am Ende auf Platz 4 die Zähne aus, einen Platz vor dem Geld.\n\nUnd Felix: erstes Turnier im Club, später nachgekommen und direkt bis ins Heads-up. Das war dann schnell vorbei: Niki mit 10♠ 3♠, zwei Paare, fertig. Back to Back: Nach dem Thursday Classic gewinnt Niki auch den Saturday Deep Stack. Sein vierter Titel, er bleibt Champion. Vier Finger auf dem Siegerfoto.",
+   "report": "Samstagabend in The Void: neun Spieler, 19 Entries. Deep Stack mit 25.000 Chips, 25-Minuten-Level, Ante ab Level 3, und kein Level wurde übersprungen.\n\nDen ersten Knall lieferte Philipp: 3-Way all-in, am River die 8♠ zum Set Achten. Jonny fliegt als Erster raus, Niki direkt hinterher.\n\nFür Niki war das nur der Anlauf, denn ab da hatte er den River gemietet. Zweimal hintereinander Drilling Asse, beim zweiten Mal gegen Tim, der damit raus ist. Dann die beste Hand des Tages gegen Felix: 6♣ 6♦, Set am Flop, Vierling Sechser am Turn.\n\nDer Mann des Abends neben Niki hieß Zeno. Er spielte richtig stark, war zwischendurch der Big Stack und saß mit einer Confidence am Tisch, die man von ihm so noch nicht kannte. Manu schickte er mit Ass-Dame gegen Ass-Zehn auf Platz 5, der Kicker entschied. Dann kam Niki in Fahrt, und mit der Confidence war es vorbei: Zeno ließ sich von ihm sichtlich einschüchtern und ging am Ende als Dritter, als Niki mit Ass-König am Turn die Straße machte. Trotzdem ein großer Abend: Zum ersten Mal in den Punkten und auf dem Podium.\n\nNico hörte den ganzen Abend nicht auf, nach Diamanten zu graben, und biss sich am Ende auf Platz 4 die Zähne aus, einen Platz vor dem Podium.\n\nUnd Felix: erstes Turnier im Club, später nachgekommen und direkt bis ins Heads-up. Das war dann schnell vorbei: Niki mit 10♠ 3♠, zwei Paare, fertig. Back to Back: Nach dem Thursday Classic gewinnt Niki auch den Saturday Deep Stack. Sein vierter Titel, er bleibt Champion. Vier Finger auf dem Siegerfoto.",
    "places": [
     {
      "place": 4,
@@ -2147,7 +2095,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "img": "online1-sieger-niki",
    "imgCaption": "Niki, der erste Online-Champion des Blue Chip Club",
    "winHand": "3♠ 3♥",
-   "report": "Neun Spieler, 246 Hände, 14 Rebuys und fast fünf Stunden am Tisch: Das erste Turnier am Online-Tisch des Blue Chip Club war kein Testlauf, sondern ein echter Abend. Gespielt wurde von zu Hause, mit Video und Sprache, mit der Struktur eines richtigen Online-Turniers.\n\nFrüh ging es hin und her. Manu kaufte sich sechsmal nach, so oft wie kein anderer, und hatte an diesem Abend einfach kein Glück in den großen Händen. Den größten Pot des Abends, 575.000 Chips, spielte Philipp mit Assen.\n\nAm Ende saßen Niki und Philipp im Heads-up. Niki hatte vorher drei Spieler selbst rausgenommen und machte es in der letzten Hand perfekt: 3♠ 3♥ und am Ende Vierling Dreier. Philipp wird stark Zweiter, Chris holt Platz drei.\n\nFür Niki ist es nach seinen vier Titeln am echten Tisch der erste Online-Titel. Er ist damit der erste Online-Champion des Blue Chip Club.",
+   "report": "Neun Spieler, 246 Hände, 14 Rebuys und fast fünf Stunden am Tisch: Das erste Turnier am Online-Tisch des Blue Chip Club war kein Testlauf, sondern ein echter Abend. Gespielt wurde von zu Hause, mit Video und Sprache, mit der Struktur eines richtigen Online-Turniers.\n\nFrüh ging es hin und her. Manu brauchte sechs Rebuys, so oft wie kein anderer, und hatte an diesem Abend einfach kein Glück in den großen Händen. Den größten Pot des Abends, 575.000 Chips, spielte Philipp mit Assen.\n\nAm Ende saßen Niki und Philipp im Heads-up. Niki hatte vorher drei Spieler selbst rausgenommen und machte es in der letzten Hand perfekt: 3♠ 3♥ und am Ende Vierling Dreier. Philipp wird stark Zweiter, Chris holt Platz drei.\n\nFür Niki ist es nach seinen vier Titeln am echten Tisch der erste Online-Titel. Er ist damit der erste Online-Champion des Blue Chip Club.",
    "hands": [
     {
      "kind": "spot",
@@ -2181,31 +2129,24 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 11,
    "date": "2026-11-20",
    "title": "Friday Classic",
-   "buyin": 20,
-   "rebuyPrice": 20,
    "entries": 16,
    "rebuys": 20,
-   "pot": 360,
    "results": [
     {
      "place": 1,
-     "name": "Max",
-     "prize": 165
+     "name": "Max"
     },
     {
      "place": 2,
-     "name": "Felix",
-     "prize": 95
+     "name": "Felix"
     },
     {
      "place": 3,
-     "name": "Niklas",
-     "prize": 60
+     "name": "Niklas"
     },
     {
      "place": 4,
-     "name": "Domi C",
-     "prize": 40
+     "name": "Domi C"
     }
    ],
    "places": [
@@ -2270,7 +2211,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Domi C": 1,
     "Tim": 3
    },
-   "report": "Rekord in The Void: 16 Spieler an zwei Tischen, 36 Entries, 360 P im Pot, und zum ersten Mal Progressive Bounty. Das Format kam an, jeder Knockout wurde gefeiert. Danke an Chris, der den zweiten Tisch gemanagt hat.\n\nAm Final Table saßen neun Spieler, und um halb eins drehte Max auf. Jonny schob mit A♦ 9♦, Max callte mit 5♣ 5♥. Flop 8♦ 4♥ 2♠: Jonny hatte noch das Ass als Overcard und einen Backdoor-Flushdraw, aber Turn Q♠ und River 7♦ brachten nichts. Die Fünfer hielten, Jonny war raus. Zwei Minuten später erwischte Max auch den Gastgeber, und plötzlich war er mit 75 P der teuerste Kopf am Tisch.\n\nDanach ging Domi als Vierter, und um 01:32 traf es Niki: Platz 3, wieder gegen Max.\n\nDann ein Heads-up, das keiner vergessen wird. Max war den ganzen Abend Chipleader, Felix kämpfte sich zurück und lag zwischendurch vorne. Es gab viele All-ins, der Short Stack kam jedes Mal wieder ran, und zehn Spieler schauten bis zum Schluss zu. Die letzte Hand: Max mit A♠ 4♥ gegen Felix mit A♥ 5♠, beide mit Ass, Felix mit dem besseren Kicker. Flop 5♥ 3♠ 2♣: Felix trifft seine Fünf, aber Max hält die Vier und hat damit schon am Flop die Straße von Ass bis Fünf. Turn 3♣ und River 7♥ geben Felix zwei Paare, das reicht nicht mehr. Max gewinnt das Friday Classic.",
+   "report": "Rekord in The Void: 16 Spieler an zwei Tischen, 36 Entries und zum ersten Mal Progressive Bounty. Das Format kam an, jeder Knockout wurde gefeiert. Danke an Chris, der den zweiten Tisch gemanagt hat.\n\nAm Final Table saßen neun Spieler, und um halb eins drehte Max auf. Jonny schob mit A♦ 9♦, Max callte mit 5♣ 5♥. Flop 8♦ 4♥ 2♠: Jonny hatte noch das Ass als Overcard und einen Backdoor-Flushdraw, aber Turn Q♠ und River 7♦ brachten nichts. Die Fünfer hielten, Jonny war raus. Zwei Minuten später erwischte Max auch den Gastgeber, und plötzlich trug er die höchste Bounty am Tisch.\n\nDanach ging Domi als Vierter, und um 01:32 traf es Niki: Platz 3, wieder gegen Max.\n\nDann ein Heads-up, das keiner vergessen wird. Max war den ganzen Abend Chipleader, Felix kämpfte sich zurück und lag zwischendurch vorne. Es gab viele All-ins, der Short Stack kam jedes Mal wieder ran, und zehn Spieler schauten bis zum Schluss zu. Die letzte Hand: Max mit A♠ 4♥ gegen Felix mit A♥ 5♠, beide mit Ass, Felix mit dem besseren Kicker. Flop 5♥ 3♠ 2♣: Felix trifft seine Fünf, aber Max hält die Vier und hat damit schon am Flop die Straße von Ass bis Fünf. Turn 3♣ und River 7♥ geben Felix zwei Paare, das reicht nicht mehr. Max gewinnt das Friday Classic.",
    "vids": [
     "friday-classic-highlights"
    ]
@@ -2280,26 +2221,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 12,
    "date": "2026-11-23",
    "title": "Monday Classic",
-   "buyin": 15,
-   "rebuyPrice": 15,
    "entries": 10,
    "rebuys": 7,
-   "pot": 255,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 130
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Manu",
-     "prize": 75
+     "name": "Manu"
     },
     {
      "place": 3,
-     "name": "Schröder",
-     "prize": 50
+     "name": "Schröder"
     }
    ],
    "places": [
@@ -2358,7 +2293,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Schröder": 1,
     "Tim": 1
    },
-   "report": "Montagabend in The Void: zehn Spieler, 17 Entries, 255 P im Pot. 25.000 Chips, 25-Minuten-Level, Rebuys unbegrenzt bis Level 8, und neue Gesichter am Tisch: Severin „The Sire“ und sein Mystery Guest, der sich als Schröder entpuppte.\n\nLeise war an diesem Tisch kaum eine Hand. Eine Straße am River gegen ein Paar Achten, ein Flush, der im All-in einen Drilling Siebener schlägt, und eine Broadway-Straße, die erst am River auftaucht. Nico und Niki brauchten je drei Entries, Severin, Zeno und Benno je zwei.\n\nSchröder kam als Gast und ging als Dritter: erstes Turnier im Club und direkt im Geld. Domi C wurde Vierter, Benno Fünfter, Tim Sechster.\n\nIm Heads-up saßen Niki und Manu. Manu holt mit Platz 2 seine nächsten großen Punkte, aber der Abend gehörte wieder Niki. Nach Seven Special, Dead Man's Hand, Thursday Classic und Saturday Deep Stack ist es sein fünfter Titel am echten Tisch, mit dem Online-Titel der sechste. Fünf Finger auf dem Siegerfoto, und er bleibt Champion.",
+   "report": "Montagabend in The Void: zehn Spieler, 17 Entries. 25.000 Chips, 25-Minuten-Level, Rebuys unbegrenzt bis Level 8, und neue Gesichter am Tisch: Severin „The Sire“ und sein Mystery Guest, der sich als Schröder entpuppte.\n\nLeise war an diesem Tisch kaum eine Hand. Eine Straße am River gegen ein Paar Achten, ein Flush, der im All-in einen Drilling Siebener schlägt, und eine Broadway-Straße, die erst am River auftaucht. Nico und Niki brauchten je drei Entries, Severin, Zeno und Benno je zwei.\n\nSchröder kam als Gast und ging als Dritter: erstes Turnier im Club und direkt auf dem Podium. Domi C wurde Vierter, Benno Fünfter, Tim Sechster.\n\nIm Heads-up saßen Niki und Manu. Manu holt mit Platz 2 seine nächsten großen Punkte, aber der Abend gehörte wieder Niki. Nach Seven Special, Dead Man's Hand, Thursday Classic und Saturday Deep Stack ist es sein fünfter Titel am echten Tisch, mit dem Online-Titel der sechste. Fünf Finger auf dem Siegerfoto, und er bleibt Champion.",
    "img": "mc2-sieger-niki",
    "imgCaption": "Niki mit fünf Fingern: fünfter Titel am echten Tisch, sechster insgesamt"
   },
@@ -2367,26 +2302,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 13,
    "date": "2026-11-26",
    "title": "Thursday Deep Stack Turbo",
-   "buyin": 20,
-   "rebuyPrice": 15,
    "entries": 9,
    "rebuys": 12,
-   "pot": 360,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 215
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Max",
-     "prize": 90
+     "name": "Max"
     },
     {
      "place": 3,
-     "name": "Kevin",
-     "prize": 55
+     "name": "Kevin"
     }
    ],
    "places": [
@@ -2439,7 +2368,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Manu": 1,
     "Magg": 1
    },
-   "report": "Donnerstagabend in The Void: neun Spieler, 21 Entries, 360 P im Pot. 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8. „Turbo“ stand nur im Namen, gespielt wurde bis nach Mitternacht, mit vielen Rebuys und großen Pots.\n\nLange gehörte der Abend Max. Der Champion vom Friday Classic saß stundenlang auf dem größten Stack und gewann einen Runner-Runner-Suckout nach dem anderen. Kevin war am häufigsten an der Kasse und kämpfte sich trotzdem bis auf Platz 3.\n\nAm Final Table fielen die Spieler schnell. Magg und Manu gingen fast gleichzeitig, danach Tim. Jonny schob mit zwei Siebenern und lief in zwei Achter, das Board half keinem: Platz 6. Nico wurde Fünfter, Zeno Vierter, Kevin Dritter.\n\nNiki brauchte zwei Rebuys, war mal Short Stack, mal Big Stack und kam trotzdem ins Heads-up gegen Max. Dort spielte er stark, und in der letzten Hand war das Glück auf seiner Seite: 7♥ 5♥ gegen 8♦ 7♠, beide mit einem Paar Siebenern, Max mit dem besseren Kicker. Dann kam die Drei und brachte Niki die Straße von der Drei bis zur Sieben.\n\nSechs Finger auf dem Siegerfoto: sechster Titel am echten Tisch, mit dem Online-Titel der siebte. Niki bleibt Champion und baut seinen Vorsprung weiter aus. Max kassiert als Zweiter 90 P, Kevin als Dritter 55 P.",
+   "report": "Donnerstagabend in The Void: neun Spieler, 21 Entries. 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8. „Turbo“ stand nur im Namen, gespielt wurde bis nach Mitternacht, mit vielen Rebuys und großen Pots.\n\nLange gehörte der Abend Max. Der Champion vom Friday Classic saß stundenlang auf dem größten Stack und gewann einen Runner-Runner-Suckout nach dem anderen. Kevin brauchte die meisten Rebuys und kämpfte sich trotzdem bis auf Platz 3.\n\nAm Final Table fielen die Spieler schnell. Magg und Manu gingen fast gleichzeitig, danach Tim. Jonny schob mit zwei Siebenern und lief in zwei Achter, das Board half keinem: Platz 6. Nico wurde Fünfter, Zeno Vierter, Kevin Dritter.\n\nNiki brauchte zwei Rebuys, war mal Short Stack, mal Big Stack und kam trotzdem ins Heads-up gegen Max. Dort spielte er stark, und in der letzten Hand war das Glück auf seiner Seite: 7♥ 5♥ gegen 8♦ 7♠, beide mit einem Paar Siebenern, Max mit dem besseren Kicker. Dann kam die Drei und brachte Niki die Straße von der Drei bis zur Sieben.\n\nSechs Finger auf dem Siegerfoto: sechster Titel am echten Tisch, mit dem Online-Titel der siebte. Niki bleibt Champion und baut seinen Vorsprung weiter aus.",
    "img": "td26-sieger-niki",
    "imgCaption": "Niki mit sechs Fingern: sechster Titel am echten Tisch"
   },
@@ -2448,26 +2377,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 14,
    "date": "2026-12-02",
    "title": "Wednesday Deep Stack",
-   "buyin": 25,
-   "rebuyPrice": 20,
    "entries": 6,
    "rebuys": 4,
-   "pot": 200,
    "results": [
     {
      "place": 1,
-     "name": "Niklas",
-     "prize": 130
+     "name": "Niklas"
     },
     {
      "place": 2,
-     "name": "Magg",
-     "prize": 70
+     "name": "Magg"
     },
     {
      "place": 3,
-     "name": "Tim",
-     "prize": 0
+     "name": "Tim"
     }
    ],
    "places": [
@@ -2502,7 +2425,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Manu": 1,
     "Domi C": 1
    },
-   "report": "Mittwochabend in The Void: sechs Spieler, ein Tisch, 6-Max. 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8. Zehn Entries, 200 P im Pot. Klein, aber richtig lustig: ein 6-Max mit vielen coolen Händen.\n\nIn Level 6 gingen Niki, Magg, Kevin und Tim noch einmal an die Kasse. Danach wurde es eng. In Level 9 erwischte es Domi C und Kevin direkt hintereinander, Domi C wurde Sechster, Kevin Fünfter. Manu hielt bis Level 10 durch und wurde Vierter.\n\nDer krasseste Spot des Abends: Könige voll gegen Könige voll. Board 7♥ K♦ K♣ 10♠ 3♥, Niki hält K♠ 10♦, Kevin K♥ 7♠. Beide treffen das Full House, Nikis Zehnen schlagen Kevins Siebener.\n\nTim ging nach Mitternacht als Dritter. Im Heads-up saßen Niki und Magg. In der letzten Hand hält Niki 7♦ 9♥, Magg A♦ 6♥. Am Flop Q♠ Q♥ 7♣ hat Niki zwei Paare, am River kommt die 7♥: Siebener voll mit Damen, Magg bleibt bei zwei Paaren mit Ass. Niki gewinnt das Wednesday Deep Stack.\n\nSieben Finger auf dem Siegerfoto: Niki holt seinen siebten Titel am echten Tisch, mit dem Online-Titel den achten. Er bleibt Champion und baut den Vorsprung weiter aus. Niki kassiert 130 P, Magg als Zweiter 70 P.",
+   "report": "Mittwochabend in The Void: sechs Spieler, ein Tisch, 6-Max. 25.000 Chips, 25-Minuten-Level, Rebuys bis Ende Level 8. Zehn Entries. Klein, aber richtig lustig: ein 6-Max mit vielen coolen Händen.\n\nIn Level 6 nahmen Niki, Magg, Kevin und Tim noch einmal einen Rebuy. Danach wurde es eng. In Level 9 erwischte es Domi C und Kevin direkt hintereinander, Domi C wurde Sechster, Kevin Fünfter. Manu hielt bis Level 10 durch und wurde Vierter.\n\nDer krasseste Spot des Abends: Könige voll gegen Könige voll. Board 7♥ K♦ K♣ 10♠ 3♥, Niki hält K♠ 10♦, Kevin K♥ 7♠. Beide treffen das Full House, Nikis Zehnen schlagen Kevins Siebener.\n\nTim ging nach Mitternacht als Dritter. Im Heads-up saßen Niki und Magg. In der letzten Hand hält Niki 7♦ 9♥, Magg A♦ 6♥. Am Flop Q♠ Q♥ 7♣ hat Niki zwei Paare, am River kommt die 7♥: Siebener voll mit Damen, Magg bleibt bei zwei Paaren mit Ass. Niki gewinnt das Wednesday Deep Stack.\n\nSieben Finger auf dem Siegerfoto: Niki holt seinen siebten Titel am echten Tisch, mit dem Online-Titel den achten. Er bleibt Champion und baut den Vorsprung weiter aus.",
    "img": "wd02-sieger-niki",
    "imgCaption": "Niki mit sieben Fingern: siebter Titel am echten Tisch"
   },
@@ -2511,26 +2434,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 15,
    "date": "2026-12-04",
    "title": "Friday Night Classic",
-   "buyin": 20,
-   "rebuyPrice": 15,
    "entries": 8,
    "rebuys": 5,
-   "pot": 195,
    "results": [
     {
      "place": 1,
-     "name": "Zeno",
-     "prize": 95
+     "name": "Zeno"
     },
     {
      "place": 2,
-     "name": "Manu",
-     "prize": 60
+     "name": "Manu"
     },
     {
      "place": 3,
-     "name": "Jonny",
-     "prize": 40
+     "name": "Jonny"
     }
    ],
    "places": [
@@ -2577,7 +2494,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Magg": 2,
     "Dede": 3
    },
-   "report": "Freitagabend in The Void, ganz spontan: acht Spieler, 13 Entries, 195 P im Pot. 25.000 Chips und schnelle 20-Minuten-Level, weil um halb eins Schluss sein musste. Mit dabei zum ersten Mal: Dede.\n\nIn Level 6 ging es an die Kasse. Tim kaufte zweimal nach, Dede auch, und Niki stieg erst jetzt ins Turnier ein. Dede erwischte es trotzdem als Ersten, Platz 8. Magg holte sich in Level 7 noch einen Rebuy und wurde Siebter. Danach gingen Tim als Sechster, Max als Fünfter und Niki als Vierter. Nikis Siegesserie ist damit vorbei.\n\nDer Mann des Abends war Zeno. Er hat jeden Bluff gecatcht. Egal wer es versucht hat, Zeno hatte den richtigen Riecher und fand den Call. Eine geisteskranke Intuition, ein epischer Call nach dem anderen, und mit jedem davon wuchs sein Stack.\n\nJonny spielte sich stark bis auf Platz 3. Manu kam mit guten Calls ins Heads-up und wurde Zweiter. Die letzte Hand gewann Zeno mit zwei Achtern, 8♦ 8♠.\n\nErster Titel für Zeno, und das ohne einen einzigen Rebuy. Zeno kassiert 95 P, Manu 60 P, Jonny 40 P.",
+   "report": "Freitagabend in The Void, ganz spontan: acht Spieler, 13 Entries. 25.000 Chips und schnelle 20-Minuten-Level, weil um halb eins Schluss sein musste. Mit dabei zum ersten Mal: Dede.\n\nIn Level 6 kamen die Rebuys. Tim nahm zwei, Dede auch, und Niki stieg erst jetzt ins Turnier ein. Dede erwischte es trotzdem als Ersten, Platz 8. Magg holte sich in Level 7 noch einen Rebuy und wurde Siebter. Danach gingen Tim als Sechster, Max als Fünfter und Niki als Vierter. Nikis Siegesserie ist damit vorbei.\n\nDer Mann des Abends war Zeno. Er hat jeden Bluff gecatcht. Egal wer es versucht hat, Zeno hatte den richtigen Riecher und fand den Call. Eine geisteskranke Intuition, ein epischer Call nach dem anderen, und mit jedem davon wuchs sein Stack.\n\nJonny spielte sich stark bis auf Platz 3. Manu kam mit guten Calls ins Heads-up und wurde Zweiter. Die letzte Hand gewann Zeno mit zwei Achtern, 8♦ 8♠.\n\nErster Titel für Zeno, und das ohne einen einzigen Rebuy.",
    "img": "fn04-sieger-zeno",
    "imgCaption": "Zeno mit den Pocket-Achtern: erster Titel"
   },
@@ -2586,21 +2503,16 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 16,
    "date": "2026-12-07",
    "title": "Monday Classic",
-   "buyin": 20,
-   "rebuyPrice": 15,
    "entries": 7,
    "rebuys": 8,
-   "pot": 240,
    "results": [
     {
      "place": 1,
-     "name": "Jonny",
-     "prize": 160
+     "name": "Jonny"
     },
     {
      "place": 2,
-     "name": "Niklas",
-     "prize": 80
+     "name": "Niklas"
     },
     {
      "place": 3,
@@ -2645,7 +2557,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Nico": 5,
     "Magg": 2
    },
-   "report": "Montagabend in The Void: sieben Spieler, ein Tisch, 240 P im Pot. 25.000 Chips, 22-Minuten-Level, BB-Ante ab Level 3.\n\nAn der Kasse war Nico der Mann des Abends: vier Rebuys. Dazu kauften Niki, Jonny, Tim und Magg je einmal nach. Magg erwischte es trotzdem als Ersten, Platz 7. Danach gingen Nico als Sechster und Domi C als Fünfter. Tim schied als Vierter aus, Zeno holte nach seinem Titel am Freitag direkt wieder Platz 3.\n\nIm Heads-up saßen Jonny und Niki. Die letzte Hand: Board 4♥ 10♦ Q♦ K♥ 9♣. Niki hält A♣ 10♠, Jonny 9♠ 9♥. Niki liegt ab dem Flop mit dem Zehner-Paar vorne. Dann kommt am River die 9♣ und macht Jonny das Set. Jonny setzt, und Niki hat nur 300 Chips mehr. Jonny war damit selbst at risk: Hätte Niki die bessere Hand gehabt, wäre das Turnier für ihn vorbei gewesen.\n\nNormalerweise hat Niki das River-Glück. Heute nicht. Heute bekommt es Jonny, der Pechvogel des Hauses, endlich mal mit Glück gesegnet.\n\nErster Titel für Jonny. Er kassiert 160 P, Niki als Zweiter 80 P.",
+   "report": "Montagabend in The Void: sieben Spieler, ein Tisch. 25.000 Chips, 22-Minuten-Level, BB-Ante ab Level 3.\n\nBei den Rebuys war Nico der Mann des Abends: vier Stück. Dazu nahmen Niki, Jonny, Tim und Magg je einen. Magg erwischte es trotzdem als Ersten, Platz 7. Danach gingen Nico als Sechster und Domi C als Fünfter. Tim schied als Vierter aus, Zeno holte nach seinem Titel am Freitag direkt wieder Platz 3.\n\nIm Heads-up saßen Jonny und Niki. Die letzte Hand: Board 4♥ 10♦ Q♦ K♥ 9♣. Niki hält A♣ 10♠, Jonny 9♠ 9♥. Niki liegt ab dem Flop mit dem Zehner-Paar vorne. Dann kommt am River die 9♣ und macht Jonny das Set. Jonny setzt, und Niki hat nur 300 Chips mehr. Jonny war damit selbst at risk: Hätte Niki die bessere Hand gehabt, wäre das Turnier für ihn vorbei gewesen.\n\nNormalerweise hat Niki das River-Glück. Heute nicht. Heute bekommt es Jonny, der Pechvogel des Hauses, endlich mal mit Glück gesegnet.\n\nErster Titel für Jonny.",
    "img": "mc07-sieger-jonny",
    "imgCaption": "Jonny mit den Pocket-Neunen: Sieger Monday Classic"
   },
@@ -2654,26 +2566,20 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "nr": 17,
    "date": "2026-12-10",
    "title": "Thursday Night Classic",
-   "buyin": 20,
-   "rebuyPrice": 15,
    "entries": 10,
    "rebuys": 15,
-   "pot": 375,
    "results": [
     {
      "place": 1,
-     "name": "P. Diddy",
-     "prize": 185
+     "name": "P. Diddy"
     },
     {
      "place": 2,
-     "name": "Philipp",
-     "prize": 115
+     "name": "Philipp"
     },
     {
      "place": 3,
-     "name": "Magg",
-     "prize": 75
+     "name": "Magg"
     }
    ],
    "places": [
@@ -2724,7 +2630,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     "Nico": 1,
     "Jonny": 3
    },
-   "report": "Donnerstagabend in The Void, spontan vom Freitag vorgezogen: zehn Spieler, ein voller Tisch, 25 Entries und 375 P im Pot. 25.000 Chips, 25-Minuten-Level, BB-Ante ab Level 3. Zum ersten Mal lief die ganze Tafel vom Handy aus.\n\nAn der Kasse war richtig was los: Kevin und Philipp kauften je viermal nach, Tim dreimal, Magg und Jonny je zweimal. Jonny erwischte es trotzdem als Ersten. Kevin ging als Siebter, Manu als Sechster, Dede als Fünfter. Niki wurde Vierter, Magg holte Platz 3.\n\nDer Mann des Abends war P. Diddy. Schon in der allerersten Hand holte er sich Chips und war ab da Big Stack, den ganzen Abend lang, ohne einen einzigen Rebuy. Philipp stackte sich nach seinen Rebuys stark auf und ging mit einem guten Stack ins Heads-up.\n\nDazu zwei kranke Spots: einmal vier Hände im Showdown, darunter Asse und Buben. Und Magg, der mit Turn und River die Achten trifft und ein irres Full House baut.\n\nDie letzte Hand: Philipp macht Druck und will P. Diddy rauspressen. P. Diddy callt mit Q♠ J♦, trifft den Buben und gewinnt. Erster Titel für P. Diddy. Er kassiert 185 P, Philipp 115 P, Magg 75 P.",
+   "report": "Donnerstagabend in The Void, spontan vom Freitag vorgezogen: zehn Spieler, ein voller Tisch, 25 Entries. 25.000 Chips, 25-Minuten-Level, BB-Ante ab Level 3. Zum ersten Mal lief die ganze Tafel vom Handy aus.\n\nBei den Rebuys war richtig was los: Kevin und Philipp nahmen je vier, Tim drei, Magg und Jonny je zwei. Jonny erwischte es trotzdem als Ersten. Kevin ging als Siebter, Manu als Sechster, Dede als Fünfter. Niki wurde Vierter, Magg holte Platz 3.\n\nDer Mann des Abends war P. Diddy. Schon in der allerersten Hand holte er sich Chips und war ab da Big Stack, den ganzen Abend lang, ohne einen einzigen Rebuy. Philipp stackte sich nach seinen Rebuys stark auf und ging mit einem guten Stack ins Heads-up.\n\nDazu zwei kranke Spots: einmal vier Hände im Showdown, darunter Asse und Buben. Und Magg, der mit Turn und River die Achten trifft und ein irres Full House baut.\n\nDie letzte Hand: Philipp macht Druck und will P. Diddy rauspressen. P. Diddy callt mit Q♠ J♦, trifft den Buben und gewinnt. Erster Titel für P. Diddy.",
    "img": "tn10-sieger-pdiddy",
    "imgCaption": "P. Diddy mit Dame-Bube: erster Titel"
   }
@@ -2839,7 +2745,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "",
    "title": "Platz 3",
    "cards": "",
-   "text": "Zeno war zwischendurch der Big Stack und spielte mit voller Confidence. Gegen Nikis Lauf am Ende reichte es nicht ganz, aber Platz 3 bedeutet: zum ersten Mal in den Punkten und im Geld.",
+   "text": "Zeno war zwischendurch der Big Stack und spielte mit voller Confidence. Gegen Nikis Lauf am Ende reichte es nicht ganz, aber Platz 3 bedeutet: zum ersten Mal in den Punkten und auf dem Podium.",
    "pics": [
     "sds-zeno-platz3"
    ]
@@ -3027,7 +2933,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "Jan und Pasi",
    "title": "Dreier-Pot, RIP Pasi",
    "cards": "",
-   "text": "Board 9♦ 3♠ J♠ 9♥ 7♣. Chris gewinnt mit A♦ K♣ gegen A♣ 5♦ und Q♣ 10♠. Pasi ist raus, Jan kauft nach.",
+   "text": "Board 9♦ 3♠ J♠ 9♥ 7♣. Chris gewinnt mit A♦ K♣ gegen A♣ 5♦ und Q♣ 10♠. Pasi ist raus, Jan nimmt einen Rebuy.",
    "pics": [
     "mbd-pasi-raus-chris-ak"
    ]
@@ -3040,7 +2946,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "Jan",
    "title": "Set Könige",
    "cards": "",
-   "text": "Board K♥ 9♣ 2♦ 3♠ 7♥. Niki trifft mit K♣ K♦ das Set gegen Jans 8♠ 8♦. Jan muss erneut nachkaufen.",
+   "text": "Board K♥ 9♣ 2♦ 3♠ 7♥. Niki trifft mit K♣ K♦ das Set gegen Jans 8♠ 8♦. Jan braucht den nächsten Rebuy.",
    "pics": [
     "mbd-niki-kk-vs-jan"
    ]
@@ -3082,7 +2988,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "",
    "title": "Platz drei für The Ace Factory",
    "cards": "",
-   "text": "Board 3♦ K♥ 7♥ 2♥ J♣. Offen liegen A♦ Q♣ und Q♥ 9♥, der Herz-Flush entscheidet. Domi C geht als Dritter mit 115 P.",
+   "text": "Board 3♦ K♥ 7♥ 2♥ J♣. Offen liegen A♦ Q♣ und Q♥ 9♥, der Herz-Flush entscheidet. Domi C geht als Dritter.",
    "pics": [
     "mbd-domi-c-platz3"
    ]
@@ -3229,7 +3135,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "",
    "title": "Bubble geplatzt",
    "cards": "",
-   "text": "Titelverteidiger Domi M fliegt als Vierter auf der Bubble, knapp an den Preisrängen vorbei. Niklas schlägt ihn auf dem Board J♦ 4♣ J♣ 2♠ J♠ raus. Damit stehen Benno, Niklas und Manu auf den Preisrängen.",
+   "text": "Titelverteidiger Domi M fliegt als Vierter auf der Bubble, knapp am Podium vorbei. Niklas schlägt ihn auf dem Board J♦ 4♣ J♣ 2♠ J♠ raus. Damit stehen Benno, Niklas und Manu auf dem Podium.",
    "pics": [
     "dmh-bubble-niki-magg"
    ]
@@ -3276,12 +3182,12 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   },
   {
    "id": "h23",
-   "hl": "Tim gegen Kevin, Kevin muss nachkaufen",
+   "hl": "Tim gegen Kevin, Kevin braucht einen Rebuy",
    "kind": "spot",
    "tid": "t7",
    "player": "Tim",
    "opponent": "Kevin",
-   "title": "Kevin an die Kasse",
+   "title": "Kevin muss rebuyen",
    "cards": "",
    "text": "Tim gewinnt den großen Pot gegen Kevin, Kevin muss rebuyen.",
    "pics": [
@@ -3290,14 +3196,14 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   },
   {
    "id": "h24",
-   "hl": "Manus Full House schickt Kevin erneut an die Kasse",
+   "hl": "Manus Full House kostet Kevin den nächsten Rebuy",
    "kind": "spot",
    "tid": "t7",
    "player": "Manu",
    "opponent": "Kevin",
    "title": "Full House gegen Kevin",
    "cards": "",
-   "text": "Board 6♠ Q♦ 9♣ 9 8♣. Manu macht das Full House, Kevin muss wieder nachkaufen.",
+   "text": "Board 6♠ Q♦ 9♣ 9 8♣. Manu macht das Full House, Kevin braucht wieder einen Rebuy.",
    "pics": [
     "mc-manu-fh-kevin"
    ]
@@ -3391,7 +3297,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
    "opponent": "Jonny",
    "title": "Knockout",
    "cards": "5♣ 5♥",
-   "text": "Jonny schiebt mit A♦ 9♦, Max callt mit 5♣ 5♥. Board 8♦ 4♥ 2♠ Q♠ 7♦: weder Ass noch Flush für Jonny. Zwei Minuten später erwischt Max auch Tim und ist mit 75 P der teuerste Kopf am Tisch.",
+   "text": "Jonny schiebt mit A♦ 9♦, Max callt mit 5♣ 5♥. Board 8♦ 4♥ 2♠ Q♠ 7♦: weder Ass noch Flush für Jonny. Zwei Minuten später erwischt Max auch Tim und trägt die höchste Bounty am Tisch.",
    "pics": [
     "fc-max-jonny"
    ]
@@ -3709,7 +3615,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   }
   function onlineStandings() {
     const P = pts(), m = new Map();
-    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, prize: 0, played: 0 }); return m.get(n); };
+    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, played: 0 }); return m.get(n); };
     for (const t of ONLINE) for (const r of t.res) {
       const s = get(r.name); s.played++;
       s.points += (Number(P['p' + r.place]) || 0) + (Number(P.teil) || 0);
@@ -3719,16 +3625,16 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   }
   function totalStandings() {
     const f = onFactor(), m = new Map();
-    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, off: 0, on: 0, p1: 0, p2: 0, p3: 0, prize: 0, played: 0 }); return m.get(n); };
-    for (const s of standings()) { const x = get(s.name); x.off = s.points; x.p1 += s.p1; x.p2 += s.p2; x.p3 += s.p3; x.prize += s.prize; x.played += s.played; }
+    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, off: 0, on: 0, p1: 0, p2: 0, p3: 0, played: 0 }); return m.get(n); };
+    for (const s of standings()) { const x = get(s.name); x.off = s.points; x.p1 += s.p1; x.p2 += s.p2; x.p3 += s.p3; x.played += s.played; }
     for (const s of onlineStandings()) { const x = get(s.name); x.on = Math.round(s.points * f * 100) / 100; x.p1 += s.p1; x.p2 += s.p2; x.p3 += s.p3; x.played += s.played; }
     for (const x of m.values()) x.points = Math.round((x.off + x.on) * 100) / 100;
-    return [...m.values()].filter(s => s.points > 0).sort((a, b) => b.points - a.points || b.p1 - a.p1 || b.p2 - a.p2 || b.p3 - a.p3 || b.prize - a.prize);
+    return [...m.values()].filter(s => s.points > 0).sort((a, b) => b.points - a.points || b.p1 - a.p1 || b.p2 - a.p2 || b.p3 - a.p3);
   }
   const fmtP = n => String(Math.round(n * 100) / 100).replace('.', ',');
   function standings() {
     const P = pts(), m = new Map();
-    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, prize: 0, played: 0 }); return m.get(n); };
+    const get = n => { if (!m.has(n)) m.set(n, { name: n, points: 0, p1: 0, p2: 0, p3: 0, p4: 0, p5: 0, p6: 0, played: 0 }); return m.get(n); };
     for (const t of DATA.tournaments) { if (t.online) continue;
       const onPodium = new Set();
       for (const r of finishers(t)) {
@@ -3736,14 +3642,13 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
         const s = get(r.name.trim());
         s.points += Number(P['p' + r.place]) || 0;
         s['p' + r.place]++;
-        s.prize += Number(r.prize) || 0;
         onPodium.add(s.name);
       }
       const parts = new Set([...(t.participants || []), ...onPodium]);
       for (const n of parts) { const s = get(n); s.played++; s.points += Number(P.teil) || 0; }
     }
     return [...m.values()].filter(s => s.p1 + s.p2 + s.p3 > 0 || s.points > 0)
-      .sort((a, b) => b.points - a.points || b.p1 - a.p1 || b.p2 - a.p2 || b.p3 - a.p3 || b.prize - a.prize);
+      .sort((a, b) => b.points - a.points || b.p1 - a.p1 || b.p2 - a.p2 || b.p3 - a.p3);
   }
 
   /* ---------- Rendern ---------- */
@@ -3799,25 +3704,25 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
 
   function entryStats() {
     const m = {}, tr = DATA.tournaments.filter(t => t.entriesBy && Object.keys(t.entriesBy).length);
-    tr.forEach(t => Object.entries(t.entriesBy).forEach(([n, c]) => { c = Number(c) || 0; if (!c) return; const b = Number(t.buyin) || 0, rp = t.rebuyPrice === '' || t.rebuyPrice == null ? b : Number(t.rebuyPrice) || 0; const x = m[n] = m[n] || { name: n, e: 0, t: 0, max: 0, p: 0 }; x.e += c; x.t++; x.max = Math.max(x.max, c); x.p += b + (c - 1) * rp; }));
-    return { list: Object.values(m).sort((a, b) => b.e - a.e || a.t - b.t || a.name.localeCompare(b.name)), fromName: tr.length ? tName(tr.slice().sort((a, b) => a.nr - b.nr)[0]) : '', total: Object.values(m).reduce((a, x) => a + x.e, 0), totalP: Object.values(m).reduce((a, x) => a + x.p, 0) };
+    tr.forEach(t => Object.entries(t.entriesBy).forEach(([n, c]) => { c = Number(c) || 0; if (!c) return; const x = m[n] = m[n] || { name: n, e: 0, t: 0, max: 0 }; x.e += c; x.t++; x.max = Math.max(x.max, c); }));
+    return { list: Object.values(m).sort((a, b) => b.e - a.e || a.t - b.t || a.name.localeCompare(b.name)), fromName: tr.length ? tName(tr.slice().sort((a, b) => a.nr - b.nr)[0]) : '', total: Object.values(m).reduce((a, x) => a + x.e, 0) };
   }
   function entriesCard() {
     const E = entryStats();
     if (!E.list.length) return cx('c12', head('Entries gesamt', '') + '<p class="empty">Noch keine Entries erfasst.</p>');
     const mx = E.list[0].e;
-    return cx('c12 entries', head('Entries gesamt', E.total + ' Entries · ' + eur(E.totalP) + ' am Tisch · gezählt ab ' + E.fromName) + '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Spieler</th><th>Entries</th><th>Turniere</th><th>Ø pro Abend</th><th>Meiste an einem Abend</th><th>Eingesetzt</th></tr></thead><tbody>' +
-      E.list.map((x, i) => '<tr><td><span class="rank' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span></td><td class="player">' + esc(x.name) + '<span class="bar" style="width:' + (x.e / mx * 100) + '%"></span></td><td class="num">' + x.e + '</td><td class="num">' + x.t + '</td><td class="num">' + (x.e / x.t).toFixed(1).replace('.', ',') + '</td><td class="num">' + x.max + '</td><td class="num" style="color:var(--gold)">' + eur(x.p) + '</td></tr>').join('') + '</tbody></table></div>');
+    return cx('c12 entries', head('Entries gesamt', E.total + ' Entries · gezählt ab ' + E.fromName) + '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Spieler</th><th>Entries</th><th>Turniere</th><th>Ø pro Abend</th><th>Meiste an einem Abend</th></tr></thead><tbody>' +
+      E.list.map((x, i) => '<tr><td><span class="rank' + (i === 0 ? ' r1' : '') + '">' + (i + 1) + '</span></td><td class="player">' + esc(x.name) + '<span class="bar" style="width:' + (x.e / mx * 100) + '%"></span></td><td class="num">' + x.e + '</td><td class="num">' + x.t + '</td><td class="num">' + (x.e / x.t).toFixed(1).replace('.', ',') + '</td><td class="num">' + x.max + '</td></tr>').join('') + '</tbody></table></div>');
   }
 
   function leaderTable(st) {
     const mxp = Math.max(1, ...st.map(s => s.points));
     if (!st.length) return '<p class="empty">Die Tabelle füllt sich, sobald bei einem Turnier die ersten drei Plätze eingetragen sind.</p>';
-    let h = '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Spieler</th><th>Punkte</th><th>Siege</th><th>2.</th><th>3.</th><th>Gewonnen</th>' + (Number(pts().teil) ? '<th>Turniere</th>' : '') + '</tr></thead><tbody>';
+    let h = '<div class="tbl-wrap"><table><thead><tr><th>#</th><th>Spieler</th><th>Punkte</th><th>Siege</th><th>2.</th><th>3.</th>' + (Number(pts().teil) ? '<th>Turniere</th>' : '') + '</tr></thead><tbody>';
     st.forEach((s, i) => {
       const r = i + 1;
       const medals = '<span class="medals">' + '<i class="dot d1"></i>'.repeat(s.p1) + '<i class="dot d2"></i>'.repeat(s.p2) + '<i class="dot d3"></i>'.repeat(s.p3) + '</span>';
-      h += '<tr' + (r === 1 ? ' class="lead"' : '') + '><td><span class="rank ' + (r <= 3 ? 'r' + r : '') + '">' + r + '</span></td><td class="player">' + esc(s.name) + (nick(s.name) ? ' <span class="note">' + esc(nick(s.name)) + '</span>' : '') + medals + '<span class="stack" style="--w:' + (s.points / mxp).toFixed(3) + '" aria-hidden="true"><i></i></span></td><td class="pts">' + s.points + '</td><td>' + s.p1 + '</td><td>' + s.p2 + '</td><td>' + s.p3 + '</td><td>' + (s.prize ? eur(s.prize) : '–') + '</td>' + (Number(pts().teil) ? '<td>' + s.played + '</td>' : '') + '</tr>';
+      h += '<tr' + (r === 1 ? ' class="lead"' : '') + '><td><span class="rank ' + (r <= 3 ? 'r' + r : '') + '">' + r + '</span></td><td class="player">' + esc(s.name) + (nick(s.name) ? ' <span class="note">' + esc(nick(s.name)) + '</span>' : '') + medals + '<span class="stack" style="--w:' + (s.points / mxp).toFixed(3) + '" aria-hidden="true"><i></i></span></td><td class="pts">' + s.points + '</td><td>' + s.p1 + '</td><td>' + s.p2 + '</td><td>' + s.p3 + '</td>' + (Number(pts().teil) ? '<td>' + s.played + '</td>' : '') + '</tr>';
     });
     return h + '</tbody></table></div>';
   }
@@ -3893,14 +3798,14 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
       const w = winnerOf(t);
       h += '<section class="scene winner"><div class="sc-head"><span class="sc-kick">' + esc(tName(t)) + '</span><h2>' + (w ? esc(w) + '.' : 'Name folgt.') + ' <em>Sieger.</em></h2></div>' +
         '<figure class="sc-photo"' + (t.img ? ' style="--bg:url(\'' + imgSrc(esc(t.img)) + '\')"' : '') + '>' + (t.img ? '<img src="' + imgSrc(esc(t.img)) + '" alt="' + esc(t.imgCaption || 'Siegerbild') + '" loading="lazy">' : '') + '</figure>' +
-        '<div class="sc-stats">' + (t.online ? '<div><b class="chrome">' + fmtN(t.handsPlayed) + '</b><span>Hände online</span></div>' : '<div><b class="chrome" data-count="' + (Number(t.pot) || 0) + '">' + fmtN(t.pot) + '</b><span>' + esc(unit()) + ' im Pot</span></div>') + '<div><b class="chrome">' + (t.entries || '–') + '</b><span>Spieler am Tisch</span></div><div><b class="chrome">' + (t.date ? Number(t.date.split('-')[2]) + '.' + Number(t.date.split('-')[1]) + '.' : '–') + '</b><span>' + fmtDate(t.date) + '</span></div></div>' +
-        '<div class="sc-pay">' + [1, 2, 3].map(p => { const r = t.results.find(x => x.place === p) || {}; return '<div class="pay"><span class="rank r' + p + '">' + p + '</span><span class="nm">' + (named(r) ? esc(r.name) : 'offen') + '</span><span class="v">' + (r.prize ? eur(r.prize) : '–') + '</span></div>'; }).join('') + '</div></section>';
+        '<div class="sc-stats">' + (t.online ? '<div><b class="chrome">' + fmtN(t.handsPlayed) + '</b><span>Hände online</span></div>' : '<div><b class="chrome">' + ((Number(t.entries) || 0) + (Number(t.rebuys) || 0) || '–') + '</b><span>Entries</span></div>') + '<div><b class="chrome">' + (t.entries || '–') + '</b><span>Spieler am Tisch</span></div><div><b class="chrome">' + (t.date ? Number(t.date.split('-')[2]) + '.' + Number(t.date.split('-')[1]) + '.' : '–') + '</b><span>' + fmtDate(t.date) + '</span></div></div>' +
+        '<div class="sc-pay">' + [1, 2, 3].map(p => { const r = t.results.find(x => x.place === p) || {}; return '<div class="pay"><span class="rank r' + p + '">' + p + '</span><span class="nm">' + (named(r) ? esc(r.name) : 'offen') + '</span><span class="v">' + ((Number(pts()['p' + p]) || 0) ? (Number(pts()['p' + p]) || 0) + ' Punkte' : '–') + '</span></div>'; }).join('') + '</div></section>';
     }
     h += '<section class="scene board" id="lobby"><div class="sc-head"><span class="sc-kick">Offline · Online · Gesamt</span><h2>Die <em>Punkte-Rangliste.</em></h2></div><div class="lbwrap" style="display:grid;gap:16px">' + boardHtml() + '</div><a class="sc-link" href="#regeln" data-go="regeln">So werden die Punkte vergeben ›</a></section>';
     const nx = nextOk();
     h += '<section class="scene nextsc" id="nextbox"><img class="nx-bg" src="img/tisch-spieler.webp" alt="" loading="lazy" decoding="async"><div class="sc-head"><span class="sc-kick">Nächstes Turnier</span><h2>' + (nx ? esc(nx.title) + '<em>.</em>' : 'Termin <em>folgt.</em>') + '</h2></div><p class="sc-sub">' + (nx ? (nx.tbd ? esc(nx.tbd) : esc(new Date(nx.date).toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' })) + ' · ' + priceLine(nx)) : 'Der neue Termin kommt in die WhatsApp-Gruppe und hierher.') + '</p>' + (nx ? '<button class="btn-cream big" type="button" data-reserve>Platz reservieren <span aria-hidden="true">→</span></button>' : '') + '</section>';
     h += '<section class="voidband" aria-label="Der Tisch"><img src="img/tisch-oben.webp" srcset="img/tisch-oben-960.webp 960w, img/tisch-oben.webp 1920w" sizes="100vw" alt="Unser Pokertisch im The Void von oben, Ge-man-Logo in der Mitte, zehn leere Stühle" loading="lazy"><div class="vb-copy"><span class="eyebrow">The Void</span><h2>Ein Tisch. Zehn <em>Plätze.</em></h2></div></section>';
-    const STEPS = [['tafel', 'Plätze auslosen', 'Die Tafel auf dem Fernseher lost die Sitze aus.'], ['chips', 'Blinds erhöhen', 'Jedes Level dauert 25 Minuten. Rebuys bis Ende Level 8.'], ['minigame', 'Minigames spielen', 'Ohne Ankündigung: Omaha, Crazy Pineapple oder Bomb Pot.'], ['sieger', 'Sieger krönen', 'Die ersten drei teilen den Pot 50, 30 und 20 Prozent.']];
+    const STEPS = [['tafel', 'Plätze auslosen', 'Die Tafel auf dem Fernseher lost die Sitze aus.'], ['chips', 'Blinds erhöhen', 'Jedes Level dauert 25 Minuten. Rebuys bis Ende Level 8.'], ['minigame', 'Minigames spielen', 'Ohne Ankündigung: Omaha, Crazy Pineapple oder Bomb Pot.'], ['sieger', 'Sieger krönen', 'Siegerfoto, Siegerhand und Punkte für die Rangliste.']];
     h += '<section class="scene abend"><div class="sc-head"><span class="sc-kick">Treffpunkt 18 Uhr</span><h2>So läuft ein <em>Abend.</em></h2></div><div class="tiles swipe">' + STEPS.map(([img, t1, t2], k) => '<article class="tile"><img src="img/v3/' + img + '.webp" alt="' + esc(t1) + '" loading="lazy"><div class="tile-in"><span class="tn">' + (k + 1) + '</span><h3>' + esc(t1) + '</h3><p>' + esc(t2) + '</p></div></article>').join('') + '</div></section>';
     const PICS = ['benno', 'chris', 'domi-c', 'magg', 'manu', 'niklas', 'oli', 'tim'], slug = n => n.toLowerCase().trim().replace(/\s+/g, '-');
     const withPic = st.filter(s => PICS.includes(slug(s.name)));
@@ -3908,38 +3813,14 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const hc = totalStandings()[0];
     if (hc) h += '<section class="scene sc-champ"><span class="sc-kick">Hero-Champion</span><h2 class="chrome-xl">' + esc(hc.name) + '</h2><p class="sc-sub">' + fmtP(hc.points) + ' Punkte gesamt · ' + hc.p1 + (hc.p1 === 1 ? ' Sieg' : ' Siege') + ' · offline und online</p></section>';
     if (b) h += '<section class="scene sc-hand"><span class="sc-kick">Beste Hand ever</span>' + fan(b, true) + '<h2>' + esc(handTitle(b)) + '<em>.</em></h2><p class="sc-sub">' + esc(b.player) + (tById(b.tid) ? ' · ' + esc(tName(tById(b.tid))) : '') + '</p><a class="sc-link" href="#rekorde" data-go="rekorde">Alle Hände und Rekorde ›</a></section>';
-    h += '<div class="bento">' + shameCard() + '</div>';
-    h += '<section class="scene wallsc"><div class="sc-head"><span class="sc-kick">' + ts.length + (ts.length === 1 ? ' Turnier' : ' Turniere') + '</span><h2>Die <em>Siegerwand.</em></h2></div>' + (ts.length ? '<div class="wall swipe">' + ts.slice().reverse().map((t, k) => { const w = winnerOf(t); return '<button class="wcard' + (k === 0 ? ' cur' : '') + '" style="--k:' + k + '" data-open="' + esc(t.id) + '"><span class="shine"></span>' + (k === 0 ? '<span class="crown">Amtierend</span>' : '') + laurel(k) + '<span class="eyebrow">' + esc(tName(t)) + '</span><span class="n' + (w ? '' : ' open') + '">' + (w ? esc(w) : 'offen') + '</span><span class="d">' + fmtDate(t.date) + '</span><span class="pt">' + (t.pot ? eur(t.pot) + ' Pot' : (t.entries || '–') + ' Spieler') + '</span></button>'; }).join('') + '</div>' : '<p class="empty">Noch keine Turniere.</p>') + '</section>';
+    h += '<div class="bento">' + rulesCard() + '</div>';
+    h += '<section class="scene wallsc"><div class="sc-head"><span class="sc-kick">' + ts.length + (ts.length === 1 ? ' Turnier' : ' Turniere') + '</span><h2>Die <em>Siegerwand.</em></h2></div>' + (ts.length ? '<div class="wall swipe">' + ts.slice().reverse().map((t, k) => { const w = winnerOf(t); return '<button class="wcard' + (k === 0 ? ' cur' : '') + '" style="--k:' + k + '" data-open="' + esc(t.id) + '"><span class="shine"></span>' + (k === 0 ? '<span class="crown">Amtierend</span>' : '') + laurel(k) + '<span class="eyebrow">' + esc(tName(t)) + '</span><span class="n' + (w ? '' : ' open') + '">' + (w ? esc(w) : 'offen') + '</span><span class="d">' + fmtDate(t.date) + '</span><span class="pt">' + (t.entries || '–') + ' Spieler</span></button>'; }).join('') + '</div>' : '<p class="empty">Noch keine Turniere.</p>') + '</section>';
     $('#v-rangliste').innerHTML = promoCard() + onlinePromo() + nfpPromo() + h;
   }
-  function renderRanglisteAlt() {
-    ci = 0;
-    const st = standings(), ts = tourneys(), t = ts.at(-1), b = best()[0];
-    let h = voidBand('Der Tisch <em>wartet.</em>', esc(DATA.settings.tagline || 'The Void')) + '<div class="bento" id="lobby">' + promoCard();
-    if (t) {
-      const w = winnerOf(t), cs = parseCards(t.winHand);
-      h += cx('hero', (t.img ? '<img src="' + imgSrc(esc(t.img)) + '" alt="' + esc(t.imgCaption || 'Siegerbild') + '">' : '<div class="ph">♠</div>') +
-        '<span class="badge"><span class="dot"></span>Letzter Sieger · ' + esc(tName(t)) + '</span>' +
-        '<div class="hero-in"><span class="eyebrow gold">' + esc(tName(t)) + '</span>' +
-        '<h1 class="silvertext">' + (w ? esc(w) : 'Name folgt') + '</h1>' +
-        '<div class="row"><p class="meta">' + fmtDate(t.date) + (t.entries ? ' · ' + t.entries + ' Spieler' : '') + (t.pot ? ' · ' + eur(t.pot) + ' im Pot' : '') + '</p>' + fanOf(cs, true) + '</div></div>');
-      const maxP = Math.max(1, ...t.results.map(r => Number(r.prize) || 0));
-      h += cx('pot c4', '<span class="eyebrow">Preispool · ' + esc(tName(t)) + '</span><div class="big"><b data-count="' + (Number(t.pot) || 0) + '">' + fmtN(t.pot) + '</b><span>' + esc(unit()) + '</span></div>' +
-        '<div class="payout">' + [1, 2, 3].map((p, k) => { const r = t.results.find(x => x.place === p) || {}; return '<div class="prow"><span class="rank r' + p + '">' + p + '</span><span class="nm' + (named(r) ? '' : ' open') + '">' + (named(r) ? esc(r.name) : 'offen') + '</span><span class="v">' + (r.prize ? eur(r.prize) : '–') + '</span><span class="track"><i style="width:' + ((Number(r.prize) || 0) / maxP * 100) + '%;--k:' + k + '"></i></span></div>'; }).join('') + '</div>');
-    }
-    const c = st[0];
-    h += cx('champ c4', '<div><span class="eyebrow">Ewige Nummer 1</span><h3>' + (c ? esc(c.name) : 'Noch offen') + '</h3><p class="sub">' + (c ? c.points + ' Punkte · ' + c.p1 + (c.p1 === 1 ? ' Sieg' : ' Siege') : 'Der erste Sieger übernimmt den Thron') + '</p></div><div class="chip3d" aria-hidden="true"><div class="c"></div></div>');
-    h += cx('c8 board', head('Die <em>Punkte-Rangliste</em>', 'Alle Turniere') + leaderTable(st) + '<a class="morelink" href="#regeln" data-go="regeln">So werden die Punkte vergeben →</a>');
-    h += cx('best c4', '<span class="eyebrow">Beste Hand ever</span>' + (b ? fan(b, true) + '<div><h3>' + esc(handTitle(b)) + '</h3><p class="sub">' + esc(b.player) + (tById(b.tid) ? ' · ' + esc(tName(tById(b.tid))) : '') + '</p></div>' + ((b.pics || []).length ? '<a class="bpic" href="' + imgSrc(esc(b.pics[0])) + '" target="_blank" rel="noopener"><img src="' + imgSrc(esc(b.pics[0])) + '" alt="Foto der besten Hand" loading="lazy"></a>' : '') : '<p class="empty">Noch keine Hand eingetragen.</p>'));
-    h += shameCard();
-    h += cx('c12 wallcard', head('Siegerwand', ts.length + (ts.length === 1 ? ' Turnier' : ' Turniere')) + (ts.length ? '<div class="wall">' + ts.slice().reverse().map((t, k) => { const w = winnerOf(t); const r1 = t.results.find(x => x.place === 1) || {}; return '<button class="wcard' + (k === 0 ? ' cur' : '') + '" style="--k:' + k + '" data-open="' + esc(t.id) + '"><span class="shine"></span>' + (k === 0 ? '<span class="crown">Amtierend</span>' : '') + laurel(k) + '<span class="eyebrow">' + esc(tName(t)) + '</span><span class="n' + (w ? '' : ' open') + '">' + (w ? esc(w) : 'offen') + '</span><span class="d">' + fmtDate(t.date) + '</span><span class="pt">' + (t.pot ? eur(t.pot) + ' Pot' : (t.entries || '–') + ' Spieler') + '</span></button>'; }).join('') + '</div>' : '<p class="empty">Noch keine Turniere.</p>'));
-    $('#v-rangliste').innerHTML = h + '</div>';
-  }
-
   function podiumHtml(t) {
     return '<div class="minipod">' + [1, 2, 3].map(p => {
       const r = t.results.find(x => x.place === p) || { place: p };
-      return '<div class="pl"><span class="rank r' + p + '">' + p + '</span><div><div class="who' + (named(r) ? '' : ' open') + '">' + (named(r) ? esc(r.name) : 'offen') + '</div>' + (r.prize ? '<div class="amt">' + eur(r.prize) + '</div>' : '') + '</div></div>';
+      return '<div class="pl"><span class="rank r' + p + '">' + p + '</span><div><div class="who' + (named(r) ? '' : ' open') + '">' + (named(r) ? esc(r.name) : 'offen') + '</div></div></div>';
     }).join('') + '</div>';
   }
 
@@ -3951,7 +3832,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
       const w = winnerOf(t), hs = DATA.hands.filter(x => x.tid === t.id).concat(t.hands || []);
       const hl = t.headline || (w ? w + ' gewinnt ' + tName(t) : tName(t));
       return cx('post' + (t.img ? '' : ' noimg'),  (t.img ? '<div class="post-img"><img src="' + imgSrc(esc(t.img)) + '" alt="' + esc(t.imgCaption || 'Siegerbild') + '" loading="lazy"></div>' : '') +
-        '<div class="post-body"><div class="tags"><span class="tag gold">' + esc(tName(t)) + '</span><span class="tag">' + fmtDate(t.date) + '</span>' + (t.title ? '<span class="tag">' + esc(t.title) + '</span>' : '') + (t.pot ? '<span class="tag">' + eur(t.pot) + '</span>' : '') + (t.entries ? '<span class="tag">' + t.entries + ' Spieler</span>' : '') + '</div>' +
+        '<div class="post-body"><div class="tags"><span class="tag gold">' + esc(tName(t)) + '</span><span class="tag">' + fmtDate(t.date) + '</span>' + (t.title ? '<span class="tag">' + esc(t.title) + '</span>' : '') + (t.entries ? '<span class="tag">' + t.entries + ' Spieler</span>' : '') + '</div>' +
         '<h3>' + esc(hl) + '</h3>' + podiumHtml(t) +
         (t.report ? '<div class="report">' + paras(t.report) + '</div>' : '<p class="empty">Der Bericht zu diesem Abend kommt noch.</p>') + vids(t) +
         (t.imgCaption ? '<p class="note">' + esc(t.imgCaption) + '</p>' : '') +
@@ -3992,11 +3873,10 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const stat = (l, v, s) => cx('c3 stat', '<span class="eyebrow">' + l + '</span><span class="v">' + v + '</span><span class="s">' + s + '</span>');
     const mw = st.slice().sort((a, b) => b.p1 - a.p1)[0];
     h += mw && mw.p1 ? stat('Meiste Siege', esc(mw.name), mw.p1 + (mw.p1 === 1 ? ' Sieg' : ' Siege')) : stat('Meiste Siege', '–', 'noch offen');
-    const big = ts.slice().sort((a, b) => (Number(b.pot) || 0) - (Number(a.pot) || 0))[0];
-    h += big ? stat('Größter Pot', '<span class="goldtext">' + eur(big.pot) + '</span>', esc(tName(big)) + ', ' + fmtDate(big.date)) : stat('Größter Pot', '–', '');
-    let bp = null;
-    for (const t of ts) for (const r of t.results) if (named(r) && (!bp || (Number(r.prize) || 0) > bp.prize)) bp = { name: r.name, prize: Number(r.prize) || 0, t };
-    h += bp ? stat('Höchster Gewinn', eur(bp.prize), esc(bp.name) + ', ' + esc(tName(bp.t))) : stat('Höchster Gewinn', '–', 'noch offen');
+    const big = ts.slice().sort((a, b) => ((Number(b.entries) || 0) + (Number(b.rebuys) || 0)) - ((Number(a.entries) || 0) + (Number(a.rebuys) || 0)))[0];
+    h += big ? stat('Meiste Entries', '<span class="goldtext">' + ((Number(big.entries) || 0) + (Number(big.rebuys) || 0)) + '</span>', esc(tName(big)) + ', ' + fmtDate(big.date)) : stat('Meiste Entries', '–', '');
+    const mp = st.slice().sort((a, b) => b.played - a.played)[0];
+    h += mp && mp.played ? stat('Meiste Turniere', esc(mp.name), mp.played + (mp.played === 1 ? ' Turnier' : ' Turniere')) : stat('Meiste Turniere', '–', 'noch offen');
     let streak = null, cur = { name: '', n: 0 };
     for (const t of tourneys()) { const w = winnerOf(t); if (w && w === cur.name) cur.n++; else cur = { name: w, n: w ? 1 : 0 }; if (cur.n > 1 && (!streak || cur.n > streak.n)) streak = { ...cur }; }
     h += streak ? stat('Siegesserie', esc(streak.name), streak.n + ' Turniere am Stück') : stat('Siegesserie', '–', 'noch keiner zweimal in Folge');
@@ -4053,35 +3933,28 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     ci = 0;
     const ts = tourneys().reverse();
     if (!ts.length) { $('#v-turniere').innerHTML = '<p class="empty">Noch keine Turniere.</p>'; return; }
-    let h = '<div class="tbl-wrap"><table><thead><tr><th class="tl">Turnier</th><th class="tl">Sieger</th><th class="tl">2. Platz</th><th class="tl">3. Platz</th><th>Spieler</th><th>Pot</th></tr></thead><tbody>';
+    let h = '<div class="tbl-wrap"><table><thead><tr><th class="tl">Turnier</th><th class="tl">Sieger</th><th class="tl">2. Platz</th><th class="tl">3. Platz</th><th>Spieler</th></tr></thead><tbody>';
     for (const t of ts) {
-      const c = p => { const r = t.results.find(x => x.place === p); return named(r) ? '<span style="color:var(--fg)">' + esc(r.name) + '</span>' + (r.prize ? ' <span class="note">' + eur(r.prize) + '</span>' : '') : '<span class="note">offen' + (r && r.prize ? ' · ' + eur(r.prize) : '') + '</span>'; };
-      h += '<tr class="click" data-open="' + esc(t.id) + '" tabindex="0"><td class="player tl">' + esc(tName(t)) + ' <span class="note">' + shortDate(t.date) + '</span></td><td class="tl">' + c(1) + '</td><td class="tl">' + c(2) + '</td><td class="tl">' + c(3) + '</td><td>' + (t.entries || '–') + '</td><td>' + eur(t.pot) + '</td></tr>';
+      const c = p => { const r = t.results.find(x => x.place === p); return named(r) ? '<span style="color:var(--fg)">' + esc(r.name) + '</span>' : '<span class="note">offen</span>'; };
+      h += '<tr class="click" data-open="' + esc(t.id) + '" tabindex="0"><td class="player tl">' + esc(tName(t)) + ' <span class="note">' + shortDate(t.date) + '</span></td><td class="tl">' + c(1) + '</td><td class="tl">' + c(2) + '</td><td class="tl">' + c(3) + '</td><td>' + (t.entries || '–') + '</td></tr>';
     }
     for (const t of ONLINE.filter(x => x.src !== 'data').reverse()) {
       const c = p => { const r = t.res.find(x => x.place === p); return r ? '<span style="color:var(--fg)">' + esc(r.name) + '</span>' : '<span class="note">offen</span>'; };
-      h += '<tr><td class="player tl">' + esc(t.name) + '<span class="tag-on">Online</span> <span class="note">' + shortDate(t.date) + '</span></td><td class="tl">' + c(1) + '</td><td class="tl">' + c(2) + '</td><td class="tl">' + c(3) + '</td><td>' + (t.entries || '–') + '</td><td>–</td></tr>';
+      h += '<tr><td class="player tl">' + esc(t.name) + '<span class="tag-on">Online</span> <span class="note">' + shortDate(t.date) + '</span></td><td class="tl">' + c(1) + '</td><td class="tl">' + c(2) + '</td><td class="tl">' + c(3) + '</td><td>' + (t.entries || '–') + '</td></tr>';
     }
     $('#v-turniere').innerHTML = voidBand('Jeder Abend <em>zählt.</em>', 'Alle Turniere, alle Ergebnisse.') + '<div class="bento">' + cx('c12 board', head('Punkte-Rangliste', 'Offline · Online · Gesamt') + '<div class="lbwrap" style="display:grid;gap:14px">' + boardHtml() + '</div>' + '<a class="morelink" href="#regeln" data-go="regeln">So werden die Punkte vergeben →</a>') + cx('c12', head('Alle Turniere', 'Ergebnisse') + h + '</tbody></table></div>') + entriesCard() + '</div>';
   }
 
   /* ---------- Regeln: So funktioniert der Club ---------- */
-  function splitPot(pot) {
-    const pc = [50, 30, 20], a = pc.map(x => Math.floor(pot * x / 100 / 5) * 5);
-    const rest = pot - a.reduce((x, y) => x + y, 0); a[0] += rest;
-    return { pc, a, raw: pc.map(x => pot * x / 100), rest };
-  }
   function renderRegeln() {
     ci = 0;
     const P = pts(), N = DATA.settings.next || {}, st = standings(), ts = tourneys();
-    const buyin = Number(N.buyin) || Number(DATA.settings.buyin) || 0, fee = Number(N.fee) || 0, rebuy = Number(N.rebuy) || buyin, pool = buyin - fee;
-    const fmtD = x => String(x).replace('.', ',');
     let h = '<div class="bento rg">';
 
     h += cx('c12 rg-intro', '<span class="eyebrow gold">Regelwerk · So funktioniert’s</span><h1 class="silvertext">Wie der ' + esc(DATA.settings.name) + ' zählt</h1>' +
-      '<p class="lead">Punkte, Buy-ins, Verteilung und P-Bilanz auf einen Blick. Jedes Turnier zählt für die Rangliste, jeder Entry für die P-Bilanz.</p>' +
-      '<div class="rg-facts">' + [[[1, 2, 3, 4, 5, 6].map(i => Number(P['p' + i]) || 0).filter(Boolean).join(' · '), 'Punkte für die Top 6'], [buyin + ' ' + unit(), 'Buy-in'], [rebuy + ' ' + unit(), 'Rebuy'], ['50 · 30 · 20', 'Verteilung in %']].map(f => '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join('') + '</div>' +
-      '<p class="rg-note"><b>Nicht verwechseln:</b> <em>Punkte</em> zählen für die Rangliste. <em>' + esc(unit()) + '</em> sind reine Spielpunkte für Buy-ins und Preise, kein echtes Geld.</p>');
+      '<p class="lead">Punkte und Rangliste auf einen Blick. Jedes Turnier zählt für die Rangliste.</p>' +
+      '<div class="rg-facts">' + [[[1, 2, 3, 4, 5, 6].map(i => Number(P['p' + i]) || 0).filter(Boolean).join(' · '), 'Punkte für die Top 6'], ['+' + (Number(P.teil) || 0), 'Punkt pro Teilnahme'], [Math.round(onFactor() * 100) + ' %', 'Online in der Gesamt-Tabelle']].map(f => '<div><b>' + f[0] + '</b><span>' + f[1] + '</span></div>').join('') + '</div>' +
+      '<p class="rg-note"><b>Ganz einfach:</b> Gezählt werden nur Platzierungen. Daraus entstehen die <em>Punkte</em> für die Rangliste.</p>');
 
     h += cx('c8', head('Das Punktesystem', 'Top 6 punkten, Dabeisein zählt') +
       '<div class="rg-pod">' + [[1, P.p1, 'Sieger'], [2, P.p2, 'Zweiter'], [3, P.p3, 'Dritter'], [4, P.p4, 'Vierter'], [5, P.p5, 'Fünfter'], [6, P.p6, 'Sechster']].filter(x => Number(x[1])).map(x => '<div class="rg-step s' + x[0] + '"><span class="rank r' + x[0] + '">' + x[0] + '</span><b>' + x[1] + '</b><span>Punkte · ' + x[2] + '</span></div>').join('') + '</div>' +
@@ -4091,7 +3964,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
       '<li><b>Online zählt mit.</b> Online-Turniere am 2D-Tisch haben eine eigene Online-Tabelle mit denselben Punkten. In der Gesamt-Tabelle zählen sie mit ' + Math.round(onFactor() * 100) + ' %. Wer die Gesamt-Tabelle anführt, ist der Hero-Champion.</li>' +
       '<li><b>Alles wird addiert.</b> Die Punkte aus allen Turnieren ergeben die ewige Rangliste in der Lobby.</li>' +
       '<li><b>Rebuys zählen nicht.</b> Für die Punkte zählt nur die Platzierung, egal wie viele Entries du gebraucht hast.</li>' +
-      '<li><b>Gleichstand?</b> Dann entscheiden der Reihe nach: mehr Siege, mehr 2. Plätze, mehr 3. Plätze, mehr gewonnene ' + esc(unit()) + '.</li>' +
+      '<li><b>Gleichstand?</b> Dann entscheiden der Reihe nach: mehr Siege, mehr 2. Plätze, dann mehr 3. Plätze.</li>' +
       '</ol>');
 
     const lead = st[0];
@@ -4104,36 +3977,13 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     }
     h += cx('c4', head('Beispiel', 'Live aus der Tabelle') + ex + '<a class="rg-link" href="#rangliste" data-go="rangliste">Zur Rangliste →</a>');
 
-    h += cx('c6', head('Buy-in & Rebuy', 'Pro Entry') +
-      '<div class="rg-entry"><div class="rg-row"><span>Buy-in</span><b>' + buyin + ' ' + esc(unit()) + '</b></div>' +
-      (fee ? '<div class="rg-bar"><i style="flex:' + pool + '"><span>' + pool + ' ' + esc(unit()) + ' Preispool</span></i><i class="k" style="flex:' + fee + '"><span>' + fee + '</span></i></div><p class="sub">' + pool + ' ' + esc(unit()) + ' gehen in den Preispool, ' + fee + ' ' + esc(unit()) + ' an den Club.</p>' : '') +
-      '<div class="rg-row"><span>Rebuy</span><b>' + rebuy + ' ' + esc(unit()) + '</b></div><div class="rg-bar"><i style="flex:1"><span>' + rebuy + ' ' + esc(unit()) + ' komplett in den Preispool</span></i></div>' +
-      '<p class="sub">Rebuys sind während der Rebuy-Phase erlaubt, die vor jedem Turnier angesagt wird.</p></div>');
-
-    const lt = ts.slice().reverse().find(t => Number(t.pot) > 0);
-    let pay = '';
-    if (lt) {
-      const s = splitPot(Number(lt.pot));
-      pay = '<div class="rg-ex"><span class="eyebrow">Beispiel · ' + esc(tName(lt)) + ' · ' + eur(lt.pot) + ' im Pot</span><div class="rg-calc">' +
-        s.a.map((v, k) => '<div><span class="rank r' + (k + 1) + '">' + (k + 1) + '</span><span class="nm">' + s.pc[k] + ' % = ' + fmtD(s.raw[k]) + (k === 0 && s.rest ? ' + ' + s.rest + ' Rest' : (s.raw[k] !== v ? ' → abgerundet' : '')) + '</span><b>' + eur(v) + '</b></div>').join('') + '</div></div>';
-    }
-    h += cx('c6', head('Verteilung', 'Top 3 bekommen P') +
-      '<div class="rg-bar big"><i style="flex:50"><span>1. · 50 %</span></i><i class="b2" style="flex:30"><span>2. · 30 %</span></i><i class="b3" style="flex:20"><span>3. · 20 %</span></i></div>' +
-      '<ol class="rg-list"><li><b>Auf 5 abgerundet.</b> Jeder Preis wird auf volle 5 ' + esc(unit()) + ' abgerundet.</li><li><b>Der Rest geht an den Sieger.</b> Was beim Runden übrig bleibt, bekommt der 1. Platz obendrauf.</li><li><b>Kleines Feld.</b> Bei weniger als 8 Spielern bekommen nur zwei Plätze P.</li></ol>' + pay);
-
-    const E = entryStats();
-    h += cx('c6', head('P-Bilanz', 'Dein Profil') +
-      '<p class="rg-formula"><span>Gewonnen</span><i>−</i><span>Eingesetzt</span><i>=</i><b>P-Bilanz</b></p>' +
-      '<ol class="rg-list"><li><b>Eingesetzt</b> ist dein Buy-in plus alle Rebuys eines Abends.</li><li><b>Turnier für Turnier</b> wird fortgeschrieben, als Kurve auf deinem Spielerprofil.</li><li><b>Gezählt ab ' + esc(E.fromName || 'dem ersten erfassten Turnier') + '.</b> Seitdem werden die Entries pro Spieler erfasst.</li></ol>' +
-      '<a class="rg-link" href="spieler/">Alle Spielerprofile →</a>');
-
-    h += cx('c6', head('Champion & Pokal', 'Ehre') +
+    h += cx('c12', head('Champion & Pokal', 'Ehre') +
       '<ol class="rg-list"><li><b>Amtierender Champion</b> ist immer der Sieger des letzten Turniers. Er trägt das Champion-Badge auf seiner Spielerkarte, bis ihn jemand ablöst.</li>' +
       '<li><b>Champion of all time</b> ist, wer die ewige Rangliste anführt.</li>' +
       '<li><b>Der Wanderpokal</b> geht seit Dead Man’s Hand an den Sieger und wandert von Turnier zu Turnier weiter.</li></ol>');
 
     const rs = (DATA.settings.rules || []).filter(Boolean);
-    if (rs.length) h += cx('c12', head('Hausregeln', 'Fairness & Galgen') + '<div class="rules" style="margin:0;padding:0;border:0"><ol>' + rs.map((r, i) => { const [a, ...b] = String(r).split(':'); return '<li><span class="rn">' + String(i + 1).padStart(2, '0') + '</span><span>' + (b.length ? '<b>' + esc(a.trim()) + '</b> ' + esc(b.join(':').trim()) : esc(r)) + '</span></li>'; }).join('') + '</ol></div>');
+    if (rs.length) h += cx('c12', head('Hausregeln', 'Fairness') + '<div class="rules" style="margin:0;padding:0;border:0"><ol>' + rs.map((r, i) => { const [a, ...b] = String(r).split(':'); return '<li><span class="rn">' + String(i + 1).padStart(2, '0') + '</span><span>' + (b.length ? '<b>' + esc(a.trim()) + '</b> ' + esc(b.join(':').trim()) : esc(r)) + '</span></li>'; }).join('') + '</ol></div>');
 
     const faq = [
       ['Wie lange darf ich rebuyen?', 'In der Regel bis Ende Level 6. Die genaue Grenze wird vor jedem Turnier angesagt.'],
@@ -4142,7 +3992,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
       ['Wie schnell steigen die Blinds?', 'Normalerweise alle 30 Minuten ein Level. Bei Specials kann es schneller gehen, das steht dann beim Turnier.'],
       ['Was sind die Minigames?', 'Zwischendurch und ohne Ankündigung: Omaha, Crazy Pineapple oder ein Bomb Pot.'],
       ['Wie bekomme ich Punkte?', Number(P.teil) ? 'Für jedes Turnier gibt es ' + P.teil + ' Punkt fürs Mitspielen, dazu Punkte für Platz 1 bis 6 (' + [1, 2, 3, 4, 5, 6].map(i => Number(P['p' + i]) || 0).join(' · ') + ').' : 'Nur über das Podium: Platz 1 bis 3 bekommt Punkte für die Rangliste. Rebuys zählen dabei nicht.'],
-      ['Was passiert bei Punktgleichheit?', 'Erst zählen die Siege, dann die 2. Plätze, dann die 3. Plätze und zuletzt die gewonnenen ' + esc(unit()) + '.'],
+      ['Was passiert bei Punktgleichheit?', 'Erst zählen die Siege, dann die 2. Plätze, dann die 3. Plätze.'],
       ['Wo sehe ich meine Statistik?', 'Unter „Die Spieler“ hat jeder ein Profil mit Platzierungen, Punkten und besten Händen. Aktualisiert wird direkt nach jedem Turnier.']
     ];
     h += cx('c12', head('Häufige Fragen', 'FAQ') + '<div class="rg-faq">' + faq.map(q => '<details><summary>' + q[0] + '</summary><p>' + q[1] + '</p></details>').join('') + '</div>');
@@ -4167,31 +4017,11 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   }
 
 
-  /* ---------- Galgen der Ehrenschulden ---------- */
-  function gallows(name, big, k) {
-    const w = big ? 220 : 120, h = big ? 240 : 140, s = big ? 1 : .55;
-    return '<svg class="gal' + (big ? ' big' : '') + '" viewBox="0 0 220 240" width="' + w + '" height="' + h + '" role="img" aria-label="' + esc(name) + ' am Galgen">' +
-      '<g stroke="var(--grey2)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M20 230 H120"/><path d="M50 230 V20 H150"/><path d="M50 60 L90 20"/></g>' +
-      '<g class="swing" style="--k:' + (k || 0) + '"><path d="M150 20 V58" stroke="var(--gold3)" stroke-width="3" fill="none"/>' +
-      '<g stroke="var(--fg)" stroke-width="4" stroke-linecap="round" fill="none"><circle cx="150" cy="76" r="17" fill="var(--surface)"/><path d="M150 93 V150"/><path d="M150 108 L128 132 M150 108 L172 132"/><path d="M150 150 L134 190 M150 150 L166 190"/></g>' +
-      '<path d="M142 72 l5 5 m0 -5 l-5 5 M153 72 l5 5 m0 -5 l-5 5" stroke="var(--fg)" stroke-width="2" stroke-linecap="round"/>' +
-      '<g transform="translate(150 128) rotate(-4)"><rect x="-46" y="-13" width="92" height="26" rx="4" fill="var(--red)"/><text x="0" y="5" text-anchor="middle" fill="#fff" font-family="Geist, Arial, sans-serif" font-weight="700" font-size="' + (name.length > 7 ? 13 : 15) + '" letter-spacing="1">' + esc(name.toUpperCase()) + '</text></g></g></svg>';
-  }
-  function daysSince(d) { if (!d) return 0; return Math.max(0, Math.floor((Date.now() - new Date(d + 'T12:00').getTime()) / 86400e3)); }
-  function shameCard() {
+  /* ---------- Hausregeln ---------- */
+  function rulesCard() {
     const rs = (DATA.settings.rules || []).filter(Boolean);
-    const html = shameCore();
-    return rs.length ? html.replace(/<\/article>$/, '<div class="rules"><span class="eyebrow">Hausregeln</span><ol>' + rs.map((r, i) => { const [a, ...b] = String(r).split(':'); return '<li><span class="rn">' + String(i + 1).padStart(2, '0') + '</span><span>' + (b.length ? '<b>' + esc(a.trim()) + '</b> ' + esc(b.join(':').trim()) : esc(r)) + '</span></li>'; }).join('') + '</ol></div></article>') : html;
-  }
-  function shameCore() {
-    const ds = (DATA.settings.debts || []).slice().sort((a, b) => (Number(b.amount) || 0) - (Number(a.amount) || 0) || daysSince(b.since) - daysSince(a.since));
-    const txt = '<p class="decree">' + esc(DATA.settings.shameText || '') + '</p>';
-    if (!ds.length) return cx('c12 shame clear', '<div class="shame-head"><span class="eyebrow">Galgen der Ehrenschulden</span><span class="tag gold">Alle sauber</span></div><div class="shame-body"><svg class="gal" viewBox="0 0 220 240" width="160" height="175" aria-hidden="true"><g stroke="var(--grey2)" stroke-width="6" stroke-linecap="round" fill="none"><path d="M20 230 H120"/><path d="M50 230 V20 H150"/><path d="M50 60 L90 20"/></g><path d="M150 20 V58" stroke="var(--gold3)" stroke-width="3"/></svg><div><h3>Der Galgen ist leer.</h3>' + txt + '</div></div>');
-    const top = ds[0];
-    const line = x => esc(x.name) + (x.to ? ' schuldet ' + esc(x.to) : ' hat eine offene Ehrenschuld') + (x.amount ? ' <b>' + eur(x.amount) + '</b>' : '') + ' · offen seit ' + daysSince(x.since) + (daysSince(x.since) === 1 ? ' Tag' : ' Tagen');
-    return cx('c12 shame', '<div class="shame-head"><span class="eyebrow red">Galgen der Ehrenschulden</span><span class="tag red">' + ds.length + ' am Galgen' + '</span></div>' +
-      '<div class="shame-body"><div class="gals">' + gallows(top.name, true, 0) + ds.slice(1).map((x, i) => gallows(x.name, false, i + 1)).join('') + '</div>' +
-      '<div><h3>' + esc(top.name) + ' hängt.</h3><ul class="debts">' + ds.map(x => '<li>' + line(x) + '</li>').join('') + '</ul>' + txt + '</div></div>');
+    if (!rs.length) return '';
+    return cx('c12', '<span class="eyebrow">Hausregeln</span><div class="rules" style="margin:0;padding:0;border:0"><ol>' + rs.map((r, i) => { const [a, ...b] = String(r).split(':'); return '<li><span class="rn">' + String(i + 1).padStart(2, '0') + '</span><span>' + (b.length ? '<b>' + esc(a.trim()) + '</b> ' + esc(b.join(':').trim()) : esc(r)) + '</span></li>'; }).join('') + '</ol></div>');
   }
   const noLimit = n => Number(n.seats) === 0;
   const seatsOf = n => noLimit(n) ? Infinity : Number(n.seats) || 10;
@@ -4209,8 +4039,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   const seatTxt = n => { const k = signups(n).length, m = seatsOf(n); if (noLimit(n)) return '<b>' + k + (k === 1 ? ' Zusage' : ' Zusagen') + '</b> · kein Limit' + (k > 10 ? ' · zwei Tische' : ''); return k >= m ? '<b>Tisch voll</b> · ' + (k > m ? (k - m) + ' auf der Warteliste' : 'Warteliste offen') : '<b>' + (m - k) + ' von ' + m + '</b> Plätzen frei'; };
   const liveBox = n => { const L = n.live; if (!L) return '';
     const it = (v, l) => v == null || v === '' ? '' : '<div><b>' + esc(String(v)) + '</b><span>' + esc(l) + '</span></div>';
-    const pay = (L.pay || []).map((v, i) => (i + 1) + '. ' + eur(v)).join(' · ');
-    return '<div class="livebox"><span class="eyebrow gold">● Live' + (L.at ? ' · Stand ' + esc(L.at) + ' Uhr' : '') + '</span><div class="lgrid">' + it(L.players, 'Spieler') + it(L.rebuys, 'Rebuys') + it(L.entries, 'Entries') + it(L.pot != null ? eur(L.pot) : null, 'Preisgeld') + '</div>' + (pay ? '<p class="lpay">Auszahlung: ' + esc(pay) + '</p>' : '') + (L.note ? '<p class="lpay">' + esc(L.note) + '</p>' : '') + '</div>'; };
+    return '<div class="livebox"><span class="eyebrow gold">● Live' + (L.at ? ' · Stand ' + esc(L.at) + ' Uhr' : '') + '</span><div class="lgrid">' + it(L.players, 'Spieler') + it(L.rebuys, 'Rebuys') + it(L.entries, 'Entries') + '</div>' + (L.note ? '<p class="lpay">' + esc(L.note) + '</p>' : '') + '</div>'; };
   /* Promo Blue Chip Online: Tim 18.11. Nur der 2D-Tisch, kein Wort von 3D/Lounge. ONLINE_PROMO.on = false blendet sie aus. */
   let bcIn = false; /* angemeldet (Supabase-Sitzung), wird vom Login-Skript unten gesetzt */
   window.bcSetIn = v => { bcIn = !!v; };
@@ -4221,7 +4050,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
       '<span class="op-badge"><i></i>' + esc(ONLINE_PROMO.badge) + '</span>' +
       '<h2>Blue Chip <em>Online.</em></h2>' +
       '<p class="op-sub">Unser Tisch, jetzt auf deinem Handy und am PC. Wenn nicht alle können, wird trotzdem gezockt.</p>' +
-      '<ul><li>Echtes Turnier mit Blinds, Ante und Heads-up</li><li>Sprach- und Videochat am Tisch</li><li>Nur Spielgeld, deine Punkte zählen für die Rangliste</li></ul>' +
+      '<ul><li>Echtes Turnier mit Blinds, Ante und Heads-up</li><li>Sprach- und Videochat am Tisch</li><li>Ohne Einsatz, deine Punkte zählen für die Rangliste</li></ul>' +
       '<a class="op-cta js-play" href="#anmelden" data-in="Jetzt spielen" data-out="Anmelden / Registrieren"><span class="pl-t">' + (bcIn ? 'Jetzt spielen' : 'Anmelden / Registrieren') + '</span> <span aria-hidden="true">→</span></a>' +
       '<p class="op-fine">' + (bcIn ? 'Du bist angemeldet. Ein Klick und du sitzt am Turnier.' : 'Einmal anmelden, das ist der einzige Login für den ganzen Abend. Noch kein Konto? Hier registrieren.') + '</p></div>' +
       '<a class="op-pic js-play" href="#anmelden" tabindex="-1"><img src="img/online-promo.webp" srcset="img/online-promo-720.webp 720w, img/online-promo.webp 1200w" sizes="(max-width: 800px) 100vw, 45vw" alt="Blue Chip Online am PC und am Handy, blaue Chips auf dem Tisch"></a></section>';
@@ -4304,7 +4133,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     v.play().catch(() => close());
     setTimeout(() => { if (!closed && v.currentTime === 0) close(); }, 4000);
   }
-  const priceLine = n => 'Buy-in ' + eur(n.buyin) + (n.rebuy ? (n.maxRe ? ' · max. ' + n.maxRe + (n.maxRe > 1 ? ' Rebuys à ' : ' Rebuy à ') : ' · jeder Rebuy ') + eur(n.rebuy) : '');
+  const priceLine = n => n.maxRe ? 'max. ' + n.maxRe + (n.maxRe > 1 ? ' Rebuys' : ' Rebuy') : 'Rebuys erlaubt';
   function nextOk() { const n = DATA.settings.next; return n && !n.hidden && (n.tbd || (n.date && new Date(n.date) >= new Date(Date.now() - 6 * 3600e3))) ? n : null; }
   const hhmm = d => d.toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
   const tbdHtml = n => '<p class="tbd">' + esc(n.tbd) + '</p>';
@@ -4316,7 +4145,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const wd = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long' });
     return cx('c4 next', '<span class="eyebrow gold">Nächstes Turnier</span><h3>' + esc(n.title) + '</h3><p class="sub">' + esc(wd) + ' · ' + timeTxt(n, d) + '</p>' +
       (n.cards ? fanOf(parseCards(n.cards), false) : '') + cdHtml(n) +
-      '<p class="sub">' + (n.sub ? esc(n.sub) + ' · ' : '') + priceLine(n) + '</p><span class="more">Alle Infos</span>', ' role="button" tabindex="0" data-event="1"');
+      '<p class="sub">' + (n.sub ? esc(n.sub) : priceLine(n)) + '</p><span class="more">Alle Infos</span>', ' role="button" tabindex="0" data-event="1"');
   }
   const TROPHY = '<svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="tg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3d68f"/><stop offset=".55" stop-color="#e2b857"/><stop offset="1" stop-color="#9c7a2f"/></linearGradient></defs><path fill="url(#tg)" d="M18 8h28v14c0 9-6 16-14 16S18 31 18 22zM18 12H9v5c0 7 5 12 11 13l-1-4c-4-1-6-4-6-9v-1h5zM46 12h9v5c0 7-5 12-11 13l1-4c4-1 6-4 6-9v-1h-5zM29 38h6v9h-6zM21 47h22l2 9H19z"/><circle cx="32" cy="21" r="6" fill="#2f6bff" stroke="#fff" stroke-width="1.5"/></svg>';
   function openEvent(focus) {
@@ -4325,10 +4154,10 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const wd = d.toLocaleDateString('de-DE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
     const prog = (n.program || []).filter(x => x.t || x.l);
     const paras = t => String(t || '').split(/\n\s*\n/).filter(Boolean).map(x => '<p>' + esc(x).replace(/\n/g, '<br>') + '</p>').join('');
-    const facts = [vTimes(n).length ? [vTimes(n).map(x => x.v.replace(':00', '')).join(' · ') + ' Uhr', 'Startzeit per Abstimmung'] : [hhmm(d) + ' Uhr', n.timeLabel || 'Treffpunkt'], [eur(n.buyin), 'Buy-in']].concat(n.rebuy ? [[eur(n.rebuy), 'Jeder Rebuy']] : []).concat((n.facts || []).map(f => [f.v, f.l]));
+    const facts = [vTimes(n).length ? [vTimes(n).map(x => x.v.replace(':00', '')).join(' · ') + ' Uhr', 'Startzeit per Abstimmung'] : [hhmm(d) + ' Uhr', n.timeLabel || 'Treffpunkt']].concat((n.facts || []).map(f => [f.v, f.l]));
     const tw = String(n.title || '').trim().split(' '), tLast = tw.length > 1 ? tw.pop() : '', tFirst = tw.join(' ');
     const ev5k = signups(n).length, ev5m = noLimit(n) ? 0 : seatsOf(n), ev5free = Math.max(0, ev5m - ev5k);
-    const ev5stats = [[eur(n.buyin), 'Buy-in'], n.rebuy ? [eur(n.rebuy), n.maxRe ? 'Rebuy · max. ' + n.maxRe : 'Rebuy'] : null, ...(n.facts || []).filter(f => /startstack/i.test(f.l)).slice(0, 1).map(f => [f.v.replace(' Chips', ''), 'Chips Startstack'])].filter(Boolean);
+    const ev5stats = [noLimit(n) ? null : [String(seatsOf(n)), 'Plätze'], ...(n.facts || []).filter(f => /startstack/i.test(f.l)).slice(0, 1).map(f => [f.v.replace(' Chips', ''), 'Chips Startstack'])].filter(Boolean);
     const ev5tags = (n.facts || []).filter(f => !/startstack/i.test(f.l) && !/pl[aä]tze/i.test(f.v));
     $('#evm').innerHTML = '<div class="top ev5"><div class="ev5bg" aria-hidden="true"></div><button class="x" id="evX" aria-label="Schließen">×</button>' +
       '<div class="ev5head"><span class="ev5pill"><i></i>Nächstes Turnier · The Void</span>' +
@@ -4526,11 +4355,11 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   function drawEditor() {
     const d = $('#drawer');
     let h = '<div class="drawer-head"><h2>Eintragen</h2><button class="btn small" id="eClose">Schließen</button></div>' +
-      '<div class="etabs">' + [['turnier', 'Turnier'], ['hand', 'Hand / Bad Beat'], ['spieler', 'Spieler'], ['schulden', 'Schulden'], ['einst', 'Einstellungen']].map(([k, l]) => '<button data-et="' + k + '" aria-pressed="' + (etab === k) + '">' + l + '</button>').join('') + '</div>';
+      '<div class="etabs">' + [['turnier', 'Turnier'], ['hand', 'Hand / Bad Beat'], ['spieler', 'Spieler'], ['regeln', 'Hausregeln'], ['einst', 'Einstellungen']].map(([k, l]) => '<button data-et="' + k + '" aria-pressed="' + (etab === k) + '">' + l + '</button>').join('') + '</div>';
     if (etab === 'turnier') h += turnierForm();
     if (etab === 'hand') h += handForm();
     if (etab === 'spieler') h += spielerForm();
-    if (etab === 'schulden') h += schuldenForm();
+    if (etab === 'regeln') h += rulesForm();
     if (etab === 'einst') h += einstForm();
     d.innerHTML = h;
     $('#eClose').onclick = closeEditor;
@@ -4538,7 +4367,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     if (etab === 'turnier') bindTurnier();
     if (etab === 'hand') bindHand();
     if (etab === 'spieler') bindSpieler();
-    if (etab === 'schulden') bindSchulden();
+    if (etab === 'regeln') bindRules();
     if (etab === 'einst') bindEinst();
   }
 
@@ -4548,15 +4377,14 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const ts = tourneys().reverse();
     const t = editTid ? tById(editTid) : null;
     const nextNr = DATA.tournaments.reduce((a, x) => Math.max(a, x.nr), 0) + 1;
-    const v = t || { nr: nextNr, date: new Date().toISOString().slice(0, 10), title: '', buyin: DATA.settings.buyin || 10, entries: '', rebuys: '', pot: '', results: [], participants: [], report: '', headline: '', img: '', imgCaption: '' };
+    const v = t || { nr: nextNr, date: new Date().toISOString().slice(0, 10), title: '', entries: '', rebuys: '', results: [], participants: [], report: '', headline: '', img: '', imgCaption: '' };
     const r = p => v.results.find(x => x.place === p) || {};
     const img = pendingImg !== undefined ? pendingImg : v.img;
     return '<div class="field"><span>Turnier wählen</span><select id="fT"><option value="">+ Neues Turnier</option>' + ts.map(x => '<option value="' + esc(x.id) + '"' + (x.id === editTid ? ' selected' : '') + '>#' + x.nr + ' · ' + shortDate(x.date) + (winnerOf(x) ? ' · ' + esc(winnerOf(x)) : '') + '</option>').join('') + '</select></div>' +
       '<div class="box"><div class="row"><label class="field"><span>Nr.</span><input id="fNr" type="number" min="1" value="' + esc(v.nr) + '"></label><label class="field"><span>Datum</span><input id="fDate" type="date" value="' + esc(v.date) + '"></label></div>' +
       '<label class="field"><span>Name des Abends (optional)</span><input id="fTitle" value="' + esc(v.title) + '" placeholder="z. B. Halloween Poker Night"></label>' +
-      '<div class="row"><label class="field"><span>Buy-in (P)</span><input id="fBuy" type="number" min="0" value="' + esc(v.buyin) + '"></label><label class="field"><span>Rebuy-Preis (P)</span><input id="fRebP" type="number" min="0" value="' + esc(v.rebuyPrice || '') + '" placeholder="wie Buy-in"></label><label class="field"><span>Spieler</span><input id="fEnt" type="number" min="0" value="' + esc(v.entries) + '"></label><label class="field"><span>Rebuys</span><input id="fReb" type="number" min="0" value="' + esc(v.rebuys) + '"></label><label class="field"><span>Pot (P)</span><input id="fPot" type="number" min="0" value="' + esc(v.pot) + '"></label></div>' +
-      '<div class="actions"><button class="btn small" id="fCalc">Pot aus Buy-ins berechnen</button><button class="btn small" id="fSplit">Pot 50/30/20 aufteilen</button></div></div>' +
-      '<div class="box"><span class="label">Platzierungen</span>' + [1, 2, 3].map(p => '<div class="row3"><span class="rank r' + p + '">' + p + '</span><select id="fN' + p + '">' + playerOpts(r(p).name) + '</select><input id="fP' + p + '" type="number" min="0" placeholder="P" value="' + esc(r(p).prize ?? '') + '"></div>').join('') +
+      '<div class="row"><label class="field"><span>Spieler</span><input id="fEnt" type="number" min="0" value="' + esc(v.entries) + '"></label><label class="field"><span>Rebuys</span><input id="fReb" type="number" min="0" value="' + esc(v.rebuys) + '"></label></div></div>' +
+      '<div class="box"><span class="label">Platzierungen</span>' + [1, 2, 3].map(p => '<div class="row3"><span class="rank r' + p + '">' + p + '</span><select id="fN' + p + '">' + playerOpts(r(p).name) + '</select></div>').join('') +
       '<span class="field"><span>Entries pro Spieler (leer = nicht dabei)</span></span><div class="ent-grid">' + DATA.players.map(p => { const c = (v.entriesBy || {})[p] || ((v.participants || []).includes(p) && !v.entriesBy ? 1 : ''); return '<label>' + esc(p) + '<input type="number" min="0" class="fEnt" data-p="' + esc(p) + '" value="' + esc(c) + '"></label>'; }).join('') + '</div><span class="note" id="fEntSum"></span>' +
       '<span class="note">Neuer Spieler? Erst unter „Spieler“ anlegen.</span></div>' +
       '<div class="box"><span class="label">Bericht &amp; Bild</span><label class="field"><span>Überschrift (optional, sonst „X gewinnt #Nr“)</span><input id="fHead" value="' + esc(v.headline) + '"></label>' +
@@ -4570,8 +4398,6 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const sumEnt = () => { const a = [...document.querySelectorAll('.fEnt')].map(x => Number(x.value) || 0); const e = a.reduce((x, y) => x + y, 0), pl = a.filter(Boolean).length; $('#fEntSum').textContent = e ? e + ' Entries von ' + pl + ' Spielern' : ''; if (e) { $('#fEnt').value = pl; $('#fReb').value = e - pl; } };
     document.querySelectorAll('.fEnt').forEach(x => x.oninput = sumEnt);
     $('#fT').onchange = e => { editTid = e.target.value || null; pendingImg = undefined; drawEditor(); };
-    $('#fCalc').onclick = () => { const b = +$('#fBuy').value || 0, rp = $('#fRebP').value === '' ? b : +$('#fRebP').value; $('#fPot').value = b * (+$('#fEnt').value || 0) + rp * (+$('#fReb').value || 0); };
-    $('#fSplit').onclick = () => { const p = +$('#fPot').value || 0; $('#fP1').value = Math.round(p * .5); $('#fP2').value = Math.round(p * .3); $('#fP3').value = p - Math.round(p * .5) - Math.round(p * .3); };
     const del = $('#fImgDel'); if (del) del.onclick = () => { pendingImg = ''; drawEditor(); };
     $('#fImg').onchange = async e => {
       const f = e.target.files[0]; if (!f || !assetsNs) return;
@@ -4611,16 +4437,16 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     const num = id => { const x = $(id).value; return x === '' ? '' : Number(x); };
     return {
       nr: Number($('#fNr').value) || 1, date: $('#fDate').value, title: $('#fTitle').value.trim(),
-      buyin: num('#fBuy'), rebuyPrice: num('#fRebP'), entries: num('#fEnt'), rebuys: num('#fReb'), pot: num('#fPot'),
-      results: [1, 2, 3].map(p => ({ place: p, name: $('#fN' + p).value, prize: num('#fP' + p) })),
+      entries: num('#fEnt'), rebuys: num('#fReb'),
+      results: [1, 2, 3].map(p => ({ place: p, name: $('#fN' + p).value })),
       entriesBy: Object.fromEntries([...document.querySelectorAll('.fEnt')].filter(x => Number(x.value) > 0).map(x => [x.dataset.p, Number(x.value)])),
       participants: [...document.querySelectorAll('.fEnt')].filter(x => Number(x.value) > 0).map(x => x.dataset.p),
       headline: $('#fHead').value.trim(), winHand: $('#fWin').value.trim(), report: $('#fRep').value.trim(), imgCaption: $('#fCap').value.trim()
     };
   }
   function fillTurnier(v) {
-    $('#fNr').value = v.nr; $('#fDate').value = v.date; $('#fTitle').value = v.title; $('#fBuy').value = v.buyin; $('#fRebP').value = v.rebuyPrice || ''; $('#fEnt').value = v.entries; $('#fReb').value = v.rebuys; $('#fPot').value = v.pot;
-    v.results.forEach(r => { $('#fN' + r.place).value = r.name; $('#fP' + r.place).value = r.prize; });
+    $('#fNr').value = v.nr; $('#fDate').value = v.date; $('#fTitle').value = v.title; $('#fEnt').value = v.entries; $('#fReb').value = v.rebuys;
+    v.results.forEach(r => { $('#fN' + r.place).value = r.name; });
     document.querySelectorAll('.fEnt').forEach(x => { x.value = (v.entriesBy || {})[x.dataset.p] || ''; });
     $('#fHead').value = v.headline; $('#fWin').value = v.winHand; $('#fRep').value = v.report; $('#fCap').value = v.imgCaption;
   }
@@ -4726,31 +4552,17 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   }
 
 
-  function schuldenForm() {
-    const ds = DATA.settings.debts || [];
-    return '<div class="box"><span class="label">Offene Ehrenschulden</span><div class="list">' + (ds.length ? ds.map(x => '<div class="it"><span>' + esc(x.name) + (x.to ? ' → ' + esc(x.to) : '') + (x.amount ? ' · ' + eur(x.amount) : '') + ' · seit ' + shortDate(x.since) + '</span><button class="btn small" data-paid="' + esc(x.id) + '">Eingelöst</button></div>').join('') : '<span class="note">Niemand offen.</span>') + '</div></div>' +
-      '<div class="box"><span class="label">Ehrenschuld eintragen</span><div class="row"><label class="field"><span>Wer schuldet?</span><select id="dN">' + playerOpts('') + '</select></label><label class="field"><span>Wem?</span><select id="dT">' + playerOpts('') + '</select></label></div>' +
-      '<div class="row"><label class="field"><span>Betrag (P)</span><input id="dA" type="number" min="0"></label><label class="field"><span>Offen seit</span><input id="dS" type="date" value="' + new Date().toISOString().slice(0, 10) + '"></label></div>' +
-      '<div class="actions"><button class="btn" id="dAdd">Hinzufügen</button></div></div>' +
-      '<label class="field"><span>Statement vom Volk</span><textarea id="dTxt" style="min-height:90px">' + esc(DATA.settings.shameText || '') + '</textarea></label>' +
-      '<label class="field"><span>Hausregeln (eine pro Zeile, „Titel: Text“)</span><textarea id="dRules" style="min-height:140px">' + esc((DATA.settings.rules || []).join('\n')) + '</textarea></label>' +
-      '<div class="actions"><button class="btn primary" id="dSave">Schulden speichern</button><span class="status" id="dStatus"></span></div>';
+  function rulesForm() {
+    return '<label class="field"><span>Hausregeln (eine pro Zeile, „Titel: Text“)</span><textarea id="dRules" style="min-height:140px">' + esc((DATA.settings.rules || []).join('\n')) + '</textarea></label>' +
+      '<div class="actions"><button class="btn primary" id="dSave">Hausregeln speichern</button><span class="status" id="dStatus"></span></div>';
   }
-  function bindSchulden() {
-    DATA.settings.debts = DATA.settings.debts || [];
-    document.querySelectorAll('[data-paid]').forEach(b => b.onclick = () => { DATA.settings.debts = DATA.settings.debts.filter(x => x.id !== b.dataset.paid); drawEditor(); $('#dStatus').textContent = 'Als eingelöst markiert. Noch speichern.'; });
-    $('#dAdd').onclick = () => {
-      const n = $('#dN').value; if (!n) { $('#dStatus').className = 'status err'; $('#dStatus').textContent = 'Bitte wählen, wer schuldet.'; return; }
-      DATA.settings.debts.push({ id: uid(), name: n, to: $('#dT').value, amount: $('#dA').value === '' ? '' : Number($('#dA').value), since: $('#dS').value });
-      drawEditor(); $('#dStatus').textContent = n + ' eingetragen. Noch speichern.';
-    };
-    $('#dSave').onclick = async () => { DATA.settings.shameText = $('#dTxt').value.trim(); DATA.settings.rules = $('#dRules').value.split('\n').map(x => x.trim()).filter(Boolean); $('#dSave').disabled = true; if (!(await save($('#dStatus'), 'Schulden gespeichert'))) $('#dSave').disabled = false; };
+  function bindRules() {
+    $('#dSave').onclick = async () => { DATA.settings.rules = $('#dRules').value.split('\n').map(x => x.trim()).filter(Boolean); $('#dSave').disabled = true; if (!(await save($('#dStatus'), 'Hausregeln gespeichert'))) $('#dSave').disabled = false; };
   }
   function einstForm() {
     const P = pts();
     return '<div class="box"><label class="field"><span>Name der Liga</span><input id="sName" value="' + esc(DATA.settings.name) + '"></label>' +
       '<label class="field"><span>Untertitel</span><input id="sTag" value="' + esc(DATA.settings.tagline || '') + '"></label>' +
-      '<label class="field"><span>Standard-Buy-in (P)</span><input id="sBuy" type="number" min="0" value="' + esc(DATA.settings.buyin || '') + '"></label>' +
       '<label class="field"><span>WhatsApp-Nummer für Einsendungen (z. B. 4917612345678)</span><input id="sWaN" inputmode="tel" value="' + esc(DATA.settings.wa || '') + '"></label></div>' +
       nextForm() +
       '<div class="box"><span class="label">Punktesystem</span><div class="row"><label class="field"><span>1. Platz</span><input id="s1" type="number" value="' + P.p1 + '"></label><label class="field"><span>2. Platz</span><input id="s2" type="number" value="' + P.p2 + '"></label><label class="field"><span>3. Platz</span><input id="s3" type="number" value="' + P.p3 + '"></label><label class="field"><span>Teilnahme</span><input id="sT" type="number" value="' + (P.teil || 0) + '"></label></div>' +
@@ -4762,7 +4574,7 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
     return '<div class="box"><span class="label">Nächstes Turnier</span><div class="row"><label class="field"><span>Datum &amp; Treffpunkt</span><input id="nDate" type="datetime-local" value="' + esc(n.date || '') + '"></label><label class="field"><span>Name</span><input id="nTitle" value="' + esc(n.title || '') + '"></label></div>' +
       '<label class="field"><span>Termin verschoben (Hinweistext, leer = Termin gilt)</span><input id="nTbd" value="' + esc(n.tbd || '') + '"></label>' +
       '<label class="field"><span>Untertitel</span><input id="nSub" value="' + esc(n.sub || '') + '"></label>' +
-      '<div class="row"><label class="field"><span>Buy-in (P)</span><input id="nBuy" type="number" min="0" value="' + esc(n.buyin || '') + '"></label><label class="field"><span>vom Buy-in an den Club (P)</span><input id="nFee" type="number" min="0" value="' + esc(n.fee || '') + '"></label><label class="field"><span>Rebuy (P)</span><input id="nReb" type="number" min="0" value="' + esc(n.rebuy || '') + '"></label><label class="field"><span>Karten-Deko</span><input id="nCards" value="' + esc(n.cards || '') + '" placeholder="A♠ A♣ 8♠ 8♣ 9♦"></label></div>' +
+      '<div class="row"><label class="field"><span>Karten-Deko</span><input id="nCards" value="' + esc(n.cards || '') + '" placeholder="A♠ A♣ 8♠ 8♣ 9♦"></label></div>' +
       '<label class="field"><span>Weitere Fakten (eine pro Zeile: Wert | Bezeichnung)</span><textarea id="nFacts">' + esc((n.facts || []).map(f => f.v + ' | ' + f.l).join('\n')) + '</textarea></label>' +
       '<label class="field"><span>Ablauf (eine Zeile pro Punkt: Uhrzeit | Was | Zusatz)</span><textarea id="nProg">' + esc((n.program || []).map(x => [x.t, x.l, x.s].filter(Boolean).join(' | ')).join('\n')) + '</textarea></label>' +
       '<label class="field"><span>Wanderpokal / Highlight</span><textarea id="nTrophy">' + esc(n.trophy || '') + '</textarea></label>' +
@@ -4773,12 +4585,11 @@ em { font-family: var(--sans) !important; font-style: normal !important; font-we
   function bindEinst() {
     $('#sSave').onclick = async () => {
       const lines = id => $(id).value.split('\n').map(l => l.split('|').map(x => x.trim())).filter(a => a.join(''));
-      DATA.settings.next = Object.assign(DATA.settings.next || {}, { date: $('#nDate').value, tbd: $('#nTbd').value.trim(), title: $('#nTitle').value.trim(), sub: $('#nSub').value.trim(), buyin: Number($('#nBuy').value) || '', rebuy: Number($('#nReb').value) || '', fee: Number($('#nFee').value) || '', cards: $('#nCards').value.trim(),
+      DATA.settings.next = Object.assign(DATA.settings.next || {}, { date: $('#nDate').value, tbd: $('#nTbd').value.trim(), title: $('#nTitle').value.trim(), sub: $('#nSub').value.trim(), cards: $('#nCards').value.trim(),
         facts: lines('#nFacts').map(a => ({ v: a[0] || '', l: a[1] || '' })), program: lines('#nProg').map(a => ({ t: a[0] || '', l: a[1] || '', s: a[2] || '' })), trophy: $('#nTrophy').value.trim(), info: $('#nInfo').value.trim(), seats: $('#nSeats').value === '' ? 10 : Number($('#nSeats').value),
         signups: [...document.querySelectorAll('.nSign:checked')].map(x => x.value).concat($('#nGuests').value.split(',').map(x => x.trim()).filter(Boolean)) });
       DATA.settings.name = $('#sName').value.trim() || DATA.settings.name;
       DATA.settings.tagline = $('#sTag').value.trim();
-      DATA.settings.buyin = Number($('#sBuy').value) || '';
       DATA.settings.wa = $('#sWaN').value.replace(/\D/g, '').replace(/^0+/, '');
       DATA.settings.points = { ...DATA.settings.points, p1: +$('#s1').value || 0, p2: +$('#s2').value || 0, p3: +$('#s3').value || 0, teil: +$('#sT').value || 0 };
       $('#sSave').disabled = true;

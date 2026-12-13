@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0a0a0a">
 <title>Spieler · Blue Chip Club</title>
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="/fonts/fonts.css">
 <style>
 :root{--bg:#0a0a0a;--surface:#121212;--line:#232323;--line2:#2e2e2e;--fg:#f4f4f2;--grey:#8c8c88;--gold:#e2b857;--gold2:#f3d68f;--gold3:#9c7a2f;--ease:cubic-bezier(.23,1,.32,1);color-scheme:dark}
 *{box-sizing:border-box}[hidden]{display:none!important}
@@ -109,7 +109,7 @@ function inner(p,v){v=v||p.cur||vars(p)[0];
 }
 const real=P.filter(p=>p.img);let cur=-1,D=null,CH="";
 const esc=x=>String(x??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const fmt=n=>(n<0?"−":n>0?"+":"")+Math.abs(n).toLocaleString("de-DE")+" P",fmtA=n=>Math.abs(n).toLocaleString("de-DE")+" P";
+const fmtA=n=>Math.abs(n).toLocaleString("de-DE")+" Pkt.",fmt=n=>(n<0?"−":n>0?"+":"")+fmtA(n);
 const fd=d=>{const[y,m,t]=String(d).split("-");return t+"."+m+"."};
 const tN=t=>t.title||("Turnier "+t.nr);
 const champBadge=n=>n&&n===CH?'<span class="champ">♛ Amtierender Champion</span>':"";
@@ -120,15 +120,15 @@ const ov=document.getElementById("ov"),bw=document.getElementById("bigw"),pr=doc
 function show(i){cur=(i+real.length)%real.length;bw.innerHTML='<div class="big">'+inner(real[cur])+champBadge(real[cur].n)+'</div>';ov.hidden=false;}
 function stats(n){
  const T=(D?D.tournaments:[]).filter(t=>!t.online).sort((a,b)=>a.date<b.date?-1:1),pts=(D&&D.settings.points)||{};
- const rows=[];let played=0,wins=0,pod=0,points=0,prize=0;
+ const rows=[];let played=0,wins=0,pod=0,points=0;
  for(const t of T){const r=[...(t.results||[]),...(t.places||[])].find(x=>x.name&&x.name.trim()===n),inP=(t.participants||[]).includes(n)||!!r;if(!inP)continue;
-  played++;const pl=r?r.place:null,pz=r?Number(r.prize)||0:0;if(pl===1)wins++;if(pl&&pl<=3)pod++;points+=(Number(pts["p"+pl])||0)+(Number(pts.teil)||0);prize+=pz;
-  let e=null,cost=null;if(t.entriesBy&&Object.keys(t.entriesBy).length){e=Number(t.entriesBy[n])||0;if(e){const b=Number(t.buyin)||0,rp=t.rebuyPrice==null||t.rebuyPrice===""?b:Number(t.rebuyPrice)||0;cost=b+(e-1)*rp;}}
-  rows.push({t,pl,pz,e,cost,net:cost==null?null:pz-cost});}
- let run=0;const curve=rows.filter(x=>x.net!=null).map(x=>(run+=x.net,Object.assign({run},x)));
- return{rows,played,wins,pod,points,prize,curve,bal:run};}
+  played++;const pl=r?r.place:null,pp=(Number(pts["p"+pl])||0)+(Number(pts.teil)||0);if(pl===1)wins++;if(pl&&pl<=3)pod++;points+=pp;
+  let e=null;if(t.entriesBy&&Object.keys(t.entriesBy).length){e=Number(t.entriesBy[n])||null;}
+  rows.push({t,pl,e,pp});}
+ let run=0;const curve=rows.map(x=>(run+=x.pp,Object.assign({run},x)));
+ return{rows,played,wins,pod,points,curve,bal:run};}
 function chart(cv){
- if(!cv.length)return'<p class="empty">Noch keine Entries erfasst. Die Kurve startet, sobald ein Turnier mit Entries pro Spieler eingetragen ist.</p>';
+ if(!cv.length)return'<p class="empty">Noch kein Turnier gespielt.</p>';
  const pts=[{run:0,lab:"Start"}].concat(cv.map(x=>({run:x.run,lab:tN(x.t),x}))),W=600,H=240,L=46,R=70,Tp=16,B=34;
  let mn=Math.min(0,...pts.map(p=>p.run)),mx=Math.max(0,...pts.map(p=>p.run));if(mn===mx){mn-=50;mx+=50}
  const st=[10,20,25,50,100,200,250,500,1000].find(s=>(mx-mn)/s<=5)||1000;mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;
@@ -140,25 +140,25 @@ function chart(cv){
  const last=pts[pts.length-1];
  const dots=pts.map((p,i)=>'<circle class="pt" data-i="'+i+'" cx="'+X(i)+'" cy="'+Y(p.run)+'" r="5"/>').join("");
  const hits=pts.map((p,i)=>{const w=pts.length>1?(W-L-R)/(pts.length-1):W;return'<rect data-i="'+i+'" x="'+(X(i)-w/2)+'" y="0" width="'+w+'" height="'+H+'" fill="transparent"/>'}).join("");
- return'<div class="chart" id="ch"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="P-Bilanz-Verlauf"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b857" stop-opacity=".28"/><stop offset="1" stop-color="#e2b857" stop-opacity="0"/></linearGradient></defs>'+g+'<path d="'+area+'" fill="url(#ag)"/><line class="xh" id="xh" y1="'+Tp+'" y2="'+(H-B)+'"/><path class="ln" d="'+d+'"/>'+dots+'<text class="lbl" x="'+(X(pts.length-1)+10)+'" y="'+(Y(last.run)+4)+'">'+esc(fmt(last.run))+'</text>'+xl+hits+'</svg><div class="tip" id="tip"></div></div>';
+ return'<div class="chart" id="ch"><svg viewBox="0 0 '+W+' '+H+'" role="img" aria-label="Punkte-Verlauf"><defs><linearGradient id="ag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e2b857" stop-opacity=".28"/><stop offset="1" stop-color="#e2b857" stop-opacity="0"/></linearGradient></defs>'+g+'<path d="'+area+'" fill="url(#ag)"/><line class="xh" id="xh" y1="'+Tp+'" y2="'+(H-B)+'"/><path class="ln" d="'+d+'"/>'+dots+'<text class="lbl" x="'+(X(pts.length-1)+10)+'" y="'+(Y(last.run)+4)+'">'+esc(fmt(last.run))+'</text>'+xl+hits+'</svg><div class="tip" id="tip"></div></div>';
  }
 function wire(cv){const ch=document.getElementById("ch");if(!ch)return;const svg=ch.querySelector("svg"),tip=document.getElementById("tip"),xh=document.getElementById("xh");
  const pts=[null].concat(cv);
  const on=i=>{const c=svg.querySelector('circle[data-i="'+i+'"]');svg.querySelectorAll("circle").forEach(x=>x.classList.toggle("on",x===c));const p=pts[i];
   const r=svg.getBoundingClientRect(),k=r.width/600,cx=+c.getAttribute("cx"),cy=+c.getAttribute("cy");xh.setAttribute("x1",cx);xh.setAttribute("x2",cx);xh.style.opacity=.5;
-  tip.innerHTML=p?'<b>'+esc(tN(p.t))+'</b><i>'+fd(p.t.date)+' · '+p.e+(p.e===1?" Entry":" Entries")+'</i><br>Eingesetzt '+fmtA(p.cost)+'<br>Gewonnen '+fmtA(p.pz)+'<br>Abend '+fmt(p.net)+'<br><b style="margin-top:4px">Stand '+fmt(p.run)+'</b>':'<b>Start</b><i>Ab hier wird gezählt</i>';
+  tip.innerHTML=p?'<b>'+esc(tN(p.t))+'</b><i>'+fd(p.t.date)+' · '+p.e+(p.pl?' · Platz '+p.pl:'')+'</i><br>Abend '+fmt(p.pp)+'<br><b style="margin-top:4px">Stand '+fmtA(p.run)+'</b>':'<b>Start</b><i>Ab hier wird gezählt</i>';
   tip.style.left=Math.min(Math.max(cx*k,80),r.width-80)+"px";tip.style.top=(cy*k)+"px";tip.style.opacity=1;};
  const off=()=>{tip.style.opacity=0;xh.style.opacity=0;svg.querySelectorAll("circle").forEach(x=>x.classList.remove("on"))};
  svg.querySelectorAll("rect[data-i]").forEach(r=>{r.addEventListener("mouseenter",()=>on(+r.dataset.i));r.addEventListener("click",()=>on(+r.dataset.i))});svg.addEventListener("mouseleave",off);}
 function profile(n){
  const p=P.find(x=>x.n===n);if(!p){pr.hidden=true;return}
  const s=stats(n),nick=(D&&D.settings.nicknames||{})[n]||"",first=D?D.tournaments.filter(t=>t.entriesBy&&Object.keys(t.entriesBy).length).sort((a,b)=>a.date<b.date?-1:1)[0]:null;
- const tbl=s.rows.length?'<div class="tw"><table><thead><tr><th>Turnier</th><th>Datum</th><th>Platz</th><th class="n">Entries</th><th class="n">Eingesetzt</th><th class="n">Gewonnen</th><th class="n">Abend</th></tr></thead><tbody>'+s.rows.slice().reverse().map(r=>'<tr><td>'+esc(tN(r.t))+'</td><td>'+fd(r.t.date)+'</td><td>'+(r.pl?r.pl+".":"–")+'</td><td class="n">'+(r.e??"–")+'</td><td class="n">'+(r.cost==null?"–":fmtA(r.cost))+'</td><td class="n">'+(r.pz?fmtA(r.pz):"–")+'</td><td class="n">'+(r.net==null?"–":fmt(r.net))+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">Noch kein Turnier gespielt.</p>';
+ const tbl=s.rows.length?'<div class="tw"><table><thead><tr><th>Turnier</th><th>Datum</th><th>Platz</th><th class="n">Entries</th><th class="n">Punkte</th></tr></thead><tbody>'+s.rows.slice().reverse().map(r=>'<tr><td>'+esc(tN(r.t))+'</td><td>'+fd(r.t.date)+'</td><td>'+(r.pl?r.pl+".":"–")+'</td><td class="n">'+(r.e??"–")+'</td><td class="n">'+(r.pp?"+"+r.pp:"–")+'</td></tr>').join("")+'</tbody></table></div>':'<p class="empty">Noch kein Turnier gespielt.</p>';
  pr.innerHTML='<div class="wrap"><div class="ptop"><a class="back" href="#">← Alle Spieler</a><span class="logo">♠ Blue Chip Club</span></div><div class="pgrid"><div><button class="pcard" id="pc" aria-label="Karte vergrößern">'+inner(p)+champBadge(n)+'</button>'+(vars(p).length>1?'<div class="gal"><span class="gl">Galerie · '+vars(p).length+' Bilder</span>'+vars(p).map((v,k)=>'<button type="button" data-k="'+k+'" class="'+((p.cur||vars(p)[0]).img===v.img?"on":"")+'" aria-label="Bild '+(k+1)+'"><img src="'+K+v.img+V+'" alt=""></button>').join("")+'</div>':'')+'</div><div>'+
   '<h1 class="pname">'+esc(n)+'</h1><p class="pnick">'+(n===CH?"♛ Amtierender Champion":"")+(n===CH&&nick?" · ":"")+esc(nick)+'</p>'+
-  '<div class="tiles"><div class="tile"><b>'+s.played+'</b><span>Turniere</span></div><div class="tile"><b>'+s.wins+'</b><span>Siege</span></div><div class="tile"><b>'+s.pod+'</b><span>Preisränge</span></div><div class="tile"><b>'+s.points+'</b><span>Liga-Punkte</span></div></div>'+
-  '<div class="box"><h3>P-Bilanz</h3><p class="note">Gewonnen minus eingesetzt, Turnier für Turnier'+(first?' · gezählt ab '+esc(tN(first)):"")+'</p>'+(s.curve.length?'<div class="hero">'+esc(fmt(s.bal))+'</div>':"")+chart(s.curve)+'</div>'+
-  '<div class="box"><h3>Alle Turniere</h3><p class="note">Gewonnene P gesamt '+fmtA(s.prize)+'</p>'+tbl+'</div></div></div></div>';
+  '<div class="tiles"><div class="tile"><b>'+s.played+'</b><span>Turniere</span></div><div class="tile"><b>'+s.wins+'</b><span>Siege</span></div><div class="tile"><b>'+s.pod+'</b><span>Podium</span></div><div class="tile"><b>'+s.points+'</b><span>Liga-Punkte</span></div></div>'+
+  '<div class="box"><h3>Punkte-Verlauf</h3><p class="note">Liga-Punkte am echten Tisch, Turnier für Turnier</p>'+(s.curve.length?'<div class="hero">'+esc(fmtA(s.bal))+'</div>':"")+chart(s.curve)+'</div>'+
+  '<div class="box"><h3>Alle Turniere</h3><p class="note">Alle Turniere am echten Tisch</p>'+tbl+'</div></div></div></div>';
  pr.hidden=false;pr.scrollTop=0;wire(s.curve);
  document.getElementById("pc").onclick=()=>show(real.indexOf(p));
  pr.querySelectorAll(".gal button").forEach(b=>b.onclick=()=>{p.cur=vars(p)[+b.dataset.k];document.getElementById("pc").innerHTML=inner(p)+champBadge(n);pr.querySelectorAll(".gal button").forEach(x=>x.classList.toggle("on",x===b));});}
@@ -172,4 +172,4 @@ document.getElementById("pl").onclick=e=>{e.stopPropagation();show(cur-1);};
 document.getElementById("nr").onclick=e=>{e.stopPropagation();show(cur+1);};
 addEventListener("keydown",e=>{if(!ov.hidden){if(e.key==="Escape")ov.hidden=true;if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1);}else if(!pr.hidden&&e.key==="Escape")location.hash="";});
 let tx=0;ov.addEventListener("touchstart",e=>tx=e.touches[0].clientX,{passive:true});ov.addEventListener("touchend",e=>{const d=e.changedTouches[0].clientX-tx;if(Math.abs(d)>50)show(cur+(d<0?1:-1));});
-</script><script src="/zaehler.js" defer></script></body></html>
+</script><script src="/zaehler.js" defer></script><p style="text-align:center;font-size:12px;color:#8c8c88;margin:40px 0"><a href="/impressum/" style="color:inherit">Impressum</a> · <a href="/datenschutz/" style="color:inherit">Datenschutz</a></p></body></html>
