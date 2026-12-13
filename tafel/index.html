@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<script src="tk.js?v=1"></script>
 <title>Friday Classic · Tafel</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1809,6 +1810,8 @@ async function poll(){
 }
 
 /* ---------- phone remote (ntfy.sh relay, ~1 s) ---------- */
+/* 13.12.: ntfy ist öffentlich lesbar → nur noch mit ?ntfy=1 */
+const NTFY=/[?&]ntfy=1/.test(location.search);
 const RELAY="https://ntfy.sh/",TOPIC=PREVIEW?"bcc-8db9b61c4d84441f-vs":"bcc-8db9b61c4d84441f";
 let lastRemote=null;try{lastRemote=localStorage.getItem(KEY+"-ntfy");}catch(e){}
 const seenRemote=new Set();
@@ -1820,7 +1823,7 @@ function stateSnap(){
     tb:{two:twoT(),mt:!!S.mt,n1:atTbl(1).length,n2:atTbl(2).length,d1:(S.mt?(dealerOf(1)||{}).name:dealerName())||"",d2:(twoT()&&dealerOf(2)||{}).name||"",pend:S.pend||null,ft:!!S.ft}};
 }
 // ntfy.sh limits messages per network: state goes out at most every 10 s
-function pushState(){if(MODE2||pushState.t)return;const w=Math.max(800,10000-(Date.now()-(pushState.last||0)));pushState.t=setTimeout(()=>{pushState.t=null;pushState.last=Date.now();fetch(RELAY+TOPIC+"-state",{method:"POST",body:JSON.stringify(stateSnap())}).catch(()=>{});},w);}
+function pushState(){if(MODE2||!NTFY||pushState.t)return;const w=Math.max(800,10000-(Date.now()-(pushState.last||0)));pushState.t=setTimeout(()=>{pushState.t=null;pushState.last=Date.now();fetch(RELAY+TOPIC+"-state",{method:"POST",body:JSON.stringify(stateSnap())}).catch(()=>{});},w);}
 let es=null,remoteOk=false;
 function openRemote(){
   try{if(es)es.close();}catch(e){}
@@ -1837,14 +1840,14 @@ function openRemote(){
   };
   es.onerror=()=>{remoteOk=false;};
 }
-if(!MODE2){openRemote();setInterval(()=>{if(es&&es.readyState===2)openRemote();},10000);}
+if(!MODE2&&NTFY){openRemote();setInterval(()=>{if(es&&es.readyState===2)openRemote();},10000);}
 
 /* ---------- cloud backup: the whole state (seats, dealer, rebuys, places, clock, settings) ----------
    Every change is mirrored to ntfy.sh (big bodies become an attachment). A device without local state
    (other laptop, cleared browser) loads the newest backup automatically; ⚙ has a manual button too. */
 const BK=TOPIC+"-bk-"+KEY.replace(/[^A-Za-z0-9_-]/g,"").slice(0,40);
 let bkReady=false,bkLast=null;
-function pushBackup(){if(!bkReady||pushBackup.t||!isHaupt())return;pushBackup.t=setTimeout(()=>{pushBackup.t=null;
+function pushBackup(){if(!NTFY||!bkReady||pushBackup.t||!isHaupt())return;pushBackup.t=setTimeout(()=>{pushBackup.t=null;
   const body=JSON.stringify({k:KEY,at:Date.now(),S:S});
   fetch(RELAY+BK,{method:"POST",body:body}).then(r=>{if(r.ok){bkLast=Date.now();bkInfo();}}).catch(()=>{});},60000);}
 async function fetchBackup(){
@@ -1858,7 +1861,7 @@ const hm=t=>new Date(t).toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-dig
 function bkInfo(){const e=$("sCloudInfo");if(e)e.textContent=bkLast?"Letzte Cloud-Sicherung: "+hm(bkLast)+" Uhr":"Noch keine Cloud-Sicherung in dieser Sitzung";}
 (async()=>{
   /* load the cloud state if this device has none, or if the cloud one is newer (switching devices back and forth) */
-  if(MODE2)return;
+  if(MODE2||!NTFY)return;
   try{const b=isHaupt()?await fetchBackup():null;if(b&&(!HAD_LOCAL||(b.S.savedAt||0)>LOCAL_AT+3000)){applyBackup(b);toast("Gespeicherter Stand von "+hm(b.at)+" Uhr geladen");}}catch(e){}
   bkReady=true;pushBackup();
 })();
@@ -2215,7 +2218,7 @@ async function syncStart(){
   try{await loadSb();}catch(e){setTimeout(syncStart,10000);return;}
   try{if(!sbc)sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
     if(chan){try{sbc.removeChannel(chan);}catch(e){}}
-    chan=sbc.channel(SYNC_CH,{config:{broadcast:{self:false,ack:false},presence:{key:DEV}}});
+    chan=TK.wrap(sbc.channel(SYNC_CH,{config:{broadcast:{self:false,ack:false},presence:{key:DEV}}}));
     chan.on("broadcast",{event:"state"},({payload})=>onState(payload))
         .on("broadcast",{event:"cmd"},({payload})=>onCmd(payload))
         .on("broadcast",{event:"fx"},({payload})=>onFx(payload))
@@ -2284,7 +2287,7 @@ function zWait(){if(!MODE2)return;let o=$("zWait");if(S.rev){if(o)o.remove();ret
 /* Handy meldet allen Fernsehern, welches Turnier gerade läuft (Kanal tafel-zentrale). Ein Fernseher mit ?tv=1 springt automatisch mit. */
 let zLob=null;
 async function zLobby(){if(!MODE2)return;try{await loadSb();if(!sbc)sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-  zLob=sbc.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});
+  zLob=TK.wrap(sbc.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}}));
   const cur=()=>{if(EMBED&&zLob)try{zLob.send({type:"broadcast",event:"cur",payload:{t:ZKEY,title:S.title||"",at:Date.now(),from:DEV}});}catch(e){}};
   zLob.on("broadcast",{event:"wer"},()=>cur()).on("broadcast",{event:"cur"},({payload})=>{if(EMBED||ZQ.get("tv")!=="1"||!payload||!payload.t||payload.t===ZKEY)return;if(!/^z-[a-z0-9-]{4,60}$/.test(payload.t))return;
       try{localStorage.setItem("bcc-z-tv",payload.t);}catch(e){}const q=new URLSearchParams(location.search);q.set("t",payload.t);location.replace(location.pathname+"?"+q.toString());})
@@ -2293,7 +2296,7 @@ async function zLobby(){if(!MODE2)return;try{await loadSb();if(!sbc)sbc=window.s
 }catch(e){setTimeout(zLobby,10000);}}
 if(MODE2){try{if(ZQ.get("tv")==="1")localStorage.setItem("bcc-z-tv",ZKEY);}catch(e){}zWait();zLobby();
   document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){if(!chanOk)syncStart();else bc("hello",{});}});}
-syncStart();
+syncStart();TK.need();
 
 function potPop(v,local){if(!v)return;const run=()=>{[$("pot"),$("potc")].forEach(el=>{if(!el||!el.offsetParent)return;const r=el.getBoundingClientRect(),d=document.createElement("div");d.className="potpop";d.textContent="+"+fmt(v)+" P";d.style.left=(r.left+r.width/2)+"px";d.style.top=(r.top-10)+"px";document.body.appendChild(d);setTimeout(()=>d.remove(),1900);});};
   if(local)run();else setTimeout(run,60);}

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
+<script src="tk.js?v=1"></script>
 <title>Blue Chip Club · Tafel</title>
 <style>
 html,body{margin:0;height:100%;background:#070707;color:#f4f4f2;font-family:Geist,system-ui,-apple-system,sans-serif}
@@ -31,14 +32,14 @@ function go(t){const q=new URLSearchParams();q.set("t",t);q.set("tv","1");if(Q.g
 let last="";try{last=localStorage.getItem("bcc-z-tv")||"";}catch(e){}
 /* niemand antwortet (Handy gesperrt): nach 8 s das zuletzt gezeigte Turnier öffnen, es holt sich den Stand selbst */
 const DEF="z-20261210-tnc"; /* aktuelles Turnier, falls das Handy gerade gesperrt ist */
-setTimeout(()=>go(ok(last)?last:DEF),4000);
-const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
+if(TK.need())setTimeout(()=>go(ok(last)?last:DEF),4000);
+if(TK.has()){const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";
 sc.onload=()=>{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-  const ch=c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});
+  const ch=TK.wrap(c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}}));
   ch.on("broadcast",{event:"cur"},({payload})=>{if(payload&&ok(payload.t)){try{localStorage.setItem("bcc-z-tv",payload.t);}catch(e){}go(payload.t);}})
     .subscribe(st=>{if(st==="SUBSCRIBED"){const ask=()=>{try{ch.send({type:"broadcast",event:"wer",payload:{}});}catch(e){}};ask();setInterval(ask,5000);}});};
 sc.onerror=()=>{document.getElementById("t").textContent="Keine Internetverbindung. Seite neu laden, sobald das WLAN da ist.";};
-document.head.appendChild(sc);
+document.head.appendChild(sc);}
 </script>
 </body>
 </html>

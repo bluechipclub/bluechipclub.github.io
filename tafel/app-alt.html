@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Blue Chip">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="app.webmanifest">
+<script src="tk.js?v=1"></script>
 <title>Blue Chip Fernbedienung</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="apple-touch-icon" href="deck-192.png">
@@ -513,7 +514,7 @@ function send(c,label){
   c=Object.assign({},c,{_id:DEV+"-"+(++NC)+"-"+Date.now(),_u:USER.label,_l:label||""});
   let via=0;
   if(chan&&chanOk){try{chan.send({type:"broadcast",event:"cmd",payload:{from:DEV,src:"app",c}});via++;}catch(e){}}
-  fetch(RELAY+TOPIC+"-cmd",{method:"POST",body:JSON.stringify(c)}).then(r=>{if(!r.ok)throw 0;}).catch(()=>{if(!via)toast("Nicht gesendet. Netz prüfen.",3500,"bad");});
+  if(/[?&]ntfy=1/.test(location.search))fetch(RELAY+TOPIC+"-cmd",{method:"POST",body:JSON.stringify(c)}).then(r=>{if(!r.ok)throw 0;}).catch(()=>{if(!via)toast("Nicht gesendet. Netz prüfen.",3500,"bad");});
   buzz(15);pending.set(c._id,label||"gesendet");toast(label||"gesendet");
   setTimeout(()=>{if(pending.has(c._id)){pending.delete(c._id);toast("Keine Bestätigung: "+(label||"")+". Läuft die Haupttafel?",4000,"bad");}},6000);
 }
@@ -1068,7 +1069,7 @@ async function connect(){
   try{await loadSb();}catch(e){setTimeout(connect,8000);return;}
   try{if(!sbc)sbc=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
     if(chan){try{sbc.removeChannel(chan);}catch(e){}}
-    chan=sbc.channel(SYNC_CH,{config:{broadcast:{self:false},presence:{key:DEV}}});
+    chan=TK.wrap(sbc.channel(SYNC_CH,{config:{broadcast:{self:false},presence:{key:DEV}}}));
     chan.on("broadcast",{event:"state"},({payload})=>apply(payload))
       .on("broadcast",{event:"ack"},({payload})=>{const l=pending.get(payload.id);if(l!=null){pending.delete(payload.id);toast("✓ "+l,1800,"ok");}})
       .on("broadcast",{event:"fx"},({payload})=>{if(payload.k==="toast")toast("📺 "+payload.t,3500);else if(payload.k==="done"&&payload.dev!==DEV&&payload.u&&payload.l)toast("👤 "+payload.u+": "+payload.l,3500);})
@@ -1151,6 +1152,7 @@ $("cmH").onclick=()=>{if(SOLO.on)return;const go=()=>{SOLO.on=true;if(S&&S.level
   sheet("Uhr nur am Handy?","Level, Zeit, Blinds und Pause laufen dann komplett auf diesem Handy, auch ohne Laptop oder iPad. Knockouts, Rebuys und Kasse brauchen weiter eine offene Tafel.",[["Ja, Handy-Uhr","pri",go]]);};
 $("cmT").onclick=()=>{if(!SOLO.on)return;SOLO.on=false;soloSave();cmode();buzz(15);if(S)show(S);else{$("lvl").textContent="–";$("bl").textContent="–";$("clk").textContent="--:--";}toast("Uhr kommt wieder von der Tafel",2500);};
 cmode();if(soloOn())soloRender();
+TK.need();
 </script>
 </body>
 </html>

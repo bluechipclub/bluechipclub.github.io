@@ -10,6 +10,7 @@
 <meta name="apple-mobile-web-app-title" content="Blue Chip">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="manifest" href="app.webmanifest">
+<script src="tk.js?v=1"></script>
 <title>Blue Chip Tafel</title>
 <link rel="icon" href="../favicon.svg">
 <link rel="apple-touch-icon" href="deck-192.png">
@@ -1371,11 +1372,11 @@ function zCreate(){const d=zDraft,again=m=>{toast(m,4000,"bad");setTimeout(zNewS
   const L=zList();L.push({t,title:cfg.title,at:Date.now()});
   if(!LS.set("bcc-"+t+"-cfg",JSON.stringify(cfg))||!LS.set("bcc-z-list",JSON.stringify(L.slice(-20)))||!LS.set("bcc-z-cur",t)){toast("Speichern ging nicht. Ist der Speicher des Handys voll?",4000,"bad");return;}
   zDraft=null;toast("Turnier eröffnet",1500,"ok");setTimeout(()=>location.reload(),400);}
-function zTvSheet(){const base=location.origin+location.pathname.replace(/[^/]*$/,""),a=base+"anzeige.html",b=base+"?t="+ZT+"&tv=1",W=el("div");
+function zTvSheet(){const base=location.origin+location.pathname.replace(/[^/]*$/,""),a=TK.link(base+"anzeige.html"),b=TK.link(base+"?t="+ZT+"&tv=1"),b2=TK.link(base+"?t="+ZT+"&tv=1&tisch=2"),W=el("div");
   W.innerHTML='<div class="grp lnk"><b>Am Fernseher, Laptop oder iPad öffnen</b><code>'+esc(a)+'</code><span>Springt von selbst auf das Turnier, das hier läuft. Einmal öffnen reicht, auch für die nächsten Turniere.</span></div>'
-   +'<div class="grp lnk"><b>Direkt dieses Turnier</b><code style="color:var(--mut)">'+esc(b)+'</code><span>Für den zweiten Tisch „&amp;tisch=2“ anhängen.</span></div>';
+   +'<div class="grp lnk"><b>Direkt dieses Turnier</b><code style="color:var(--mut)">'+esc(b)+'</code><span>Der Link enthält den Tafel-Schlüssel. Nur an eigene Geräte geben.</span></div>';
   const cp=async u=>{try{await navigator.clipboard.writeText(u);toast("✓ Link kopiert",1500,"ok");}catch(e){toast(u,6000);}};
-  sheet("Fernseher verbinden","Der Fernseher zeigt nur an. Bedient wird hier am Handy oder direkt an der Tafel, beides geht.",[["Link kopieren","pri",()=>cp(a)],["Direkt-Link kopieren","",()=>cp(b)]],W);}
+  sheet("Fernseher verbinden","Der Fernseher zeigt nur an. Bedient wird hier am Handy oder direkt an der Tafel, beides geht.",[["Link kopieren","pri",()=>cp(a)],["Direkt-Link kopieren","",()=>cp(b)],["Link Tisch 2 kopieren","",()=>cp(b2)]],W);}
 $("zNewB").onclick=zNewSheet;$("zNewB0").onclick=zNewSheet;
 $("zTvB").onclick=()=>{if(!ZT)return zNewSheet();zTvSheet();};
 $("zBigB").onclick=()=>{if(!ZT)return zNewSheet();zBigSet(true);};
@@ -1388,7 +1389,7 @@ else{$("znew").hidden=false;$("hero").hidden=true;document.querySelector("#p0 .b
   const offer=p=>{if(!p||!okKey(p.t)||p.t===ZT||seen.has(p.t)||!$("login").hidden||$("sh").classList.contains("on"))return;if(S&&S.started&&!S.ended)return; /* hier läuft schon ein eigenes Turnier: nicht stören */
     seen.add(p.t);sheet("Turnier läuft schon","„"+(p.title||"Turnier")+"“ wird gerade auf einem anderen Handy geführt. Beitreten, um mitzubedienen?",[["Beitreten","pri",()=>{LS.set("bcc-z-cur",p.t);location.reload();}]]);};
   const go=()=>{if(!window.supabase)return;try{const c=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});
-    ch=c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}});
+    ch=TK.wrap(c.channel("tafel-zentrale",{config:{broadcast:{self:false,ack:false}}}));
     ch.on("broadcast",{event:"cur"},({payload})=>offer(payload)).subscribe(st=>{if(st==="SUBSCRIBED")try{ch.send({type:"broadcast",event:"wer",payload:{}});}catch(e){}});}catch(e){}};
   if(window.supabase)go();else{const sc=document.createElement("script");sc.src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js";sc.onload=go;sc.onerror=()=>{};document.head.appendChild(sc);}})();
 
@@ -1398,6 +1399,7 @@ $("partyX").onclick=()=>$("party").classList.remove("on");
 $("oldBtn").onclick=()=>sheet("Alte App öffnen?","Die alte Fernbedienung zeigt dasselbe Turnier. Zurück kommst du über die normale Adresse der App.",[["Alte App öffnen","",()=>{location.href=/app-(neu|glas)\.html/.test(location.pathname)?"app.html":"app-alt.html";}]]);
 if("serviceWorker" in navigator)navigator.serviceWorker.register("app-sw.js",{scope:"./app"}).catch(()=>{});
 tick();
+TK.need();
 </script>
 </body>
 </html>
