@@ -1,0 +1,27 @@
+name: club.json erzeugen
+# Hält daten/club.json (Spieler, Punkte, Turniere, Blinds für PokerDeck) aktuell.
+on:
+  push:
+    branches: [main]
+    paths: ['index.html', 'spieler/index.html', 'tafel/index.html', 'tafel/karten/**', '.github/scripts/club-json.mjs']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: club-json
+jobs:
+  erzeugen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node .github/scripts/club-json.mjs
+      - name: Nur bei Änderung committen
+        run: |
+          # Zeitstempel allein ist keine Änderung
+          if git diff --quiet -I'"erzeugt"' -- daten/club.json; then git checkout -- daten/club.json; echo "unverändert"; exit 0; fi
+          git config user.name "club-json"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add daten/club.json
+          git commit -m "club.json aktualisiert"
+          git push
