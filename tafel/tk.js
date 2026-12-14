@@ -29,16 +29,22 @@ function dec(p){if(!p||typeof p.x!=="string")return Promise.resolve(null);
   return key().then(function(k){var u=unb64(p.x);return crypto.subtle.decrypt({name:"AES-GCM",iv:u.subarray(0,12)},k,u.subarray(12));})
     .then(function(b){b=new Uint8Array(b);if(!p.z)return b;if(!CAN_Z)throw new Error("Browser zu alt");return pipe(b,DecompressionStream);})
     .then(function(b){return JSON.parse(td.decode(b));});}
-/* Kanal umhüllen: .on("broadcast") bekommt nur entschlüsselte Nachrichten, .send() verschlüsselt (Reihenfolge bleibt erhalten) */
+/* 14.12.2026 Tim (Turnier läuft): „scheiß auf Schlüssel“ – Verschlüsselung AUS. Alles wird im Klartext gesendet, kein Gerät braucht einen Schlüssel.
+   Verschlüsselte Nachrichten (alte Geräte mit Schlüssel) werden weiter gelesen, wenn ein Schlüssel da ist. Wieder einschalten: OFF=false. */
+var OFF=true;
 function wrap(ch){if(!ch||ch.__tk)return ch;ch.__tk=1;
   var on=ch.on,send=ch.send,rq=Promise.resolve(),sq=Promise.resolve();
   ch.on=function(type,filter,cb){
     if(type==="broadcast"&&typeof cb==="function"){var inner=cb;
-      cb=function(msg){if(!msg||!msg.payload||typeof msg.payload.x!=="string")return;var p=msg.payload;
+      cb=function(msg){if(!msg||!msg.payload)return;var p=msg.payload;
+        if(typeof p.x!=="string"){if(OFF)rq=rq.then(function(){inner(msg);}).catch(function(){});return;}
+        if(!raw)return;
         rq=rq.then(function(){return dec(p);}).then(function(o){if(o&&typeof o==="object"){var m2={};for(var k in msg)m2[k]=msg[k];m2.payload=o;inner(m2);}}).catch(function(){});};}
     return on.call(this,type,filter,cb);};
   ch.send=function(a){
-    if(a&&a.type==="broadcast"){var self=this;if(!raw)return Promise.resolve("kein-schluessel");
+    if(a&&a.type==="broadcast"){var self=this;
+      if(OFF){sq=sq.then(function(){return send.call(self,a);}).catch(function(){return "fehler";});return sq;}
+      if(!raw)return Promise.resolve("kein-schluessel");
       sq=sq.then(function(){return enc(a.payload||{});}).then(function(x){var b={};for(var k in a)b[k]=a[k];b.payload=x;return send.call(self,b);}).catch(function(){return "fehler";});
       return sq;}
     return send.apply(this,arguments);};
@@ -46,7 +52,7 @@ function wrap(ch){if(!ch||ch.__tk)return ch;ch.__tk=1;
 function set(s){s=clean(s);if(s.length<16)return false;raw=s;ck=null;try{localStorage.setItem(LSK,s);}catch(e){}return true;}
 function link(u){return raw?String(u).replace(/#.*$/,"")+"#k="+raw:u;}
 /* Eingabefeld im Tafel-Design, wenn der Schlüssel fehlt (keine Browser-Popups) */
-function ask(opts){opts=opts||{};if(raw||document.getElementById("tkAsk"))return;
+function ask(opts){opts=opts||{};if(OFF||raw||document.getElementById("tkAsk"))return;
   var d=document.createElement("div");d.id="tkAsk";
   d.setAttribute("style","position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:rgba(7,7,7,.97);color:#f4f4f2;font-family:Geist,system-ui,-apple-system,sans-serif;text-align:center;padding:24px");
   d.innerHTML='<div style="max-width:460px;width:100%"><div style="font:600 12px ui-monospace,monospace;letter-spacing:.35em;color:#e2b857;text-transform:uppercase">Blue Chip Club</div>'+
@@ -58,7 +64,7 @@ function ask(opts){opts=opts||{};if(raw||document.getElementById("tkAsk"))return
   (document.body||document.documentElement).appendChild(d);
   document.getElementById("tkOk").onclick=function(){var v=document.getElementById("tkIn").value;var mm=/k=([A-Za-z0-9_-]+)/.exec(v);if(mm)v=mm[1];
     if(set(v)){location.reload();}else document.getElementById("tkErr").textContent="Das ist kein gültiger Schlüssel.";};}
-window.TK={has:function(){return !!raw;},set:set,link:link,wrap:wrap,enc:enc,dec:dec,ask:ask,
-  need:function(){if(raw)return true;if(/[?&]embed=1/.test(location.search))return false;
+window.TK={has:function(){return OFF||!!raw;},set:set,link:link,wrap:wrap,enc:enc,dec:dec,ask:ask,
+  need:function(){if(OFF||raw)return true;if(/[?&]embed=1/.test(location.search))return false;
     if(document.body)ask();else document.addEventListener("DOMContentLoaded",function(){ask();});return false;}};
 })();
