@@ -1,6 +1,6 @@
 {
  "hinweis": "Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.",
- "erzeugt": "2026-12-13T14:17:57.782Z",
+ "erzeugt": "2026-12-14T18:28:50.973Z",
  "einheit": "P",
  "punkteregel": {
   "platz": [
@@ -23,35 +23,35 @@
     "small": 100,
     "big": 200,
     "ante": 0,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 200,
     "big": 300,
     "ante": 0,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 200,
     "big": 400,
     "ante": 400,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 300,
     "big": 600,
     "ante": 600,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 400,
     "big": 800,
     "ante": 800,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "pause",
@@ -62,28 +62,28 @@
     "small": 500,
     "big": 1000,
     "ante": 1000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 600,
     "big": 1200,
     "ante": 1200,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 800,
     "big": 1600,
     "ante": 1600,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 1000,
     "big": 2000,
     "ante": 2000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "pause",
@@ -94,63 +94,63 @@
     "small": 1500,
     "big": 3000,
     "ante": 3000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 2000,
     "big": 4000,
     "ante": 4000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 2500,
     "big": 5000,
     "ante": 5000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 3000,
     "big": 6000,
     "ante": 6000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 4000,
     "big": 8000,
     "ante": 8000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 5000,
     "big": 10000,
     "ante": 10000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 6000,
     "big": 12000,
     "ante": 12000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 8000,
     "big": 16000,
     "ante": 16000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 10000,
     "big": 20000,
     "ante": 20000,
-    "minuten": 25
+    "minuten": 22
    }
   ]
  },
@@ -162,35 +162,35 @@
     "small": 100,
     "big": 200,
     "ante": 0,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 200,
     "big": 300,
     "ante": 0,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 200,
     "big": 400,
     "ante": 400,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 300,
     "big": 600,
     "ante": 600,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 400,
     "big": 800,
     "ante": 800,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "pause",
@@ -201,28 +201,28 @@
     "small": 500,
     "big": 1000,
     "ante": 1000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 600,
     "big": 1200,
     "ante": 1200,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 800,
     "big": 1600,
     "ante": 1600,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 1000,
     "big": 2000,
     "ante": 2000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "pause",
@@ -233,63 +233,63 @@
     "small": 1500,
     "big": 3000,
     "ante": 3000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 2000,
     "big": 4000,
     "ante": 4000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 2500,
     "big": 5000,
     "ante": 5000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 3000,
     "big": 6000,
     "ante": 6000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 4000,
     "big": 8000,
     "ante": 8000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 5000,
     "big": 10000,
     "ante": 10000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 6000,
     "big": 12000,
     "ante": 12000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 8000,
     "big": 16000,
     "ante": 16000,
-    "minuten": 25
+    "minuten": 22
    },
    {
     "art": "spiel",
     "small": 10000,
     "big": 20000,
     "ante": 20000,
-    "minuten": 25
+    "minuten": 22
    }
   ]
  },
