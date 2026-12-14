@@ -480,7 +480,7 @@ const ZM=(()=>{try{const q=new URLSearchParams(location.search).get("z");if(q===
 const Z_TODAY="z-20261210-tnc";
 const ZT=ZM?(()=>{try{const t=localStorage.getItem("bcc-z-cur")||"";return /^z-[a-z0-9-]{4,60}$/.test(t)?t:Z_TODAY;}catch(e){return Z_TODAY;}})():"";
 let ZC={ok:false,others:0};
-const KEY=ZM?"bcc-"+(ZT||"z-keins"):PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-tn-2026-12-10";
+const KEY=ZM?"bcc-"+(ZT||"z-keins"):PREVIEW?"bcc-tafel-vorschau-fc":"bcc-tafel-mc-2026-12-14";
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 const SYNC_CH="tafel-"+KEY.replace(/[^a-z0-9-]/gi,"");
 const RELAY="https://ntfy.sh/",TOPIC=PREVIEW?"bcc-8db9b61c4d84441f-vs":"bcc-8db9b61c4d84441f";
@@ -571,7 +571,7 @@ const mmss=s=>{s=Math.max(0,Math.ceil(s));return String(Math.floor(s/60)).padSta
    Knockouts/Rebuys brauchen weiter eine Haupttafel (z. B. iPad). Struktur = Tafel Thursday Night Classic 10.12. (wie Monday Classic 07.12., aber 25-Min-Level) */
 const T0=Date.now();
 const SOLO_LV=[{sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},{brk:10,note:"Pause · Rebuys an der Kasse"},{sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:800,bb:1600,ante:1600},{sb:1000,bb:2000,ante:2000},{brk:10,note:"Rebuys vorbei, 100er hochtauschen"},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000}];
-const SOLO_MIN=25,SOLO_RE=8,SOLO_K="bcc-app-solo-"+KEY;
+const SOLO_MIN=22,SOLO_RE=8,SOLO_K="bcc-app-solo-"+KEY;
 let SOLO=(()=>{try{return JSON.parse(localStorage.getItem(SOLO_K)||"null");}catch(e){return null;}})()||{on:false,i:0,running:false,endAt:null,left:null};
 const soloOn=()=>!!SOLO.on&&!ARCH&&!ZM;
 const soloSave=()=>{try{localStorage.setItem(SOLO_K,JSON.stringify(SOLO));}catch(e){}};
