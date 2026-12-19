@@ -1,6 +1,6 @@
 {
  "hinweis": "Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.",
- "erzeugt": "2026-12-15T00:24:07.088Z",
+ "erzeugt": "2026-12-19T01:28:08.515Z",
  "einheit": "P",
  "punkteregel": {
   "platz": [
@@ -323,13 +323,13 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/manu-v2.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/manu.jpg",
-   "punkte": 101,
+   "punkte": 110,
    "rang": 2,
-   "turniere": 16,
+   "turniere": 17,
    "siege": 2,
    "plaetze": {
     "1": 2,
-    "2": 4,
+    "2": 5,
     "3": 2,
     "4": 1,
     "5": 1,
@@ -345,9 +345,9 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/magg.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/magg.jpg",
-   "punkte": 71,
+   "punkte": 72,
    "rang": 3,
-   "turniere": 15,
+   "turniere": 16,
    "siege": 2,
    "plaetze": {
     "1": 2,
@@ -359,43 +359,43 @@
    }
   },
   {
-   "id": "tim",
-   "name": "Tim",
-   "spitzname": null,
-   "aliase": [],
-   "karte": "https://bluechipclub.de/tafel/karten/v2/tim.jpg",
-   "kopf": "https://bluechipclub.de/tafel/karten/av/tim.jpg",
-   "punkte": 60,
-   "rang": 4,
-   "turniere": 17,
-   "siege": 1,
-   "plaetze": {
-    "1": 1,
-    "2": 0,
-    "3": 3,
-    "4": 1,
-    "5": 0,
-    "6": 4
-   }
-  },
-  {
    "id": "zeno",
    "name": "Zeno",
    "spitzname": null,
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/zeno.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/zeno.jpg",
-   "punkte": 47,
-   "rang": 5,
-   "turniere": 12,
-   "siege": 1,
+   "punkte": 65,
+   "rang": 4,
+   "turniere": 13,
+   "siege": 2,
    "plaetze": {
-    "1": 1,
+    "1": 2,
     "2": 0,
     "3": 2,
     "4": 1,
     "5": 1,
     "6": 0
+   }
+  },
+  {
+   "id": "tim",
+   "name": "Tim",
+   "spitzname": null,
+   "aliase": [],
+   "karte": "https://bluechipclub.de/tafel/karten/v2/tim.jpg",
+   "kopf": "https://bluechipclub.de/tafel/karten/av/tim.jpg",
+   "punkte": 65,
+   "rang": 5,
+   "turniere": 18,
+   "siege": 1,
+   "plaetze": {
+    "1": 1,
+    "2": 0,
+    "3": 3,
+    "4": 2,
+    "5": 0,
+    "6": 4
    }
   },
   {
@@ -407,9 +407,9 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/jonny.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/jonny.jpg",
-   "punkte": 39,
+   "punkte": 41,
    "rang": 6,
-   "turniere": 14,
+   "turniere": 15,
    "siege": 1,
    "plaetze": {
     "1": 1,
@@ -417,7 +417,7 @@
     "3": 1,
     "4": 0,
     "5": 0,
-    "6": 2
+    "6": 3
    }
   },
   {
@@ -463,6 +463,26 @@
    }
   },
   {
+   "id": "kevin",
+   "name": "Kevin",
+   "spitzname": "High Stakes",
+   "aliase": [],
+   "karte": "https://bluechipclub.de/tafel/karten/v2/kevin.jpg",
+   "kopf": "https://bluechipclub.de/tafel/karten/av/kevin.jpg",
+   "punkte": 31,
+   "rang": 9,
+   "turniere": 13,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 0,
+    "3": 2,
+    "4": 0,
+    "5": 3,
+    "6": 0
+   }
+  },
+  {
    "id": "oli",
    "name": "Oli",
    "spitzname": "Two Pair",
@@ -470,7 +490,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/oli.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/oli.jpg",
    "punkte": 30,
-   "rang": 9,
+   "rang": 10,
    "turniere": 5,
    "siege": 1,
    "plaetze": {
@@ -490,7 +510,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/benno.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/benno.jpg",
    "punkte": 28,
-   "rang": 10,
+   "rang": 11,
    "turniere": 6,
    "siege": 0,
    "plaetze": {
@@ -498,26 +518,6 @@
     "2": 1,
     "3": 1,
     "4": 1,
-    "5": 2,
-    "6": 0
-   }
-  },
-  {
-   "id": "kevin",
-   "name": "Kevin",
-   "spitzname": "High Stakes",
-   "aliase": [],
-   "karte": "https://bluechipclub.de/tafel/karten/v2/kevin.jpg",
-   "kopf": "https://bluechipclub.de/tafel/karten/av/kevin.jpg",
-   "punkte": 28,
-   "rang": 11,
-   "turniere": 12,
-   "siege": 0,
-   "plaetze": {
-    "1": 0,
-    "2": 0,
-    "3": 2,
-    "4": 0,
     "5": 2,
     "6": 0
    }
@@ -643,6 +643,26 @@
    }
   },
   {
+   "id": "julian",
+   "name": "Julian",
+   "spitzname": null,
+   "aliase": [],
+   "karte": null,
+   "kopf": null,
+   "punkte": 9,
+   "rang": 18,
+   "turniere": 2,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 0,
+    "5": 0,
+    "6": 1
+   }
+  },
+  {
    "id": "patrick-schroeder",
    "name": "Schröder",
    "spitzname": null,
@@ -652,7 +672,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/patrick-schroeder.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/patrick-schroeder.jpg",
    "punkte": 7,
-   "rang": 18,
+   "rang": 19,
    "turniere": 1,
    "siege": 0,
    "plaetze": {
@@ -668,12 +688,14 @@
    "id": "dede",
    "name": "Dede",
    "spitzname": null,
-   "aliase": [],
+   "aliase": [
+    "Noce"
+   ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/dede.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/dede.jpg",
-   "punkte": 4,
-   "rang": 19,
-   "turniere": 2,
+   "punkte": 5,
+   "rang": 20,
+   "turniere": 3,
    "siege": 0,
    "plaetze": {
     "1": 0,
@@ -682,26 +704,6 @@
     "4": 0,
     "5": 1,
     "6": 0
-   }
-  },
-  {
-   "id": "julian",
-   "name": "Julian",
-   "spitzname": null,
-   "aliase": [],
-   "karte": null,
-   "kopf": null,
-   "punkte": 2,
-   "rang": 20,
-   "turniere": 1,
-   "siege": 0,
-   "plaetze": {
-    "1": 0,
-    "2": 0,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 1
    }
   },
   {
@@ -1589,6 +1591,55 @@
     {
      "platz": 10,
      "name": "Domi C"
+    }
+   ]
+  },
+  {
+   "id": "t18",
+   "datum": "2026-12-18",
+   "titel": "Friday Night Classic",
+   "teilnehmer": [
+    "Zeno",
+    "Manu",
+    "Julian",
+    "Tim",
+    "Kevin",
+    "Jonny",
+    "Dede",
+    "Magg"
+   ],
+   "plaetze": [
+    {
+     "platz": 1,
+     "name": "Zeno"
+    },
+    {
+     "platz": 2,
+     "name": "Manu"
+    },
+    {
+     "platz": 3,
+     "name": "Julian"
+    },
+    {
+     "platz": 4,
+     "name": "Tim"
+    },
+    {
+     "platz": 5,
+     "name": "Kevin"
+    },
+    {
+     "platz": 6,
+     "name": "Jonny"
+    },
+    {
+     "platz": 7,
+     "name": "Dede"
+    },
+    {
+     "platz": 8,
+     "name": "Magg"
     }
    ]
   }
