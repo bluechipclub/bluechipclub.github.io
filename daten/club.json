@@ -1,6 +1,6 @@
 {
  "hinweis": "Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.",
- "erzeugt": "2026-12-19T01:28:08.515Z",
+ "erzeugt": "2026-12-19T11:46:58.902Z",
  "einheit": "P",
  "punkteregel": {
   "platz": [
@@ -407,7 +407,7 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/jonny.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/jonny.jpg",
-   "punkte": 41,
+   "punkte": 40,
    "rang": 6,
    "turniere": 15,
    "siege": 1,
@@ -417,7 +417,7 @@
     "3": 1,
     "4": 0,
     "5": 0,
-    "6": 3
+    "6": 2
    }
   },
   {
@@ -693,7 +693,7 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/dede.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/dede.jpg",
-   "punkte": 5,
+   "punkte": 6,
    "rang": 20,
    "turniere": 3,
    "siege": 0,
@@ -703,7 +703,7 @@
     "3": 0,
     "4": 0,
     "5": 1,
-    "6": 0
+    "6": 1
    }
   },
   {
@@ -1604,8 +1604,8 @@
     "Julian",
     "Tim",
     "Kevin",
-    "Jonny",
     "Dede",
+    "Jonny",
     "Magg"
    ],
    "plaetze": [
@@ -1631,11 +1631,11 @@
     },
     {
      "platz": 6,
-     "name": "Jonny"
+     "name": "Dede"
     },
     {
      "platz": 7,
-     "name": "Dede"
+     "name": "Jonny"
     },
     {
      "platz": 8,
