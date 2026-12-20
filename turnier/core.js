@@ -14,7 +14,7 @@ const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100
  {sb:500,bb:1000},{sb:1000,bb:1500},{sb:1000,bb:2000,ante:2000},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},
  {brk:10,note:"Pause · Rebuys möglich"},
  {sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},
- {brk:10,note:"Pause"},
+ {brk:10,note:""},
  {sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:15000,bb:30000,ante:30000},
  {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},{sb:50000,bb:100000,ante:100000}
 ];
