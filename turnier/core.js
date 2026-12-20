@@ -69,7 +69,13 @@ function add(type,data){
 
 /* ---------- Ausrechnen ---------- */
 const isBrk=l=>!!(l&&l.brk);
-function levelNo(i){let n=0;for(let k=0;k<=i&&k<LEVELS.length;k++)if(!isBrk(LEVELS[k]))n++;return n;}
+let CUR=LEVELS; /* aktuelle Blindstruktur (Standard oder aus den Einstellungen) */
+function levelNo(i){let n=0;for(let k=0;k<=i&&k<CUR.length;k++)if(!isBrk(CUR[k]))n++;return n;}
+/* Blinds als Text: eine Zeile pro Level, „100/200“ oder „200/400/400“ (mit Ante), „Pause 10 Text“ */
+function parseLevels(txt){const out=[];String(txt||"").split(/\n/).forEach(z=>{z=z.trim();if(!z)return;
+  const b=z.match(/^pause\s*(\d+)?\s*(.*)$/i);if(b){out.push({brk:Math.max(1,+(b[1]||10)),note:(b[2]||"").replace(/^[·:\-\s]+/,"")});return;}
+  const n=(z.replace(/\./g,"").match(/\d+/g)||[]).map(Number);if(n.length>=2&&n[0]>0&&n[1]>0){const l={sb:n[0],bb:n[1]};if(n[2])l.ante=n[2];out.push(l);}});return out;}
+function levelsText(L){return L.map(l=>isBrk(l)?"Pause "+l.brk+(l.note?" "+l.note:""):l.sb+"/"+l.bb+(l.ante?"/"+l.ante:"")).join("\n");}
 function compute(now){
   now=now||Date.now();
   const all=[...LOG.values()].sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
@@ -79,8 +85,9 @@ function compute(now){
   let resetAt=0;all.forEach(e=>{if(e.type==="reset"&&!undone.has(e.id))resetAt=Math.max(resetAt,e.t);});
   const evs=all.filter(e=>!undone.has(e.id)&&e.t>=resetAt&&e.type!=="undo"&&e.type!=="redo"&&e.type!=="reset");
   const cfg=Object.assign({},CFG0);evs.forEach(e=>{if(e.type==="cfg")Object.assign(cfg,e.set||{});});
-  const dur=i=>{const l=LEVELS[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
-  const last=LEVELS.length-1;
+  CUR=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:LEVELS;const LEVELS_=CUR;
+  const dur=i=>{const l=LEVELS_[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
+  const last=LEVELS_.length-1;
   const ck={i:0,run:false,anchor:0,into:0,started:false,startedAt:0};
   const norm=t=>{if(ck.run){let el=ck.into+(t-ck.anchor);while(el>=dur(ck.i)&&ck.i<last){el-=dur(ck.i);ck.i++;}ck.into=Math.min(el,dur(ck.i));ck.anchor=t;}};
   const P=new Map(),order=[];const hist=[];
@@ -110,7 +117,7 @@ function compute(now){
     hist.push(e);
   });
   norm(now);
-  const i=ck.i,lv=LEVELS[i],left=Math.max(0,dur(i)-ck.into);
+  const i=ck.i,lv=LEVELS_[i],left=Math.max(0,dur(i)-ck.into);
   const players=order.map(k=>P.get(k));
   const inP=players.filter(p=>p.in),outP=players.filter(p=>!p.in).sort((a,b)=>b.outAt-a.outAt);
   outP.forEach((p,k)=>{p.place=inP.length+k+1;});
@@ -118,10 +125,10 @@ function compute(now){
   let entries=0,rebuys=0,pot=0,fees=0,bar=0,offen=0;
   players.forEach(p=>{p.bar=0;p.offen=0;p.buys.forEach(b=>{entries++;if(b.kind==="Rebuy")rebuys++;pot+=b.pot;fees+=b.fee;const amt=b.pot+b.fee;if(b.pay==="offen"){p.offen+=amt;offen+=amt;}else{p.bar+=amt;bar+=amt;}});});
   /* nächste Pause */
-  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS.length;k++){if(isBrk(LEVELS[k])){toBreak=ms;break;}ms+=dur(k);}}
+  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS_.length;k++){if(isBrk(LEVELS_[k])){toBreak=ms;break;}ms+=dur(k);}}
   const lvlN=levelNo(i);
   const reOpen=isBrk(lv)?lvlN<cfg.reBis:lvlN<=cfg.reBis;
-  return {cfg,i,lv,lvlN,left,dur:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:LEVELS[i+1]||null,nextN:levelNo(i+1),
+  return {cfg,i,lv,lvlN,left,dur:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:LEVELS_[i+1]||null,nextN:levelNo(i+1),
     players,inP,outP,entries,rebuys,pot,fees,bar,offen,toBreak,reOpen,hist,undone,all,
     avg:inP.length?Math.round(cfg.stack*entries/inP.length):0,chips:cfg.stack*entries};
 }
@@ -149,7 +156,7 @@ function describe(e,c){
 let wl=null;async function wakeLock(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}
 document.addEventListener("visibilitychange",wakeLock);document.addEventListener("pointerdown",wakeLock,{once:true});wakeLock();
 
-window.TURNIER={KEY,DEV,LEVELS,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
+window.TURNIER={KEY,DEV,LEVELS,levels:()=>CUR,parseLevels,levelsText,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
   fmt,mmss,hhmm,blinds,describe,levelNo,isBrk,log:()=>[...LOG.values()]};
 connect();
 })();
