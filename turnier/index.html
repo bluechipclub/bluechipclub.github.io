@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Turnier-Tafel · Blue Chip Club</title>
+<link rel="icon" href="/favicon.svg">
+<link rel="stylesheet" href="/fonts/fonts.css">
+<style>
+:root{--bg:#070707;--surface:#111;--line:#242424;--fg:#f4f4f2;--grey:#8c8c88;--gold:#e2b857;--gold2:#f3d68f;--gold3:#9c7a2f;--red:#e5675c;--blue:#2f6bff;--blue2:#8fb0ff}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--bg);color:var(--fg);font-family:Geist,system-ui,sans-serif;overflow:hidden}
+body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#070707 100%)}
+.wrap{height:100%;display:grid;grid-template-rows:auto 1fr auto;padding:2.2vh 3vw 2.4vh;gap:2vh}
+.top{display:flex;align-items:center;justify-content:space-between;gap:2vw}
+.brand{display:flex;align-items:center;gap:1.2vw}
+.chip{width:5.2vh;height:5.2vh;border-radius:50%;background:radial-gradient(circle at 50% 50%,#2f6bff 0 46%,#fff 46% 50%,#2f6bff 50% 62%,#173a99 62%);box-shadow:0 0 0 .35vh #173a99,0 .6vh 2vh rgba(47,107,255,.35)}
+.title{font-size:4.4vh;font-weight:650;letter-spacing:-.02em}
+.sub{font-size:2vh;color:var(--grey);margin-top:.3vh}
+.now{font-family:"Geist Mono",monospace;font-size:5vh;color:var(--gold2);font-weight:500;text-align:right}
+.now small{display:block;font-family:Geist,sans-serif;font-size:1.8vh;color:var(--grey);letter-spacing:.14em;text-transform:uppercase}
+.mid{display:grid;grid-template-columns:1fr 34vw;gap:2.6vw;min-height:0}
+.clock{border:1px solid var(--line);border-radius:3vh;background:linear-gradient(180deg,rgba(255,255,255,.045),rgba(255,255,255,.015));display:flex;flex-direction:column;align-items:center;justify-content:center;position:relative;overflow:hidden;padding:2vh 2vw}
+.lvl{font-size:3.4vh;letter-spacing:.32em;text-transform:uppercase;color:var(--gold);font-weight:600}
+.bl{font-size:12vh;font-weight:650;letter-spacing:-.03em;line-height:1.05;margin-top:.8vh;font-variant-numeric:tabular-nums}
+.ante{font-size:3.6vh;color:var(--grey);margin-top:.4vh;min-height:4.4vh}
+.ante b{color:var(--fg);font-weight:600}
+.cd{font-family:"Geist Mono",monospace;font-size:25vh;font-weight:500;line-height:1;margin-top:1.4vh;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.cd.warn{color:var(--gold2)}
+.bar{width:76%;height:1vh;border-radius:1vh;background:#1c1c1c;margin-top:2.6vh;overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--gold3),var(--gold2));width:0%}
+.nx{margin-top:2.4vh;font-size:3vh;color:var(--grey)}
+.nx b{color:var(--fg);font-weight:600}
+.paused{position:absolute;top:2.4vh;right:2.4vh;background:var(--red);color:#fff;font-weight:700;letter-spacing:.2em;font-size:2.4vh;padding:.8vh 1.6vh;border-radius:1vh;display:none}
+.clock.stop .paused{display:block}
+.clock.stop .cd{color:#bdbdb8}
+.clock.brk .bl{color:var(--blue2)}
+.side{display:grid;grid-template-rows:repeat(4,1fr);gap:1.8vh;min-height:0}
+.card{border:1px solid var(--line);border-radius:2.4vh;background:rgba(255,255,255,.03);padding:1.8vh 1.8vw;display:flex;flex-direction:column;justify-content:center;min-height:0}
+.card .k{font-size:2vh;color:var(--grey);letter-spacing:.16em;text-transform:uppercase}
+.card .v{font-size:7vh;font-weight:650;letter-spacing:-.02em;line-height:1.1;font-variant-numeric:tabular-nums}
+.card .v small{font-size:3.4vh;color:var(--grey);font-weight:500}
+.card .s{font-size:2.1vh;color:var(--grey);margin-top:.3vh}
+.card.gold .v{color:var(--gold2)}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:2vw;font-size:2.4vh;color:var(--grey);min-height:4vh}
+.tick{display:flex;gap:1.4vw;overflow:hidden;white-space:nowrap}
+.tick span{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:5vh;padding:.6vh 1.4vh;color:var(--fg)}
+.tick span em{font-style:normal;color:var(--grey);margin-right:.6vh;font-family:"Geist Mono",monospace}
+.re{white-space:nowrap}.re b{color:var(--gold2)}
+.net{width:1.2vh;height:1.2vh;border-radius:50%;background:#555;display:inline-block;margin-left:1vw;vertical-align:middle}
+.net.ok{background:#3ccf7a}
+.flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s}
+.flash.on{opacity:1}
+.flash>div{background:rgba(10,10,12,.86);border:1px solid var(--gold3);border-radius:3vh;padding:4vh 6vw;text-align:center;box-shadow:0 2vh 8vh rgba(0,0,0,.6)}
+.flash .a{font-size:2.6vh;letter-spacing:.3em;text-transform:uppercase;color:var(--gold)}
+.flash .b{font-size:9vh;font-weight:650;margin-top:1vh}
+.hint{position:fixed;left:50%;bottom:1vh;transform:translateX(-50%);font-size:1.6vh;color:#555}
+@media (max-aspect-ratio:1/1){.mid{grid-template-columns:1fr}.side{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}.bl{font-size:8vh}.cd{font-size:16vh}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div class="brand"><div class="chip"></div><div><div class="title" id="title">Turnier</div><div class="sub" id="sub"></div></div></div>
+    <div class="now" id="now">--:--<small>Uhrzeit<span class="net" id="net"></span></small></div>
+  </div>
+  <div class="mid">
+    <div class="clock" id="clock">
+      <div class="paused">PAUSE</div>
+      <div class="lvl" id="lvl">Level 1</div>
+      <div class="bl" id="bl">100 / 200</div>
+      <div class="ante" id="ante"></div>
+      <div class="cd" id="cd">22:00</div>
+      <div class="bar"><i id="prog"></i></div>
+      <div class="nx" id="nx"></div>
+    </div>
+    <div class="side">
+      <div class="card"><div class="k">Spieler</div><div class="v" id="pl">0</div><div class="s" id="pls"></div></div>
+      <div class="card"><div class="k">Entries</div><div class="v" id="en">0</div><div class="s" id="ens"></div></div>
+      <div class="card gold" id="potCard"><div class="k">Pot</div><div class="v" id="pot">0 P</div><div class="s" id="pots"></div></div>
+      <div class="card"><div class="k">Ø Stack</div><div class="v" id="avg">–</div><div class="s" id="avgs"></div></div>
+    </div>
+  </div>
+  <div class="foot">
+    <div class="tick" id="tick"></div>
+    <div class="re" id="re"></div>
+  </div>
+</div>
+<div class="flash" id="flash"><div><div class="a" id="fa"></div><div class="b" id="fb"></div></div></div>
+<script>window.TURNIER_ROLE="tv";</script>
+<script src="core.js?v=1"></script>
+<script>
+(function(){
+const T=window.TURNIER,$=id=>document.getElementById(id);
+let lastI=null,seen=new Set(T.log().map(e=>e.id)),boot=Date.now();
+function flash(a,b){$("fa").textContent=a;$("fb").textContent=b;$("flash").classList.add("on");clearTimeout(flash.t);flash.t=setTimeout(()=>$("flash").classList.remove("on"),4500);}
+function render(){
+  const c=T.compute();
+  $("title").textContent=c.cfg.title;$("sub").textContent=c.cfg.sub;
+  $("now").firstChild.nodeValue=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
+  const brk=T.isBrk(c.lv);
+  $("clock").classList.toggle("brk",brk);$("clock").classList.toggle("stop",c.started&&!c.run);
+  $("lvl").textContent=brk?"Pause":"Level "+c.lvlN;
+  $("bl").textContent=brk?(c.lv.brk+" Minuten"):T.blinds(c.lv);
+  $("ante").innerHTML=brk?(c.lv.note||""):(c.lv.ante?"BB-Ante <b>"+T.fmt(c.lv.ante)+"</b>":"");
+  $("cd").textContent=c.started?T.mmss(c.left):T.mmss(c.dur);
+  $("cd").classList.toggle("warn",c.run&&c.left<60000);
+  $("prog").style.width=(c.started?100*(1-c.left/c.dur):0)+"%";
+  let nx="";if(c.next){nx=T.isBrk(c.next)?"Danach: <b>Pause "+c.next.brk+" Min</b>":"Nächstes Level: <b>"+T.blinds(c.next)+"</b>"+(c.next.ante?" · Ante "+T.fmt(c.next.ante):"");}
+  if(!c.started)nx="Startet gleich · "+nx;
+  if(c.toBreak!=null&&!T.isBrk(c.next))nx+=" · Pause in <b>"+T.mmss(c.toBreak)+"</b>";
+  $("nx").innerHTML=nx;
+  $("pl").innerHTML=c.inP.length+"<small> / "+c.players.length+"</small>";
+  const t1=c.inP.filter(p=>p.tisch==1).length,t2=c.inP.filter(p=>p.tisch==2).length;
+  $("pls").textContent=t2?"Tisch 1: "+t1+" · Tisch 2: "+t2:"noch im Turnier";
+  $("en").textContent=c.entries;$("ens").textContent=c.rebuys===1?"davon 1 Rebuy":"davon "+c.rebuys+" Rebuys";
+  $("potCard").style.display=c.cfg.showPot?"":"none";
+  $("pot").textContent=T.fmt(c.pot)+" P";$("pots").textContent=c.entries+" × "+c.cfg.pot+" P";
+  $("avg").textContent=c.avg?T.fmt(c.avg):"–";$("avgs").textContent=c.avg?(c.lv&&c.lv.bb&&!brk?Math.round(c.avg/c.lv.bb)+" Big Blinds":"Chips im Spiel: "+T.fmt(c.chips)):"Start "+T.fmt(c.cfg.stack);
+  $("re").innerHTML=c.reOpen?"Rebuys bis Ende <b>Level "+c.cfg.reBis+"</b>":"<b>Rebuys vorbei</b>";
+  const ev=c.hist.filter(e=>["entry","rebuy","ko"].includes(e.type)).slice(-4).reverse();
+  $("tick").innerHTML="";ev.forEach(e=>{const s=document.createElement("span");const em=document.createElement("em");em.textContent=T.hhmm(e.t);s.appendChild(em);s.appendChild(document.createTextNode(e.type==="ko"?"Knockout "+e.name+(e.from?" · "+e.from:""):e.type==="rebuy"?"Rebuy "+e.name:e.name+" ist dabei"));$("tick").appendChild(s);});
+  if(lastI!==null&&c.i!==lastI&&Date.now()-boot>3000)flash(T.isBrk(c.lv)?"Pause":"Level "+c.lvlN,T.isBrk(c.lv)?c.lv.brk+" Minuten":T.blinds(c.lv));
+  lastI=c.i;
+}
+T.onChange(()=>{const c=T.compute();if(Date.now()-boot>3000){c.hist.forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);if(e.type==="ko")flash("Knockout",e.name);else if(e.type==="rebuy")flash("Rebuy",e.name);});}else c.all.forEach(e=>seen.add(e.id));render();});
+T.onNet(n=>{$("net").classList.toggle("ok",n.ok);});
+/* Tastatur am Laptop: Leertaste Start/Pause, Pfeile Level */
+document.addEventListener("keydown",e=>{const c=T.compute();
+  if(e.code==="Space"){e.preventDefault();T.add(c.run?"pause":"start");}
+  else if(e.key==="ArrowRight")T.add("next");else if(e.key==="ArrowLeft")T.add("prev");
+  else if(e.key==="f"){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}});
+document.addEventListener("dblclick",()=>{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});});
+render();setInterval(render,250);
+})();
+</script>
+</body>
+</html>
