@@ -151,6 +151,7 @@ input:focus{border-color:var(--gold3)}
   <div class="sec" id="t2w"><h2 id="h2t">Tisch 2</h2><div class="list" id="t2"></div></div>
   <div class="sec"><h2 id="hout">Raus</h2><div class="list" id="tout"></div></div>
   <button class="btn add" id="entryB2" style="margin-top:14px">+ Spieler eintragen</button>
+  <button class="btn add" id="radB2">Glücksrad · Tisch 1 auslosen</button>
 </section>
 
 <section class="pg" id="pg2">
@@ -175,6 +176,7 @@ input:focus{border-color:var(--gold3)}
 </section>
 
 <section class="pg" id="pg4">
+  <button class="big" id="radB" style="width:100%;margin-bottom:8px;background:linear-gradient(180deg,#2f6bff,#173a99);color:#fff">Glücksrad · Tisch 1 auslosen<small>Pünktliche haben doppelte Chance</small></button>
   <button class="big rb" id="introB" style="width:100%">Spielervorstellung<small>alle Clips der Spieler von heute nacheinander</small></button>
   <button class="btn stopb" id="clipStop" style="width:100%;margin-top:8px">Clip stoppen</button>
   <div id="clipList"></div>
@@ -194,7 +196,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=7"></script>
+<script src="core.js?v=8"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -266,7 +268,7 @@ function entryFlow(pre){const c=T.compute();
   const have=new Set(c.players.map(p=>p.name.toLowerCase()));
   const chips=h("div",{cls:"chips"});T.CLUB.filter(n=>!have.has(n.toLowerCase())).forEach(n=>chips.appendChild(h("button",{on:{click:()=>{inp.value=n;mark();}}},n)));
   w.appendChild(chips);
-  let tisch=myT==="2"?2:1;
+  let tisch=myT==="2"?2:1;{const t1=(c.cfg.tisch1||[]).map(x=>x.toLowerCase());if(pre&&t1.length)tisch=t1.includes(String(pre).toLowerCase())?1:2;}
   const tb=h("div",{cls:"chips"});const t1=h("button",{on:{click:()=>{tisch=1;mark();}}},"Tisch 1"),t2=h("button",{on:{click:()=>{tisch=2;mark();}}},"Tisch 2");tb.append(t1,t2);
   w.appendChild(h("div",{cls:"lab"},"Tisch"));w.appendChild(tb);
   const info=h("div",{cls:"note"});w.appendChild(info);
@@ -394,6 +396,64 @@ $("introB").onclick=()=>{const t=today();const ids=[];const order=[...t];
 $("clipStop").onclick=()=>{act("clipstop");toast("Clip gestoppt");};
 loadClips();
 
+/* ---------- Glücksrad (Tim 21.12.): Tafel zeigt das Rad, das Handy zieht ---------- */
+const lc=s=>String(s||"").toLowerCase().trim();
+const isManu=n=>/^manu(el)?$/.test(lc(n));
+const isSchroeder=n=>/schr(ö|oe)der|^patrick$/.test(lc(n));
+function radState(){const all=T.log().slice().sort((a,b)=>a.t-b.t);let open=null,spins=[],closed=false;const und=new Set();
+  all.forEach(e=>{if(e.type==="undo")und.add(e.ref);else if(e.type==="redo")und.delete(e.ref);});
+  all.forEach(e=>{if(und.has(e.id))return;if(e.type==="wopen"){open=e;spins=[];closed=false;}else if(e.type==="spin"&&open)spins.push(e);else if(e.type==="wclose"&&open)closed=true;});
+  if(!open||closed)return null;const drawn=spins.map(s=>s.winner);return {open,spins,drawn,rest:(open.names||[]).filter(x=>!drawn.includes(x.n))};}
+function clipFor(n){const m=CLIPS.filter(x=>!Array.isArray(x.p)&&lc(x.p)===lc(n)||(lc(n)==="niki"&&lc(x.p)==="niklas"));return m.length?m[Math.floor(Math.random()*m.length)].id:"";}
+function radSheet(){const st=radState();if(st)return radRun(st);
+  const c=T.compute();const w=h("div");
+  const f1=h("input",{value:"Tim"}),f2=h("input",{value:"Max"});
+  w.appendChild(h("div",{cls:"lab",style:"margin-top:0"},"Fest an Tisch 1 (Dealer)"));w.appendChild(f1);
+  w.appendChild(h("div",{cls:"lab"},"Fest an Tisch 2 (Dealer)"));w.appendChild(f2);
+  const nIn=h("input",{type:"number",inputmode:"numeric",value:7});
+  w.appendChild(h("div",{cls:"lab"},"So oft zieht das Rad für Tisch 1"));w.appendChild(nIn);
+  w.appendChild(h("div",{cls:"lab"},"Wer ist da? (pünktlich = doppelte Chance)"));
+  const names=[];const seenN=new Set();c.players.map(p=>p.name).concat(c.pending).forEach(n=>{if(!seenN.has(lc(n))){seenN.add(lc(n));names.push(n);}});
+  const st0={};names.forEach(n=>st0[n]="da");
+  const box=h("div",{cls:"list"});w.appendChild(box);
+  const draw=()=>{box.innerHTML="";const fx=[lc(f1.value),lc(f2.value)];names.forEach(n=>{if(fx.includes(lc(n)))return;
+    const row=h("div",{cls:"it"},h("div",{cls:"nm"},n));const ch=h("div",{cls:"chips",style:"margin-top:0;flex:none"});
+    [["x2","pünktlich"],["da","da"],["weg","fehlt"]].forEach(([v,l])=>ch.appendChild(h("button",{cls:st0[n]===v?"on":"",style:"padding:7px 10px;font-size:13px",on:{click:()=>{st0[n]=v;draw();}}},l)));
+    row.appendChild(ch);box.appendChild(row);});};
+  f1.addEventListener("input",draw);f2.addEventListener("input",draw);draw();
+  const add=h("input",{placeholder:"Weiteren Namen hinzufügen + Enter"});add.addEventListener("keydown",e=>{if(e.key==="Enter"&&add.value.trim()){const n=add.value.trim();if(!seenN.has(lc(n))){seenN.add(lc(n));names.push(n);st0[n]="x2";}add.value="";draw();}});
+  w.appendChild(h("div",{style:"margin-top:8px"},add));
+  w.appendChild(h("button",{cls:"btn go",style:"width:100%;margin-top:14px;padding:18px;font-size:17px",on:{click:()=>{
+    const fx=[lc(f1.value),lc(f2.value)];const list=names.filter(n=>!fx.includes(lc(n))&&st0[n]!=="weg").map(n=>({n,x2:st0[n]==="x2"}));
+    const k=Math.max(1,Math.min(list.length,parseInt(nIn.value,10)||7));
+    if(!list.length){toast("Niemand im Rad");return;}
+    act("wopen",{names:list,t1n:k,fix1:f1.value.trim()?[f1.value.trim()]:[],fix2:f2.value.trim()?[f2.value.trim()]:[]});toast("Glücksrad ist auf der Tafel");radSheet();}}},"Rad auf der Tafel zeigen"));
+  sheet("Glücksrad · Tisch 1",w);
+}
+function radPick(st){const left=(st.open.t1n||7)-st.drawn.length;
+  const pool=[];st.rest.forEach(x=>{if(isManu(x.n))return;pool.push(x.n);if(x.x2)pool.push(x.n);});
+  const sch=st.rest.find(x=>isSchroeder(x.n));
+  if(sch&&left<=1)return sch.n;
+  if(sch&&Math.random()<1/Math.max(1,left))return sch.n;
+  const pool2=pool.filter(n=>!sch||n!==sch.n||true);
+  if(!pool2.length)return null;return pool2[Math.floor(Math.random()*pool2.length)];}
+function radRun(st){const o=st.open,k=o.t1n||7,full=st.drawn.length>=k;const w=h("div");
+  w.appendChild(h("div",{cls:"note",style:"margin-top:0"},"Tisch 1: "+(o.fix1||[]).concat(st.drawn).join(", ")));
+  w.appendChild(h("div",{cls:"note"},full?"Tisch 2: "+(o.fix2||[]).concat(st.rest.map(x=>x.n)).join(", "):"Noch im Rad: "+st.rest.map(x=>x.n+(x.x2?" ×2":"")).join(", ")));
+  if(!full){const last=st.spins[st.spins.length-1];const wait=last?Math.max(0,12000-(Date.now()-last.t)):0;
+    const b=h("button",{cls:"big",style:"width:100%;margin-top:14px;background:linear-gradient(180deg,#f0cd77,#c99a3c);color:#1a1205;font-size:26px;padding:26px"},"SPIN",h("small",null,"Ziehung "+(st.drawn.length+1)+" von "+k));
+    b.onclick=()=>{const s2=radState();if(!s2)return;const win=radPick(s2);if(!win){toast("Niemand mehr im Rad");return;}act("spin",{winner:win,clip:clipFor(win)});toast("Das Rad dreht …");setTimeout(radSheet,300);};
+    if(wait>0){b.style.opacity=".55";w.appendChild(h("div",{cls:"note"},"Tafel zeigt noch die letzte Ziehung (Clip läuft). Du kannst trotzdem drehen."));}
+    w.appendChild(b);}
+  else{w.appendChild(h("button",{cls:"btn go",style:"width:100%;margin-top:14px;padding:18px",on:{click:()=>{
+    const c=T.compute();const t1=(o.fix1||[]).concat(st.drawn);const t1l=t1.map(lc);
+    c.players.forEach(p=>{const want=t1l.includes(lc(p.name))?1:2;if(p.tisch!==want)T.add("move",{name:p.name,tisch:want});});
+    act("cfg",{set:{tisch1:t1}});act("wclose");close();toast("Tische übernommen");}}},"Tische übernehmen + Rad schließen"));}
+  if(st.spins.length)w.appendChild(h("button",{cls:"btn sm",style:"width:100%;margin-top:10px",on:{click:()=>{act("undo",{ref:st.spins[st.spins.length-1].id});toast("Letzte Ziehung zurückgenommen");setTimeout(radSheet,200);}}},"Letzte Ziehung zurücknehmen"));
+  w.appendChild(h("button",{cls:"btn sm",style:"width:100%;margin-top:8px",on:{click:()=>{act("wclose");close();toast("Glücksrad geschlossen");}}},"Rad schließen (abbrechen)"));
+  sheet("Glücksrad · Tisch 1",w);}
+$("radB").onclick=radSheet;$("radB2").onclick=radSheet;
+
 /* ---------- Anzeige ---------- */
 let lastSig="";
 function render(){
@@ -412,7 +472,7 @@ function render(){
   const sig=T.log().length+"|"+myT+"|"+c.i+"|"+document.querySelector(".tabs .on").dataset.p;
   if(sig===lastSig)return;lastSig=sig;
   const rec=$("recent");rec.innerHTML="";
-  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop","intro"].includes(e.type)).sort((a,b)=>b.t-a.t);
+  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop","intro","wopen","wclose"].includes(e.type)).sort((a,b)=>b.t-a.t);
   const vrow=(e,full)=>{const u=c.undone.has(e.id);return h("div",{cls:"it"+(u?" undone":"")},h("span",{cls:"tm"},T.hhmm(e.t)),h("div",{cls:"nm"},T.describe(e,c),e.by?h("small",null,e.by):null),
     u?h("button",{cls:"lnk",on:{click:()=>act("redo",{ref:e.id},"Wiederhergestellt")}},"zurückholen"):h("button",{cls:"lnk",on:{click:()=>act("undo",{ref:e.id},"Rückgängig")}},"rückgängig"));};
   acts.slice(0,5).forEach(e=>rec.appendChild(vrow(e)));if(!acts.length)rec.appendChild(h("div",{cls:"it"},h("div",{cls:"nm"},h("small",null,"Noch nichts passiert. Spieler eintragen, dann Start drücken."))));

@@ -21,7 +21,7 @@ const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
 const CFG0={title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true,
   /* 21.12. Tim: heute angemeldet (WhatsApp-Liste), werden in der App beim Bezahlen eingetragen */
-  angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Dede","Kevin","Marco"]};
+  angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Dede","Kevin","Marco","Max"]};
 const CLUB=["Simon","Linus","Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
 
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -152,7 +152,7 @@ function describe(e,c){
     case "next":return"Level vor";case "prev":return"Level zurück";case "setlevel":return`Level gesetzt (${levelNo(e.i)})`;
     case "addtime":return(e.ms>0?"+":"−")+Math.abs(Math.round(e.ms/60000))+" Min";case "settime":return"Restzeit gesetzt "+mmss(e.left);
     case "cfg":return"Einstellungen geändert";case "reset":return"Turnier zurückgesetzt";
-    case "clip":return"Clip "+(e.label||e.clip);case "clipstop":return"Clip gestoppt";case "intro":return"Spielervorstellung";case "undo":return"Rückgängig";case "redo":return"Wiederhergestellt";
+    case "clip":return"Clip "+(e.label||e.clip);case "clipstop":return"Clip gestoppt";case "intro":return"Spielervorstellung";case "wopen":return"Glücksrad geöffnet";case "spin":return"Glücksrad: "+e.winner+" an Tisch 1";case "wclose":return"Glücksrad geschlossen";case "undo":return"Rückgängig";case "redo":return"Wiederhergestellt";
   }return e.type;
 }
 let wl=null;async function wakeLock(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}
