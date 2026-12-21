@@ -121,6 +121,13 @@
    "p": "Max",
    "t": "Ski-Flucht vorm Bären",
    "src": "clips/max-1.mp4"
+  },
+  {
+   "id": "schroeder-1",
+   "p": "Schröder",
+   "t": "Der Schuss",
+   "src": "clips/schroeder-1.mp4",
+   "stumm": true
   }
  ],
  "archiv": [
