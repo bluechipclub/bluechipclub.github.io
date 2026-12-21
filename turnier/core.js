@@ -5,7 +5,7 @@
 (function(){
 "use strict";
 const Q=new URLSearchParams(location.search);
-const KEY=(Q.get("t")||"mc-2026-12-21").replace(/[^a-z0-9-]/gi,"").slice(0,40)||"mc-2026-12-21";
+const KEY=(Q.get("t")||"mc-2026-12-21-live").replace(/[^a-z0-9-]/gi,"").slice(0,40)||"mc-2026-12-21-live";
 const LS="bcc-turnier-"+KEY;
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 
