@@ -142,6 +142,7 @@ input:focus{border-color:var(--gold3)}
     <div class="st gold"><b id="sPot">0</b><span>Pot P</span></div>
     <div class="st red"><b id="sO">0</b><span>Offen P</span></div>
   </div>
+  <div class="sec" id="pendW"><h2 id="pendH">Angemeldet · noch nicht eingetragen</h2><div class="list" id="pend"></div></div>
   <div class="sec"><h2>Zuletzt</h2><div class="list vl" id="recent"></div></div>
 </section>
 
@@ -174,9 +175,10 @@ input:focus{border-color:var(--gold3)}
 </section>
 
 <section class="pg" id="pg4">
-  <button class="btn stopb" id="clipStop" style="width:100%">Clip stoppen</button>
+  <button class="big rb" id="introB" style="width:100%">Spielervorstellung<small>alle Clips der Spieler von heute nacheinander</small></button>
+  <button class="btn stopb" id="clipStop" style="width:100%;margin-top:8px">Clip stoppen</button>
   <div id="clipList"></div>
-  <div class="note">Der Clip läuft mit Ton auf dem Fernseher. Dafür einmal auf die Tafel klicken (Doppelklick für Vollbild reicht).</div>
+  <div class="note">Der Clip läuft mit Ton auf dem Fernseher. Dafür einmal auf die Tafel klicken (Doppelklick für Vollbild reicht). Klick auf den laufenden Clip am Fernseher schließt ihn (bei der Vorstellung: nächster Spieler).</div>
 </section>
 
 <nav class="tabs">
@@ -192,7 +194,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=4"></script>
+<script src="core.js?v=5"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -377,11 +379,18 @@ function loadClips(){fetch("/tafel/clips/clips.json?t="+Date.now(),{cache:"no-st
 function drawClips(){const c=T.compute();const here=new Set(c.players.map(p=>p.name.toLowerCase()));
   const box=$("clipList");box.innerHTML="";const by=new Map();
   CLIPS.forEach(x=>{const k=Array.isArray(x.p)?x.p.join(" & "):x.p;if(!by.has(k))by.set(k,[]);by.get(k).push(x);});
+  c.pending.forEach(n=>here.add(String(n).toLowerCase()));
   const isHere=k=>k.split(/\s*&\s*/).some(n=>here.has(n.toLowerCase())||(n==="Niki"&&here.has("niklas"))||(n==="Niklas"&&here.has("niki")));
   const keys=[...by.keys()].sort((a,b)=>(isHere(b)?1:0)-(isHere(a)?1:0)||a.localeCompare(b,"de"));
   keys.forEach(k=>{box.appendChild(h("div",{cls:"lab"},k+(isHere(k)?" · heute dabei":"")));const g=h("div",{cls:"cg"});
     by.get(k).forEach(x=>g.appendChild(h("button",{on:{click:()=>{act("clip",{clip:x.id,label:k+" · "+x.t});toast("Clip „"+x.t+"“ läuft auf der Tafel");}}},x.t,h("small",null,k))));box.appendChild(g);});
   if(!CLIPS.length)box.appendChild(h("div",{cls:"note"},"Noch keine Clips."));}
+const today=()=>{const c=T.compute();return new Set(c.players.map(p=>p.name.toLowerCase()).concat(c.pending.map(n=>String(n).toLowerCase())));};
+const alias=n=>{n=n.toLowerCase();return n==="niki"?"niklas":n;};
+$("introB").onclick=()=>{const t=today();const ids=[];const order=[...t];
+  order.forEach(n=>CLIPS.forEach(x=>{const ps=(Array.isArray(x.p)?x.p:String(x.p).split(/\s*&\s*/)).map(alias);if(ps[0]===alias(n)&&ps.every(q=>t.has(q)||(q==="niklas"&&t.has("niki")))&&!ids.includes(x.id))ids.push(x.id);}));
+  if(!ids.length){toast("Keine Clips für die Spieler von heute");return;}
+  act("intro",{ids});toast("Spielervorstellung: "+ids.length+" Clips laufen auf der Tafel");};
 $("clipStop").onclick=()=>{act("clipstop");toast("Clip gestoppt");};
 loadClips();
 
@@ -403,7 +412,7 @@ function render(){
   const sig=T.log().length+"|"+myT+"|"+c.i+"|"+document.querySelector(".tabs .on").dataset.p;
   if(sig===lastSig)return;lastSig=sig;
   const rec=$("recent");rec.innerHTML="";
-  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop"].includes(e.type)).sort((a,b)=>b.t-a.t);
+  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop","intro"].includes(e.type)).sort((a,b)=>b.t-a.t);
   const vrow=(e,full)=>{const u=c.undone.has(e.id);return h("div",{cls:"it"+(u?" undone":"")},h("span",{cls:"tm"},T.hhmm(e.t)),h("div",{cls:"nm"},T.describe(e,c),e.by?h("small",null,e.by):null),
     u?h("button",{cls:"lnk",on:{click:()=>act("redo",{ref:e.id},"Wiederhergestellt")}},"zurückholen"):h("button",{cls:"lnk",on:{click:()=>act("undo",{ref:e.id},"Rückgängig")}},"rückgängig"));};
   acts.slice(0,5).forEach(e=>rec.appendChild(vrow(e)));if(!acts.length)rec.appendChild(h("div",{cls:"it"},h("div",{cls:"nm"},h("small",null,"Noch nichts passiert. Spieler eintragen, dann Start drücken."))));
@@ -415,6 +424,8 @@ function render(){
   $("h1t").textContent="Tisch 1 · "+i1.length;$("h2t").textContent="Tisch 2 · "+i2.length;$("hout").textContent="Raus · "+c.outP.length;
   fill("t1",i1,"Niemand");fill("t2",i2,"Niemand");fill("tout",c.outP,"Noch niemand raus");
   if(myT==="2"){$("pg1").insertBefore($("t2w"),$("pg1").firstElementChild);}
+  const pd=$("pend");pd.innerHTML="";$("pendW").style.display=c.pending.length?"":"none";$("pendH").textContent="Angemeldet · noch nicht eingetragen · "+c.pending.length;
+  c.pending.forEach(n=>pd.appendChild(h("button",{cls:"it",on:{click:()=>entryFlow(n)}},h("div",{cls:"nm"},n,h("small",null,"antippen: Tisch + bar/offen")),h("span",{cls:"bd g"},"eintragen"))));
   /* Abrechnung */
   $("aE").textContent=c.entries;$("aPot").textContent=T.fmt(c.pot)+" P";$("aBar").textContent=T.fmt(c.bar)+" P";$("aOff").textContent=T.fmt(c.offen)+" P";
   $("aFee").textContent=c.players.length+" Spieler · "+c.rebuys+" Rebuys · Anteil Tim "+c.fees+" P (Pot + Anteil Tim = "+(c.pot+c.fees)+" P = bar + offen)";
