@@ -134,7 +134,7 @@ function play(id){
   clearTimeout(play.slow);play.slow=setTimeout(()=>{if(cur===x&&pv.readyState<3)ld.querySelector("small").textContent="Netz ist langsam – Clip kommt gleich";},6000);
   ld.querySelector("small").textContent="";
 }
-window.clipStop=stop;
+window.clipStop=stop;window.clipPlaying=()=>!!cur;window.clipHas=id=>!!CL[id];
 window.clipCmd=function(c){
   if(c._ts&&Date.now()/1000-c._ts>30)return;   // a tap from long ago (reconnect) is not played
   if(c.op==="clipstop"){stop();return;}
