@@ -19,7 +19,7 @@ const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100
  {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},{sb:50000,bb:100000,ante:100000}
 ];
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
-const CFG0={title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true,
+const CFG0={fixPause:"21:00",fixMin:10,title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true,
   /* 21.12. Tim: heute angemeldet (WhatsApp-Liste), werden in der App beim Bezahlen eingetragen */
   angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Dede","Kevin","Marco","Max"]};
 const CLUB=["Simon","Linus","Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
@@ -90,7 +90,11 @@ function compute(now){
   const dur=i=>{const l=LEVELS_[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
   const last=LEVELS_.length-1;
   const ck={i:0,run:false,anchor:0,into:0,started:false,startedAt:0};
-  const norm=t=>{if(ck.run){let el=ck.into+(t-ck.anchor);while(el>=dur(ck.i)&&ck.i<last){el-=dur(ck.i);ck.i++;}ck.into=Math.min(el,dur(ck.i));ck.anchor=t;}};
+  /* feste Pause nach Uhrzeit (Tim 21.12.: 21 Uhr, 10 Min, egal welches Level): Levelzeit steht in dem Fenster */
+  let W0=0,W1=0;const fpm=String(cfg.fixPause||"").match(/^(\d{1,2}):(\d{2})$/);
+  if(fpm&&+cfg.fixMin>0){const st=evs.find(e=>e.type==="start");const d=new Date(st?st.t:now);d.setHours(+fpm[1],+fpm[2],0,0);W0=+d;W1=W0+(+cfg.fixMin)*60000;}
+  const ov=(a,b)=>W1?Math.max(0,Math.min(b,W1)-Math.max(a,W0)):0;
+  const norm=t=>{if(ck.run){let el=ck.into+(t-ck.anchor)-ov(ck.anchor,t);while(el>=dur(ck.i)&&ck.i<last){el-=dur(ck.i);ck.i++;}ck.into=Math.min(el,dur(ck.i));ck.anchor=t;}};
   const P=new Map(),order=[];const hist=[];
   const pl=n=>P.get(String(n||"").trim().toLowerCase());
   evs.forEach(e=>{
@@ -118,7 +122,8 @@ function compute(now){
     hist.push(e);
   });
   norm(now);
-  const i=ck.i,lv=LEVELS_[i],left=Math.max(0,dur(i)-ck.into);
+  const fix=!!(W1&&ck.run&&now>=W0&&now<W1);
+  const i=ck.i,lv=fix?{brk:+cfg.fixMin,note:"Feste Pause · "+cfg.fixPause+" Uhr",fix:true}:LEVELS_[i],left=fix?W1-now:Math.max(0,dur(i)-ck.into);
   const players=order.map(k=>P.get(k));
   const inP=players.filter(p=>p.in),outP=players.filter(p=>!p.in).sort((a,b)=>b.outAt-a.outAt);
   outP.forEach((p,k)=>{p.place=inP.length+k+1;});
@@ -126,11 +131,12 @@ function compute(now){
   let entries=0,rebuys=0,pot=0,fees=0,bar=0,offen=0;
   players.forEach(p=>{p.bar=0;p.offen=0;p.buys.forEach(b=>{entries++;if(b.kind==="Rebuy")rebuys++;pot+=b.pot;fees+=b.fee;const amt=b.pot+b.fee;if(b.pay==="offen"){p.offen+=amt;offen+=amt;}else{p.bar+=amt;bar+=amt;}});});
   /* nächste Pause */
-  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS_.length;k++){if(isBrk(LEVELS_[k])){toBreak=ms;break;}ms+=dur(k);}}
+  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS_.length;k++){if(isBrk(LEVELS_[k])){toBreak=ms;break;}ms+=dur(k);}
+    if(W1&&ck.run&&now<W0&&(toBreak==null||W0-now<toBreak))toBreak=W0-now;}
   const lvlN=levelNo(i);
   const reOpen=isBrk(lv)?lvlN<cfg.reBis:lvlN<=cfg.reBis;
   const have=new Set(players.map(p=>p.name.toLowerCase()));const pending=(cfg.angemeldet||[]).filter(n=>!have.has(String(n).toLowerCase()));
-  return {pending,cfg,i,lv,lvlN,left,dur:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:LEVELS_[i+1]||null,nextN:levelNo(i+1),
+  return {fix,fixW0:W0,pending,cfg,i,lv,lvlN,left,dur:fix?(+cfg.fixMin)*60000:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:fix?LEVELS_[i]:(LEVELS_[i+1]||null),nextN:fix?levelNo(i):levelNo(i+1),
     players,inP,outP,entries,rebuys,pot,fees,bar,offen,toBreak,reOpen,hist,undone,all,
     avg:inP.length?Math.round(cfg.stack*entries/inP.length):0,chips:cfg.stack*entries};
 }

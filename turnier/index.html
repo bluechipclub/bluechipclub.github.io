@@ -89,7 +89,7 @@ body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#
 </div>
 <div class="flash" id="flash"><div><div class="a" id="fa"></div><div class="b" id="fb"></div></div></div>
 <script>window.TURNIER_ROLE="tv";</script>
-<script src="core.js?v=9"></script>
+<script src="core.js?v=10"></script>
 <script src="clips.js?v=2"></script>
 <script src="rad.js?v=2"></script>
 <script>
@@ -98,7 +98,7 @@ const T=window.TURNIER,$=id=>document.getElementById(id);
 /* Spielervorstellung: Clips nacheinander; Klick auf den Clip = nächster, „Clip stoppen“ in der App = Ende */
 let introQ=[];function introNext(){if(!introQ.length||(window.clipPlaying&&window.clipPlaying()))return;const id=introQ.shift();window.clipCmd({op:"clip",id});}
 setInterval(()=>{if(introQ.length&&window.clipPlaying&&!window.clipPlaying())introNext();},700);
-let lastI=null,seen=new Set(T.log().map(e=>e.id)),boot=Date.now();
+let lastFix=null,lastI=null,seen=new Set(T.log().map(e=>e.id)),boot=Date.now();
 function flash(a,b){$("fa").textContent=a;$("fb").textContent=b;$("flash").classList.add("on");clearTimeout(flash.t);flash.t=setTimeout(()=>$("flash").classList.remove("on"),4500);}
 function render(){
   const c=T.compute();window.S={players:c.players};
@@ -127,6 +127,7 @@ function render(){
   const ev=c.hist.filter(e=>["entry","rebuy","ko"].includes(e.type)).slice(-4).reverse();
   $("tick").innerHTML="";ev.forEach(e=>{const s=document.createElement("span");const em=document.createElement("em");em.textContent=T.hhmm(e.t);s.appendChild(em);s.appendChild(document.createTextNode(e.type==="ko"?"Knockout "+e.name+(e.from?" · "+e.from:""):e.type==="rebuy"?"Rebuy "+e.name:e.name+" ist dabei"));$("tick").appendChild(s);});
   if(lastI!==null&&c.i!==lastI&&Date.now()-boot>3000)flash(T.isBrk(c.lv)?"Pause":"Level "+c.lvlN,T.isBrk(c.lv)?c.lv.brk+" Minuten":T.blinds(c.lv));
+  if(lastFix!==null&&c.fix&&!lastFix)flash("Pause",c.lv.brk+" Minuten");lastFix=c.fix;
   lastI=c.i;
 }
 T.onChange(()=>{const c=T.compute();if(Date.now()-boot>3000){c.all.forEach(e=>{if(seen.has(e.id))return;if(e.type==="clip"||e.type==="clipstop"){seen.add(e.id);if(Date.now()-e.t<30000&&window.clipCmd){introQ=[];window.clipCmd({op:e.type,id:e.clip});}}
