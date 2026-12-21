@@ -196,7 +196,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=10"></script>
+<script src="core.js?v=11"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -322,7 +322,7 @@ function settings(){const c=T.compute(),cf=c.cfg;const w=h("div");
     const nl=T.parseLevels(lt.value);if(nl.length&&T.levelsText(nl)!==T.levelsText(T.levels()))set.levels=nl;
     if(Object.keys(set).length)act("cfg",{set},"Einstellungen gespeichert");close();}}},"Speichern"));
   w.appendChild(h("div",{cls:"lab"},"Tafel für den Fernseher"));
-  const tv=location.origin+location.pathname.replace(/app\.html$/,"")+(T.KEY!=="mc-2026-12-21"?"?t="+T.KEY:"");
+  const tv=location.origin+location.pathname.replace(/app\.html$/,"")+(T.KEY!=="mc-2026-12-21-live"?"?t="+T.KEY:"");
   w.appendChild(h("div",{cls:"note",style:"margin-top:0;word-break:break-all"},tv+"  (am Laptop: Leertaste = Start/Pause, Pfeile = Level, Doppelklick = Vollbild)"));
   w.appendChild(h("div",{cls:"lab"},"Neu anfangen"));
   const hb=h("button",{cls:"btn stopb hold",style:"width:100%"},h("i"),"Gedrückt halten: Turnier zurücksetzen");let ht=null;
