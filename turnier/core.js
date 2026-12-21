@@ -10,17 +10,16 @@ const LS="bcc-turnier-"+KEY;
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 
 /* Blinds wie die große Tafel (fest seit 10.12.: L8 800/1600, L9 1000/2000) */
-const LEVELS=[
- {sb:100,bb:200},{sb:200,bb:300},{sb:200,bb:400,ante:400},{sb:300,bb:600,ante:600},{sb:400,bb:800,ante:800},
+const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100er-Chips, 22-Min-Level */
+ {sb:500,bb:1000},{sb:1000,bb:1500},{sb:1000,bb:2000,ante:2000},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},
  {brk:10,note:"Pause · Rebuys möglich"},
- {sb:500,bb:1000,ante:1000},{sb:600,bb:1200,ante:1200},{sb:800,bb:1600,ante:1600},
- {brk:10,note:"Rebuys vorbei · 100er hochtauschen"},
- {sb:1000,bb:2000,ante:2000},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},
- {sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},
- {sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:15000,bb:30000,ante:30000},{sb:20000,bb:40000,ante:40000}
+ {sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},
+ {brk:10,note:""},
+ {sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:15000,bb:30000,ante:30000},
+ {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},{sb:50000,bb:100000,ante:100000}
 ];
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
-const CFG0={title:"Monday Classic",sub:"Blue Chip Club · 25.000 Chips · BB-Ante ab Level 3",min:22,stack:25000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true};
+const CFG0={title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true};
 const CLUB=["Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
 
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -69,7 +68,13 @@ function add(type,data){
 
 /* ---------- Ausrechnen ---------- */
 const isBrk=l=>!!(l&&l.brk);
-function levelNo(i){let n=0;for(let k=0;k<=i&&k<LEVELS.length;k++)if(!isBrk(LEVELS[k]))n++;return n;}
+let CUR=LEVELS; /* aktuelle Blindstruktur (Standard oder aus den Einstellungen) */
+function levelNo(i){let n=0;for(let k=0;k<=i&&k<CUR.length;k++)if(!isBrk(CUR[k]))n++;return n;}
+/* Blinds als Text: eine Zeile pro Level, „100/200“ oder „200/400/400“ (mit Ante), „Pause 10 Text“ */
+function parseLevels(txt){const out=[];String(txt||"").split(/\n/).forEach(z=>{z=z.trim();if(!z)return;
+  const b=z.match(/^pause\s*(\d+)?\s*(.*)$/i);if(b){out.push({brk:Math.max(1,+(b[1]||10)),note:(b[2]||"").replace(/^[·:\-\s]+/,"")});return;}
+  const n=(z.replace(/\./g,"").match(/\d+/g)||[]).map(Number);if(n.length>=2&&n[0]>0&&n[1]>0){const l={sb:n[0],bb:n[1]};if(n[2])l.ante=n[2];out.push(l);}});return out;}
+function levelsText(L){return L.map(l=>isBrk(l)?"Pause "+l.brk+(l.note?" "+l.note:""):l.sb+"/"+l.bb+(l.ante?"/"+l.ante:"")).join("\n");}
 function compute(now){
   now=now||Date.now();
   const all=[...LOG.values()].sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
@@ -79,8 +84,9 @@ function compute(now){
   let resetAt=0;all.forEach(e=>{if(e.type==="reset"&&!undone.has(e.id))resetAt=Math.max(resetAt,e.t);});
   const evs=all.filter(e=>!undone.has(e.id)&&e.t>=resetAt&&e.type!=="undo"&&e.type!=="redo"&&e.type!=="reset");
   const cfg=Object.assign({},CFG0);evs.forEach(e=>{if(e.type==="cfg")Object.assign(cfg,e.set||{});});
-  const dur=i=>{const l=LEVELS[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
-  const last=LEVELS.length-1;
+  CUR=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:LEVELS;const LEVELS_=CUR;
+  const dur=i=>{const l=LEVELS_[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
+  const last=LEVELS_.length-1;
   const ck={i:0,run:false,anchor:0,into:0,started:false,startedAt:0};
   const norm=t=>{if(ck.run){let el=ck.into+(t-ck.anchor);while(el>=dur(ck.i)&&ck.i<last){el-=dur(ck.i);ck.i++;}ck.into=Math.min(el,dur(ck.i));ck.anchor=t;}};
   const P=new Map(),order=[];const hist=[];
@@ -110,7 +116,7 @@ function compute(now){
     hist.push(e);
   });
   norm(now);
-  const i=ck.i,lv=LEVELS[i],left=Math.max(0,dur(i)-ck.into);
+  const i=ck.i,lv=LEVELS_[i],left=Math.max(0,dur(i)-ck.into);
   const players=order.map(k=>P.get(k));
   const inP=players.filter(p=>p.in),outP=players.filter(p=>!p.in).sort((a,b)=>b.outAt-a.outAt);
   outP.forEach((p,k)=>{p.place=inP.length+k+1;});
@@ -118,10 +124,10 @@ function compute(now){
   let entries=0,rebuys=0,pot=0,fees=0,bar=0,offen=0;
   players.forEach(p=>{p.bar=0;p.offen=0;p.buys.forEach(b=>{entries++;if(b.kind==="Rebuy")rebuys++;pot+=b.pot;fees+=b.fee;const amt=b.pot+b.fee;if(b.pay==="offen"){p.offen+=amt;offen+=amt;}else{p.bar+=amt;bar+=amt;}});});
   /* nächste Pause */
-  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS.length;k++){if(isBrk(LEVELS[k])){toBreak=ms;break;}ms+=dur(k);}}
+  let toBreak=null;if(!isBrk(lv)){let ms=left;for(let k=i+1;k<LEVELS_.length;k++){if(isBrk(LEVELS_[k])){toBreak=ms;break;}ms+=dur(k);}}
   const lvlN=levelNo(i);
   const reOpen=isBrk(lv)?lvlN<cfg.reBis:lvlN<=cfg.reBis;
-  return {cfg,i,lv,lvlN,left,dur:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:LEVELS[i+1]||null,nextN:levelNo(i+1),
+  return {cfg,i,lv,lvlN,left,dur:dur(i),run:ck.run,started:ck.started,startedAt:ck.startedAt,next:LEVELS_[i+1]||null,nextN:levelNo(i+1),
     players,inP,outP,entries,rebuys,pot,fees,bar,offen,toBreak,reOpen,hist,undone,all,
     avg:inP.length?Math.round(cfg.stack*entries/inP.length):0,chips:cfg.stack*entries};
 }
@@ -149,7 +155,7 @@ function describe(e,c){
 let wl=null;async function wakeLock(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}
 document.addEventListener("visibilitychange",wakeLock);document.addEventListener("pointerdown",wakeLock,{once:true});wakeLock();
 
-window.TURNIER={KEY,DEV,LEVELS,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
+window.TURNIER={KEY,DEV,LEVELS,levels:()=>CUR,parseLevels,levelsText,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
   fmt,mmss,hhmm,blinds,describe,levelNo,isBrk,log:()=>[...LOG.values()]};
 connect();
 })();

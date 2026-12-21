@@ -182,7 +182,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=1"></script>
+<script src="core.js?v=3"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -289,7 +289,7 @@ function settings(){const c=T.compute(),cf=c.cfg;const w=h("div");
   w.appendChild(h("div",{cls:"lab",style:"margin-top:0"},"Dieses Handy managt"));
   const wb=h("div",{cls:"chips"});[["1","Tisch 1"],["2","Tisch 2"],["0","Beide / Leitung"]].forEach(([v,l])=>wb.appendChild(h("button",{cls:myT===v?"on":"",on:{click:()=>{setWho(v);settings();}}},l)));w.appendChild(wb);
   w.appendChild(h("div",{cls:"lab"},"Level direkt wählen"));
-  const sel=h("select");T.LEVELS.forEach((l,i)=>{const o=h("option",{value:i},T.isBrk(l)?"Pause ("+l.brk+" Min)":"Level "+T.levelNo(i)+" · "+T.blinds(l));if(i===c.i)o.selected=true;sel.appendChild(o);});
+  const sel=h("select");T.levels().forEach((l,i)=>{const o=h("option",{value:i},T.isBrk(l)?"Pause ("+l.brk+" Min)":"Level "+T.levelNo(i)+" · "+T.blinds(l));if(i===c.i)o.selected=true;sel.appendChild(o);});
   sel.addEventListener("change",()=>{act("setlevel",{i:+sel.value},"Level gesetzt");});w.appendChild(sel);
   w.appendChild(h("div",{cls:"lab"},"Restzeit dieses Levels (Minuten)"));
   const rt=h("input",{type:"number",inputmode:"decimal",value:Math.ceil(c.left/60000)});
@@ -297,9 +297,14 @@ function settings(){const c=T.compute(),cf=c.cfg;const w=h("div");
   const fld=(lab,key,type)=>{const i=h("input",{type:type||"text",value:cf[key],inputmode:type==="number"?"numeric":"text"});w.appendChild(h("div",{cls:"lab"},lab));w.appendChild(i);return()=>{let v=i.value.trim();if(type==="number")v=+v;return v;};};
   const g={title:fld("Turniername","title"),sub:fld("Untertitel auf der Tafel","sub"),min:fld("Minuten pro Level","min","number"),stack:fld("Startstack","stack","number"),
     pot:fld("Pot pro Entry/Rebuy (P)","pot","number"),fee:fld("Anteil Tim pro Erst-Entry (P)","fee","number"),reBis:fld("Rebuys bis Ende Level","reBis","number")};
+  w.appendChild(h("div",{cls:"lab"},"Blinds (eine Zeile pro Level)"));
+  const lt=h("textarea",{rows:12,style:"font:14px 'Geist Mono',monospace;width:100%;background:var(--s2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px"});lt.value=T.levelsText(T.levels());w.appendChild(lt);
+  w.appendChild(h("div",{cls:"note",style:"margin-top:6px"},"Small/Big oder Small/Big/Ante, z. B. 300/600/600. Pause: „Pause 10 Rebuys vorbei“. Wird mit „Speichern“ übernommen."));
+  const std=h("button",{cls:"btn sm",style:"width:100%;margin-top:8px",on:{click:()=>{lt.value=T.levelsText(T.LEVELS);}}},"Standard-Blinds wiederherstellen");w.appendChild(std);
   let showPot=cf.showPot;const sp=h("div",{cls:"chips"});const spB=[h("button",{on:{click:()=>{showPot=true;m();}}},"Pot auf Tafel zeigen"),h("button",{on:{click:()=>{showPot=false;m();}}},"Pot verstecken")];sp.append(...spB);
   const m=()=>{spB[0].classList.toggle("on",showPot);spB[1].classList.toggle("on",!showPot);};m();w.appendChild(sp);
   w.appendChild(h("button",{cls:"btn go",style:"width:100%;margin-top:14px",on:{click:()=>{const set={};for(const k in g){const v=g[k]();if(v!==""&&v!==cf[k]&&!(typeof v==="number"&&!(v>=0)))set[k]=v;}if(showPot!==cf.showPot)set.showPot=showPot;
+    const nl=T.parseLevels(lt.value);if(nl.length&&T.levelsText(nl)!==T.levelsText(T.levels()))set.levels=nl;
     if(Object.keys(set).length)act("cfg",{set},"Einstellungen gespeichert");close();}}},"Speichern"));
   w.appendChild(h("div",{cls:"lab"},"Tafel für den Fernseher"));
   const tv=location.origin+location.pathname.replace(/app\.html$/,"")+(T.KEY!=="mc-2026-12-21"?"?t="+T.KEY:"");
