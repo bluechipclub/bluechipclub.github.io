@@ -196,7 +196,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=8"></script>
+<script src="core.js?v=9"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -449,6 +449,7 @@ function radRun(st){const o=st.open,k=o.t1n||7,full=st.drawn.length>=k;const w=h
     const c=T.compute();const t1=(o.fix1||[]).concat(st.drawn);const t1l=t1.map(lc);
     c.players.forEach(p=>{const want=t1l.includes(lc(p.name))?1:2;if(p.tisch!==want)T.add("move",{name:p.name,tisch:want});});
     act("cfg",{set:{tisch1:t1}});act("wclose");close();toast("Tische übernommen");}}},"Tische übernehmen + Rad schließen"));}
+  w.appendChild(h("button",{cls:"btn",style:"width:100%;margin-top:10px;padding:16px;font-size:17px",on:{click:()=>{act("skip");toast("Skip");}}},"Skip ⏭"));
   if(st.spins.length)w.appendChild(h("button",{cls:"btn sm",style:"width:100%;margin-top:10px",on:{click:()=>{act("undo",{ref:st.spins[st.spins.length-1].id});toast("Letzte Ziehung zurückgenommen");setTimeout(radSheet,200);}}},"Letzte Ziehung zurücknehmen"));
   w.appendChild(h("button",{cls:"btn sm",style:"width:100%;margin-top:8px",on:{click:()=>{act("wclose");close();toast("Glücksrad geschlossen");}}},"Rad schließen (abbrechen)"));
   sheet("Glücksrad · Tisch 1",w);}
@@ -472,7 +473,7 @@ function render(){
   const sig=T.log().length+"|"+myT+"|"+c.i+"|"+document.querySelector(".tabs .on").dataset.p;
   if(sig===lastSig)return;lastSig=sig;
   const rec=$("recent");rec.innerHTML="";
-  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop","intro","wopen","wclose"].includes(e.type)).sort((a,b)=>b.t-a.t);
+  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop","intro","wopen","wclose","skip"].includes(e.type)).sort((a,b)=>b.t-a.t);
   const vrow=(e,full)=>{const u=c.undone.has(e.id);return h("div",{cls:"it"+(u?" undone":"")},h("span",{cls:"tm"},T.hhmm(e.t)),h("div",{cls:"nm"},T.describe(e,c),e.by?h("small",null,e.by):null),
     u?h("button",{cls:"lnk",on:{click:()=>act("redo",{ref:e.id},"Wiederhergestellt")}},"zurückholen"):h("button",{cls:"lnk",on:{click:()=>act("undo",{ref:e.id},"Rückgängig")}},"rückgängig"));};
   acts.slice(0,5).forEach(e=>rec.appendChild(vrow(e)));if(!acts.length)rec.appendChild(h("div",{cls:"it"},h("div",{cls:"nm"},h("small",null,"Noch nichts passiert. Spieler eintragen, dann Start drücken."))));
