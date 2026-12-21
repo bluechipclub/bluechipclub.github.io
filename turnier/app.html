@@ -196,7 +196,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=9"></script>
+<script src="core.js?v=10"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -310,7 +310,8 @@ function settings(){const c=T.compute(),cf=c.cfg;const w=h("div");
   w.appendChild(h("div",{style:"display:flex;gap:8px"},rt,h("button",{cls:"btn",style:"flex:none;padding:12px 16px",on:{click:()=>{const m=parseFloat(String(rt.value).replace(",","."));if(m>0){act("settime",{left:Math.round(m*60000)},"Restzeit "+m+" Min");close();}}}},"Setzen")));
   const fld=(lab,key,type)=>{const i=h("input",{type:type||"text",value:cf[key],inputmode:type==="number"?"numeric":"text"});w.appendChild(h("div",{cls:"lab"},lab));w.appendChild(i);return()=>{let v=i.value.trim();if(type==="number")v=+v;return v;};};
   const g={title:fld("Turniername","title"),sub:fld("Untertitel auf der Tafel","sub"),min:fld("Minuten pro Level","min","number"),stack:fld("Startstack","stack","number"),
-    pot:fld("Pot pro Entry/Rebuy (P)","pot","number"),fee:fld("Anteil Tim pro Erst-Entry (P)","fee","number"),reBis:fld("Rebuys bis Ende Level","reBis","number")};
+    pot:fld("Pot pro Entry/Rebuy (P)","pot","number"),fee:fld("Anteil Tim pro Erst-Entry (P)","fee","number"),reBis:fld("Rebuys bis Ende Level","reBis","number"),
+    fixPause:fld("Feste Pause um (Uhrzeit, z. B. 21:00, leer = keine)","fixPause"),fixMin:fld("Feste Pause Minuten","fixMin","number")};
   w.appendChild(h("div",{cls:"lab"},"Blinds (eine Zeile pro Level)"));
   const lt=h("textarea",{rows:12,style:"font:14px 'Geist Mono',monospace;width:100%;background:var(--s2);color:var(--fg);border:1px solid var(--line);border-radius:12px;padding:12px"});lt.value=T.levelsText(T.levels());w.appendChild(lt);
   w.appendChild(h("div",{cls:"note",style:"margin-top:6px"},"Small/Big oder Small/Big/Ante, z. B. 300/600/600. Pause: „Pause 10 Rebuys vorbei“. Wird mit „Speichern“ übernommen."));
