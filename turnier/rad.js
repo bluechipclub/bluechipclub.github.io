@@ -43,7 +43,7 @@ const css=document.createElement("style");css.textContent=`
 const el=document.createElement("div");el.id="rad";el.innerHTML='<div class="ttl">Blue Chip Club · Auslosung</div><div class="sub" id="radSub">Wer kommt an Tisch 1?</div><div class="col c1"><h3>Tisch 1</h3><ul id="radT1"></ul></div><div class="col c2"><h3>Tisch 2</h3><ul id="radT2"></ul></div><div class="rw"><div class="pin"></div><canvas id="radCv" width="1200" height="1200"></canvas><div class="hub"></div></div><canvas class="burst" id="radBurst"></canvas><div class="win" id="radWin"><div class="box"><div class="walk" id="radImg"></div><div class="pop"><div class="ey">Tisch 1</div><div class="nm" id="radNm"></div><div class="tb">Platz am Tisch 1</div></div></div></div><div class="done" id="radDone"></div>';
 document.body.appendChild(el);
 const cv=el.querySelector("#radCv"),cx=cv.getContext("2d");
-let segs=[],rot=0,anim=null,state=null,seen=new Set(),boot=Date.now();
+let skipF=false,revealT=null,curEv=null,segs=[],rot=0,anim=null,state=null,seen=new Set(),boot=Date.now();
 
 function draw(){
   const W=cv.width,R=W/2-14;cx.clearRect(0,0,W,W);cx.save();cx.translate(W/2,W/2);
@@ -102,26 +102,30 @@ function spinTo(st,ev){
   target=rot-base+target;while(target<rot+2*Math.PI*6)target+=2*Math.PI;
   const from=rot,dur=6500,t0=performance.now();
   const ease=t=>1-Math.pow(1-t,4);
-  anim=true;
-  const step=now=>{const t=Math.min(1,(now-t0)/dur);rot=from+(target-from)*ease(t);draw();if(t<1)requestAnimationFrame(step);else{rot=target;reveal(ev);}};
+  anim=true;skipF=false;
+  const step=now=>{let t=Math.min(1,(now-t0)/dur);if(skipF)t=1;rot=from+(target-from)*ease(t);draw();if(t<1)requestAnimationFrame(step);else{rot=target;reveal(ev);}};
   requestAnimationFrame(step);
 }
 function reveal(ev){
   const w=el.querySelector("#radWin"),box=el.querySelector("#radImg");box.innerHTML="";
   const im=img(ev.winner);if(im){const i=document.createElement("img");i.src=im.src;if(!im.fig)i.className="av";box.appendChild(i);}
   el.querySelector("#radNm").textContent=ev.winner;
-  w.classList.add("on");burst();
+  w.classList.add("on");burst();curEv=ev;
   const st=derive();if(st)showLists(st,true);
-  setTimeout(()=>{w.classList.remove("on");anim=null;
+  const fin=withClip=>{clearTimeout(revealT);if(curEv!==ev)return;curEv=null;w.classList.remove("on");anim=null;
     const st2=derive();render(st2);
     /* danach der Clip des Spielers (falls vorhanden) */
-    if(ev.clip&&window.clipCmd)window.clipCmd({op:"clip",id:ev.clip});
-  },5200);
+    if(withClip&&ev.clip&&window.clipCmd)window.clipCmd({op:"clip",id:ev.clip});};
+  const skipped=skipF;skipF=false;revealFin=fin;revealT=setTimeout(()=>fin(!skipped),skipped?1500:5200);
 }
+let revealFin=null;
+/* Skip (Tim 21.12.): Rad dreht → sofort anhalten (kein Clip), Gewinner steht da → weg, Clip läuft → Clip aus */
+function skip(){if(anim&&curEv&&revealFin){revealFin(false);return;}if(anim){skipF=true;return;}if(window.clipPlaying&&window.clipPlaying()&&window.clipStop)window.clipStop();}
+window.radSkip=skip;
 function tick(){
   const st=derive();
-  const evs=T.log().filter(e=>e.type==="spin"||e.type==="wopen");
-  let fresh=null;evs.forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);if(e.type==="spin"&&Date.now()-boot>2500&&Date.now()-e.t<60000)fresh=e;});
+  const evs=T.log().filter(e=>e.type==="spin"||e.type==="wopen"||e.type==="skip").sort((a,b)=>a.t-b.t);
+  let fresh=null;evs.forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);if(e.type==="skip"){if(Date.now()-boot>2500&&Date.now()-e.t<20000)skip();return;}if(e.type==="spin"&&Date.now()-boot>2500&&Date.now()-e.t<60000)fresh=e;});
   if(fresh&&st&&!anim){const before={open:st.open,drawn:st.drawn.filter(n=>n!==fresh.winner),rest:st.rest};
     el.classList.add("on");showLists(before,false);spinTo(before,fresh);return;}
   render(st);
