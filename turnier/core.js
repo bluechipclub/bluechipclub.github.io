@@ -21,7 +21,7 @@ const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
 const CFG0={title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true,
   /* 21.12. Tim: heute angemeldet (WhatsApp-Liste), werden in der App beim Bezahlen eingetragen */
-  angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Nico","Kevin","Marco"]};
+  angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Dede","Kevin","Marco"]};
 const CLUB=["Simon","Linus","Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
 
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
