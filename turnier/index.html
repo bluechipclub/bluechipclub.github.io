@@ -89,14 +89,15 @@ body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#
 </div>
 <div class="flash" id="flash"><div><div class="a" id="fa"></div><div class="b" id="fb"></div></div></div>
 <script>window.TURNIER_ROLE="tv";</script>
-<script src="core.js?v=3"></script>
+<script src="core.js?v=4"></script>
+<script src="clips.js?v=1"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
 let lastI=null,seen=new Set(T.log().map(e=>e.id)),boot=Date.now();
 function flash(a,b){$("fa").textContent=a;$("fb").textContent=b;$("flash").classList.add("on");clearTimeout(flash.t);flash.t=setTimeout(()=>$("flash").classList.remove("on"),4500);}
 function render(){
-  const c=T.compute();
+  const c=T.compute();window.S={players:c.players};
   $("title").textContent=c.cfg.title;$("sub").textContent=c.cfg.sub;
   $("now").firstChild.nodeValue=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
   const brk=T.isBrk(c.lv);
@@ -124,7 +125,7 @@ function render(){
   if(lastI!==null&&c.i!==lastI&&Date.now()-boot>3000)flash(T.isBrk(c.lv)?"Pause":"Level "+c.lvlN,T.isBrk(c.lv)?c.lv.brk+" Minuten":T.blinds(c.lv));
   lastI=c.i;
 }
-T.onChange(()=>{const c=T.compute();if(Date.now()-boot>3000){c.hist.forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);if(e.type==="ko")flash("Knockout",e.name);else if(e.type==="rebuy")flash("Rebuy",e.name);});}else c.all.forEach(e=>seen.add(e.id));render();});
+T.onChange(()=>{const c=T.compute();if(Date.now()-boot>3000){c.all.forEach(e=>{if(seen.has(e.id))return;if(e.type==="clip"||e.type==="clipstop"){seen.add(e.id);if(Date.now()-e.t<30000&&window.clipCmd)window.clipCmd({op:e.type,id:e.clip});}});c.hist.forEach(e=>{if(seen.has(e.id))return;seen.add(e.id);if(e.type==="ko")flash("Knockout",e.name);else if(e.type==="rebuy")flash("Rebuy",e.name);});}else c.all.forEach(e=>seen.add(e.id));render();});
 T.onNet(n=>{$("net").classList.toggle("ok",n.ok);});
 /* Tastatur am Laptop: Leertaste Start/Pause, Pfeile Level */
 document.addEventListener("keydown",e=>{const c=T.compute();

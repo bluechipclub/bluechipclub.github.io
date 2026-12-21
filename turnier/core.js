@@ -149,7 +149,7 @@ function describe(e,c){
     case "next":return"Level vor";case "prev":return"Level zurück";case "setlevel":return`Level gesetzt (${levelNo(e.i)})`;
     case "addtime":return(e.ms>0?"+":"−")+Math.abs(Math.round(e.ms/60000))+" Min";case "settime":return"Restzeit gesetzt "+mmss(e.left);
     case "cfg":return"Einstellungen geändert";case "reset":return"Turnier zurückgesetzt";
-    case "undo":return"Rückgängig";case "redo":return"Wiederhergestellt";
+    case "clip":return"Clip "+(e.label||e.clip);case "clipstop":return"Clip gestoppt";case "undo":return"Rückgängig";case "redo":return"Wiederhergestellt";
   }return e.type;
 }
 let wl=null;async function wakeLock(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}

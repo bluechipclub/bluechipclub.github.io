@@ -63,10 +63,13 @@ input:focus{border-color:var(--gold3)}
 .vl .it{font-size:14px}.vl .it .nm{white-space:normal}.vl .tm{font-family:"Geist Mono",monospace;color:var(--grey);font-size:12px;width:40px;flex:none}
 .vl .it.undone .nm{text-decoration:line-through;color:#666}
 .lnk{font-size:13px;color:var(--blue2);padding:6px 8px;border-radius:8px;background:#121a30;white-space:nowrap}
-.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(12,12,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:20}
+.tabs{position:fixed;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(5,1fr);background:rgba(12,12,12,.92);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);padding:6px 6px calc(env(safe-area-inset-bottom) + 6px);z-index:20}
 .tabs button{padding:10px 0 8px;font-size:12px;color:var(--grey);display:flex;flex-direction:column;align-items:center;gap:3px}
 .tabs button i{font-style:normal;font-size:19px}
 .tabs button.on{color:var(--gold2)}
+.cg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cg button{background:var(--s2);border:1px solid var(--line);border-radius:14px;padding:14px 10px;font-weight:600;font-size:14px;text-align:left}
+.cg button small{display:block;color:var(--grey);font-weight:400;font-size:12px;margin-top:2px}
 .pg{display:none}.pg.on{display:block}
 .sum{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sum .st b{font-size:22px}
@@ -170,11 +173,18 @@ input:focus{border-color:var(--gold3)}
   <div class="note">Alles wird automatisch auf jedem Handy und auf der Tafel gespeichert. „Auswertung speichern“ legt zusätzlich eine Datei an (Teilen, Dateien oder WhatsApp).</div>
 </section>
 
+<section class="pg" id="pg4">
+  <button class="btn stopb" id="clipStop" style="width:100%">Clip stoppen</button>
+  <div id="clipList"></div>
+  <div class="note">Der Clip läuft mit Ton auf dem Fernseher. Dafür einmal auf die Tafel klicken (Doppelklick für Vollbild reicht).</div>
+</section>
+
 <nav class="tabs">
   <button class="on" data-p="0"><i>⏱</i>Turnier</button>
   <button data-p="1"><i>♠</i>Spieler</button>
   <button data-p="2"><i>☰</i>Verlauf</button>
   <button data-p="3"><i>✓</i>Abrechnung</button>
+  <button data-p="4"><i>▶</i>Clips</button>
 </nav>
 
 <div class="shade" id="shade"></div>
@@ -182,7 +192,7 @@ input:focus{border-color:var(--gold3)}
 <div class="toast" id="toast"><span id="toT"></span><button class="lnk" id="toU">Rückgängig</button></div>
 
 <script>window.TURNIER_ROLE="app";</script>
-<script src="core.js?v=3"></script>
+<script src="core.js?v=4"></script>
 <script>
 (function(){
 const T=window.TURNIER,$=id=>document.getElementById(id);
@@ -361,6 +371,20 @@ $("dlB").onclick=()=>saveFile(fname("txt"),report(T.compute()),"text/plain");
 $("csvB").onclick=()=>saveFile(fname("csv"),csv(T.compute()),"text/csv");
 $("cpB").onclick=async()=>{try{await navigator.clipboard.writeText(report(T.compute()));toast("Text kopiert");}catch(e){toast("Kopieren ging nicht – „Auswertung speichern“ nehmen");}};
 
+/* ---------- Clips (Liste wie die große Tafel: /tafel/clips/clips.json) ---------- */
+let CLIPS=[];
+function loadClips(){fetch("/tafel/clips/clips.json?t="+Date.now(),{cache:"no-store"}).then(r=>r.json()).then(j=>{CLIPS=j.clips||[];drawClips();}).catch(()=>{$("clipList").textContent="Clips konnten nicht geladen werden.";});}
+function drawClips(){const c=T.compute();const here=new Set(c.players.map(p=>p.name.toLowerCase()));
+  const box=$("clipList");box.innerHTML="";const by=new Map();
+  CLIPS.forEach(x=>{const k=Array.isArray(x.p)?x.p.join(" & "):x.p;if(!by.has(k))by.set(k,[]);by.get(k).push(x);});
+  const isHere=k=>k.split(/\s*&\s*/).some(n=>here.has(n.toLowerCase())||(n==="Niki"&&here.has("niklas"))||(n==="Niklas"&&here.has("niki")));
+  const keys=[...by.keys()].sort((a,b)=>(isHere(b)?1:0)-(isHere(a)?1:0)||a.localeCompare(b,"de"));
+  keys.forEach(k=>{box.appendChild(h("div",{cls:"lab"},k+(isHere(k)?" · heute dabei":"")));const g=h("div",{cls:"cg"});
+    by.get(k).forEach(x=>g.appendChild(h("button",{on:{click:()=>{act("clip",{clip:x.id,label:k+" · "+x.t});toast("Clip „"+x.t+"“ läuft auf der Tafel");}}},x.t,h("small",null,k))));box.appendChild(g);});
+  if(!CLIPS.length)box.appendChild(h("div",{cls:"note"},"Noch keine Clips."));}
+$("clipStop").onclick=()=>{act("clipstop");toast("Clip gestoppt");};
+loadClips();
+
 /* ---------- Anzeige ---------- */
 let lastSig="";
 function render(){
@@ -379,7 +403,7 @@ function render(){
   const sig=T.log().length+"|"+myT+"|"+c.i+"|"+document.querySelector(".tabs .on").dataset.p;
   if(sig===lastSig)return;lastSig=sig;
   const rec=$("recent");rec.innerHTML="";
-  const acts=c.all.filter(e=>!["undo","redo","cfg"].includes(e.type)).sort((a,b)=>b.t-a.t);
+  const acts=c.all.filter(e=>!["undo","redo","cfg","clip","clipstop"].includes(e.type)).sort((a,b)=>b.t-a.t);
   const vrow=(e,full)=>{const u=c.undone.has(e.id);return h("div",{cls:"it"+(u?" undone":"")},h("span",{cls:"tm"},T.hhmm(e.t)),h("div",{cls:"nm"},T.describe(e,c),e.by?h("small",null,e.by):null),
     u?h("button",{cls:"lnk",on:{click:()=>act("redo",{ref:e.id},"Wiederhergestellt")}},"zurückholen"):h("button",{cls:"lnk",on:{click:()=>act("undo",{ref:e.id},"Rückgängig")}},"rückgängig"));};
   acts.slice(0,5).forEach(e=>rec.appendChild(vrow(e)));if(!acts.length)rec.appendChild(h("div",{cls:"it"},h("div",{cls:"nm"},h("small",null,"Noch nichts passiert. Spieler eintragen, dann Start drücken."))));
@@ -401,6 +425,7 @@ function render(){
   c.players.slice().sort((a,b)=>(a.place||0)-(b.place||0)||a.name.localeCompare(b.name,"de")).forEach(p=>tb.appendChild(h("tr",null,h("td",null,p.place?p.place+".":"–"),h("td",null,p.name),h("td",null,p.tisch),h("td",null,p.buys.length),h("td",null,p.bar),h("td",{style:p.offen?"color:var(--red)":""},p.offen),h("td",null,p.kos))));
 }
 T.onChange(()=>{lastSig="";render();});
+document.querySelector('.tabs button[data-p="4"]').addEventListener("click",drawClips);
 T.onNet(n=>$("dot").classList.toggle("ok",n.ok));
 setInterval(render,500);render();
 
