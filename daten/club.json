@@ -1,6 +1,6 @@
 {
  "hinweis": "Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.",
- "erzeugt": "2026-12-19T11:46:58.902Z",
+ "erzeugt": "2026-12-22T00:31:18.996Z",
  "einheit": "P",
  "punkteregel": {
   "platz": [
@@ -323,16 +323,16 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/manu-v2.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/manu.jpg",
-   "punkte": 110,
+   "punkte": 113,
    "rang": 2,
-   "turniere": 17,
+   "turniere": 18,
    "siege": 2,
    "plaetze": {
     "1": 2,
     "2": 5,
     "3": 2,
     "4": 1,
-    "5": 1,
+    "5": 2,
     "6": 1
    }
   },
@@ -345,12 +345,12 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/magg.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/magg.jpg",
-   "punkte": 72,
+   "punkte": 90,
    "rang": 3,
-   "turniere": 16,
-   "siege": 2,
+   "turniere": 17,
+   "siege": 3,
    "plaetze": {
-    "1": 2,
+    "1": 3,
     "2": 1,
     "3": 1,
     "4": 2,
@@ -365,9 +365,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/zeno.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/zeno.jpg",
-   "punkte": 65,
+   "punkte": 66,
    "rang": 4,
-   "turniere": 13,
+   "turniere": 14,
    "siege": 2,
    "plaetze": {
     "1": 2,
@@ -421,6 +421,26 @@
    }
   },
   {
+   "id": "kevin",
+   "name": "Kevin",
+   "spitzname": "High Stakes",
+   "aliase": [],
+   "karte": "https://bluechipclub.de/tafel/karten/v2/kevin.jpg",
+   "kopf": "https://bluechipclub.de/tafel/karten/av/kevin.jpg",
+   "punkte": 38,
+   "rang": 7,
+   "turniere": 14,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 0,
+    "3": 3,
+    "4": 0,
+    "5": 3,
+    "6": 0
+   }
+  },
+  {
    "id": "p-diddy",
    "name": "P. Diddy",
    "spitzname": null,
@@ -430,7 +450,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/p-diddy.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/p-diddy.jpg",
    "punkte": 37,
-   "rang": 7,
+   "rang": 8,
    "turniere": 4,
    "siege": 1,
    "plaetze": {
@@ -449,9 +469,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/max.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/max.jpg",
-   "punkte": 31,
-   "rang": 8,
-   "turniere": 4,
+   "punkte": 32,
+   "rang": 9,
+   "turniere": 5,
    "siege": 1,
    "plaetze": {
     "1": 1,
@@ -459,26 +479,6 @@
     "3": 0,
     "4": 0,
     "5": 1,
-    "6": 0
-   }
-  },
-  {
-   "id": "kevin",
-   "name": "Kevin",
-   "spitzname": "High Stakes",
-   "aliase": [],
-   "karte": "https://bluechipclub.de/tafel/karten/v2/kevin.jpg",
-   "kopf": "https://bluechipclub.de/tafel/karten/av/kevin.jpg",
-   "punkte": 31,
-   "rang": 9,
-   "turniere": 13,
-   "siege": 0,
-   "plaetze": {
-    "1": 0,
-    "2": 0,
-    "3": 2,
-    "4": 0,
-    "5": 3,
     "6": 0
    }
   },
@@ -523,6 +523,26 @@
    }
   },
   {
+   "id": "felix",
+   "name": "Felix",
+   "spitzname": null,
+   "aliase": [],
+   "karte": null,
+   "kopf": null,
+   "punkte": 27,
+   "rang": 12,
+   "turniere": 3,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 3,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   }
+  },
+  {
    "id": "domi-c",
    "name": "Domi C",
    "spitzname": "The Ace Factory",
@@ -530,7 +550,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/domi-c.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/domi-c.jpg",
    "punkte": 27,
-   "rang": 12,
+   "rang": 13,
    "turniere": 8,
    "siege": 0,
    "plaetze": {
@@ -549,9 +569,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/philipp.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/philipp.jpg",
-   "punkte": 21,
-   "rang": 13,
-   "turniere": 6,
+   "punkte": 23,
+   "rang": 14,
+   "turniere": 7,
    "siege": 0,
    "plaetze": {
     "1": 0,
@@ -559,27 +579,7 @@
     "3": 1,
     "4": 0,
     "5": 0,
-    "6": 1
-   }
-  },
-  {
-   "id": "felix",
-   "name": "Felix",
-   "spitzname": null,
-   "aliase": [],
-   "karte": null,
-   "kopf": null,
-   "punkte": 18,
-   "rang": 14,
-   "turniere": 2,
-   "siege": 0,
-   "plaetze": {
-    "1": 0,
-    "2": 2,
-    "3": 0,
-    "4": 0,
-    "5": 0,
-    "6": 0
+    "6": 2
    }
   },
   {
@@ -603,6 +603,28 @@
    }
   },
   {
+   "id": "patrick-schroeder",
+   "name": "Schröder",
+   "spitzname": null,
+   "aliase": [
+    "Patrick"
+   ],
+   "karte": "https://bluechipclub.de/tafel/karten/v2/patrick-schroeder.jpg",
+   "kopf": "https://bluechipclub.de/tafel/karten/av/patrick-schroeder.jpg",
+   "punkte": 12,
+   "rang": 16,
+   "turniere": 2,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 0,
+    "3": 1,
+    "4": 1,
+    "5": 0,
+    "6": 0
+   }
+  },
+  {
    "id": "chris",
    "name": "Chris",
    "spitzname": "Der Top-Raiser",
@@ -610,7 +632,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/chris.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/chris.jpg",
    "punkte": 10,
-   "rang": 16,
+   "rang": 17,
    "turniere": 2,
    "siege": 0,
    "plaetze": {
@@ -630,7 +652,7 @@
    "karte": "https://bluechipclub.de/tafel/karten/v2/tobi.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/tobi.jpg",
    "punkte": 9,
-   "rang": 17,
+   "rang": 18,
    "turniere": 1,
    "siege": 0,
    "plaetze": {
@@ -650,7 +672,7 @@
    "karte": null,
    "kopf": null,
    "punkte": 9,
-   "rang": 18,
+   "rang": 19,
    "turniere": 2,
    "siege": 0,
    "plaetze": {
@@ -660,28 +682,6 @@
     "4": 0,
     "5": 0,
     "6": 1
-   }
-  },
-  {
-   "id": "patrick-schroeder",
-   "name": "Schröder",
-   "spitzname": null,
-   "aliase": [
-    "Patrick"
-   ],
-   "karte": "https://bluechipclub.de/tafel/karten/v2/patrick-schroeder.jpg",
-   "kopf": "https://bluechipclub.de/tafel/karten/av/patrick-schroeder.jpg",
-   "punkte": 7,
-   "rang": 19,
-   "turniere": 1,
-   "siege": 0,
-   "plaetze": {
-    "1": 0,
-    "2": 0,
-    "3": 1,
-    "4": 0,
-    "5": 0,
-    "6": 0
    }
   },
   {
@@ -855,6 +855,26 @@
    "kopf": "https://bluechipclub.de/tafel/karten/av/severin.jpg",
    "punkte": 1,
    "rang": 28,
+   "turniere": 1,
+   "siege": 0,
+   "plaetze": {
+    "1": 0,
+    "2": 0,
+    "3": 0,
+    "4": 0,
+    "5": 0,
+    "6": 0
+   }
+  },
+  {
+   "id": "simon",
+   "name": "Simon",
+   "spitzname": null,
+   "aliase": [],
+   "karte": null,
+   "kopf": null,
+   "punkte": 1,
+   "rang": 29,
    "turniere": 1,
    "siege": 0,
    "plaetze": {
@@ -1640,6 +1660,60 @@
     {
      "platz": 8,
      "name": "Magg"
+    }
+   ]
+  },
+  {
+   "id": "t19",
+   "datum": "2026-12-21",
+   "titel": "Monday Classic",
+   "teilnehmer": [
+    "Magg",
+    "Felix",
+    "Kevin",
+    "Schröder",
+    "Manu",
+    "Philipp",
+    "Max",
+    "Simon",
+    "Zeno"
+   ],
+   "plaetze": [
+    {
+     "platz": 1,
+     "name": "Magg"
+    },
+    {
+     "platz": 2,
+     "name": "Felix"
+    },
+    {
+     "platz": 3,
+     "name": "Kevin"
+    },
+    {
+     "platz": 4,
+     "name": "Schröder"
+    },
+    {
+     "platz": 5,
+     "name": "Manu"
+    },
+    {
+     "platz": 6,
+     "name": "Philipp"
+    },
+    {
+     "platz": 7,
+     "name": "Max"
+    },
+    {
+     "platz": 8,
+     "name": "Simon"
+    },
+    {
+     "platz": 9,
+     "name": "Zeno"
     }
    ]
   }
