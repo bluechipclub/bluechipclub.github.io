@@ -89,7 +89,7 @@ body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#
 </div>
 <div class="flash" id="flash"><div><div class="a" id="fa"></div><div class="b" id="fb"></div></div></div>
 <script>window.TURNIER_ROLE="tv";</script>
-<script src="core.js?v=11"></script>
+<script src="core.js?v=12"></script>
 <script src="clips.js?v=2"></script>
 <script src="rad.js?v=3"></script>
 <script>
@@ -121,7 +121,7 @@ function render(){
   $("pls").textContent=t2?"Tisch 1: "+t1+" · Tisch 2: "+t2:"noch im Turnier";
   $("en").textContent=c.entries;$("ens").textContent=c.rebuys===1?"davon 1 Rebuy":"davon "+c.rebuys+" Rebuys";
   $("potCard").style.display=c.cfg.showPot?"":"none";
-  $("pot").textContent=T.fmt(c.pot)+" P";$("pots").textContent=c.entries+" × "+c.cfg.pot+" P";
+  $("pot").textContent=T.fmt(c.pot)+" P";$("pots").textContent=(c.entries-c.rebuys)+" × "+c.cfg.pot+(c.rebuys?" + "+c.rebuys+" × "+T.rePrice(c.cfg):"")+" P";
   $("avg").textContent=c.avg?T.fmt(c.avg):"–";$("avgs").textContent=c.avg?(c.lv&&c.lv.bb&&!brk?Math.round(c.avg/c.lv.bb)+" Big Blinds":"Chips im Spiel: "+T.fmt(c.chips)):"Start "+T.fmt(c.cfg.stack);
   $("re").innerHTML=c.reOpen?"Rebuys bis Ende <b>Level "+c.cfg.reBis+"</b>":"<b>Rebuys vorbei</b>";
   const ev=c.hist.filter(e=>["entry","rebuy","ko"].includes(e.type)).slice(-4).reverse();
