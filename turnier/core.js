@@ -5,23 +5,24 @@
 (function(){
 "use strict";
 const Q=new URLSearchParams(location.search);
-const KEY=(Q.get("t")||"mc-2026-12-21-live").replace(/[^a-z0-9-]/gi,"").slice(0,40)||"mc-2026-12-21-live";
+const KEY0="xmas-2026-12-25"; /* 25.12. Tim: frisches Turnier, alles auf 0 */
+const KEY=(Q.get("t")||KEY0).replace(/[^a-z0-9-]/gi,"").slice(0,40)||KEY0;
 const LS="bcc-turnier-"+KEY;
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 
 /* Blinds wie die große Tafel (fest seit 10.12.: L8 800/1600, L9 1000/2000) */
-const LEVELS=[ /* 21.12. Deep Stack 100.000 (Tim im Hauptchat 20.12.), keine 100er-Chips, 22-Min-Level */
- {sb:500,bb:1000},{sb:1000,bb:1500},{sb:1000,bb:2000,ante:2000},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},
- {brk:10,note:"Pause · Rebuys möglich"},
+const LEVELS=[ /* 25.12. Tim: 125.000 Stack, Start 500/1000, Level 1–3 je 10 Min, danach 22 Min (cfg.min) */
+ {sb:500,bb:1000,min:10},{sb:1000,bb:1500,min:10},{sb:1000,bb:2000,ante:2000,min:10},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},
+ {brk:10,note:"Pause"},
  {sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},
  {brk:10,note:""},
  {sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:15000,bb:30000,ante:30000},
  {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},{sb:50000,bb:100000,ante:100000}
 ];
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
-const CFG0={fixPause:"21:00",fixMin:10,title:"Monday Classic",sub:"Blue Chip Club · Deep Stack 100.000 Chips · BB-Ante ab Level 3",min:22,stack:100000,pot:15,fee:5,reBis:8,feeFree:["Tim"],showPot:true,
-  /* 21.12. Tim: heute angemeldet (WhatsApp-Liste), werden in der App beim Bezahlen eingetragen */
-  angemeldet:["Tim","Simon","Zeno","Philipp","Linus","Felix","Julian","Jonny","Magg","Manu","Schröder","Dede","Kevin","Marco","Max"]};
+/* 25.12. Tim: erster Entry 15, zweiter Entry (Rebuy) 10, alles in den Pot; zweiter Entry in den ersten 3 Leveln. re = Preis Rebuy (leer = wie pot) */
+const CFG0={fixPause:"",fixMin:10,title:"Weihnachts-Turnier",sub:"Blue Chip Club · 125.000 Chips · BB-Ante ab Level 3",min:22,stack:125000,pot:15,re:10,fee:0,reBis:3,feeFree:["Tim"],showPot:true,
+  angemeldet:[]};
 const CLUB=["Simon","Linus","Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
 
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
@@ -70,13 +71,15 @@ function add(type,data){
 
 /* ---------- Ausrechnen ---------- */
 const isBrk=l=>!!(l&&l.brk);
+const rePrice=cfg=>(cfg.re===""||cfg.re==null||!(+cfg.re>=0))?+cfg.pot:+cfg.re;
 let CUR=LEVELS; /* aktuelle Blindstruktur (Standard oder aus den Einstellungen) */
 function levelNo(i){let n=0;for(let k=0;k<=i&&k<CUR.length;k++)if(!isBrk(CUR[k]))n++;return n;}
 /* Blinds als Text: eine Zeile pro Level, „100/200“ oder „200/400/400“ (mit Ante), „Pause 10 Text“ */
 function parseLevels(txt){const out=[];String(txt||"").split(/\n/).forEach(z=>{z=z.trim();if(!z)return;
   const b=z.match(/^pause\s*(\d+)?\s*(.*)$/i);if(b){out.push({brk:Math.max(1,+(b[1]||10)),note:(b[2]||"").replace(/^[·:\-\s]+/,"")});return;}
-  const n=(z.replace(/\./g,"").match(/\d+/g)||[]).map(Number);if(n.length>=2&&n[0]>0&&n[1]>0){const l={sb:n[0],bb:n[1]};if(n[2])l.ante=n[2];out.push(l);}});return out;}
-function levelsText(L){return L.map(l=>isBrk(l)?"Pause "+l.brk+(l.note?" "+l.note:""):l.sb+"/"+l.bb+(l.ante?"/"+l.ante:"")).join("\n");}
+  let mn=0;z=z.replace(/(\d+)\s*min\w*/i,(a,m)=>{mn=+m;return"";});
+  const n=(z.replace(/\./g,"").match(/\d+/g)||[]).map(Number);if(n.length>=2&&n[0]>0&&n[1]>0){const l={sb:n[0],bb:n[1]};if(n[2])l.ante=n[2];if(mn>0)l.min=mn;out.push(l);}});return out;}
+function levelsText(L){return L.map(l=>isBrk(l)?"Pause "+l.brk+(l.note?" "+l.note:""):l.sb+"/"+l.bb+(l.ante?"/"+l.ante:"")+(l.min?" "+l.min+" Min":"")).join("\n");}
 function compute(now){
   now=now||Date.now();
   const all=[...LOG.values()].sort((a,b)=>a.t-b.t||(a.id<b.id?-1:1));
@@ -87,7 +90,7 @@ function compute(now){
   const evs=all.filter(e=>!undone.has(e.id)&&e.t>=resetAt&&e.type!=="undo"&&e.type!=="redo"&&e.type!=="reset");
   const cfg=Object.assign({},CFG0);evs.forEach(e=>{if(e.type==="cfg")Object.assign(cfg,e.set||{});});
   CUR=Array.isArray(cfg.levels)&&cfg.levels.length?cfg.levels:LEVELS;const LEVELS_=CUR;
-  const dur=i=>{const l=LEVELS_[i];return Math.max(1,(isBrk(l)?l.brk:(+cfg.min||22)))*60000;};
+  const dur=i=>{const l=LEVELS_[i];return Math.max(1,(isBrk(l)?l.brk:(+l.min||+cfg.min||22)))*60000;};
   const last=LEVELS_.length-1;
   const ck={i:0,run:false,anchor:0,into:0,started:false,startedAt:0};
   /* feste Pause nach Uhrzeit (Tim 21.12.: 21 Uhr, 10 Min, egal welches Level): Levelzeit steht in dem Fenster */
@@ -113,7 +116,7 @@ function compute(now){
         p.buys.push({id:e.id,kind:"Entry",pay:e.pay==="offen"?"offen":"bar",pot:+cfg.pot,fee:free?0:+cfg.fee,t:e.t,paidAt:0});
         P.set(k,p);order.push(k);break;}
       case "rebuy":{const p=pl(e.name);if(!p)break;
-        p.buys.push({id:e.id,kind:"Rebuy",pay:e.pay==="offen"?"offen":"bar",pot:+cfg.pot,fee:0,t:e.t,paidAt:0});p.in=true;p.outAt=0;p.outBy="";break;}
+        p.buys.push({id:e.id,kind:"Rebuy",pay:e.pay==="offen"?"offen":"bar",pot:rePrice(cfg),fee:0,t:e.t,paidAt:0});p.in=true;p.outAt=0;p.outBy="";break;}
       case "ko":{const p=pl(e.name);if(!p||!p.in)break;norm(e.t);p.in=false;p.outAt=e.t;p.outBy=e.from||"";p.outLvl=levelNo(ck.i);
         const w=pl(e.from);if(w)w.kos++;break;}
       case "move":{const p=pl(e.name);if(p)p.tisch=e.tisch||1;break;}
@@ -164,7 +167,7 @@ function describe(e,c){
 let wl=null;async function wakeLock(){try{if(navigator.wakeLock&&document.visibilityState==="visible"&&!wl){wl=await navigator.wakeLock.request("screen");wl.addEventListener("release",()=>{wl=null;});}}catch(e){}}
 document.addEventListener("visibilitychange",wakeLock);document.addEventListener("pointerdown",wakeLock,{once:true});wakeLock();
 
-window.TURNIER={KEY,DEV,LEVELS,levels:()=>CUR,parseLevels,levelsText,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
+window.TURNIER={KEY,KEY0,rePrice,DEV,LEVELS,levels:()=>CUR,parseLevels,levelsText,CFG0,CLUB,add,compute,merge,onChange:f=>subs.push(f),onNet:f=>netSubs.push(f),net:()=>net,connect,
   fmt,mmss,hhmm,blinds,describe,levelNo,isBrk,log:()=>[...LOG.values()]};
 connect();
 })();
