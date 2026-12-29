@@ -50,6 +50,24 @@ body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#
 .re{white-space:nowrap}.re b{color:var(--gold2)}
 .net{width:1.2vh;height:1.2vh;border-radius:50%;background:#555;display:inline-block;margin-left:1vw;vertical-align:middle}
 .net.ok{background:#3ccf7a}
+/* 29.12. Tim: Tafel am iPad – hochkant untereinander, Tippen zeigt Knöpfe */
+@media (orientation:portrait){
+ .wrap{padding:2vh 4vw 2vh}
+ .mid{grid-template-columns:1fr;grid-template-rows:1fr auto}
+ .title{font-size:3.4vh}.sub{font-size:1.6vh}.now{font-size:3.8vh}
+ .lvl{font-size:2.4vh}.bl{font-size:min(8vh,12vw)}.ante{font-size:2.6vh;min-height:3vh}.cd{font-size:min(17vh,22vw)}.nx{font-size:2.1vh;text-align:center}
+ .card .k{font-size:1.6vh}.card .s{font-size:1.7vh}
+ .side{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+ .card .v{font-size:min(5.5vh,8vw)}
+ .foot{flex-direction:column;align-items:flex-start;gap:1vh}.tick{max-width:100%}
+}
+.pad{position:fixed;left:50%;bottom:calc(3vh + env(safe-area-inset-bottom));transform:translate(-50%,140%);display:flex;gap:12px;padding:12px;border-radius:22px;background:rgba(14,14,18,.88);border:1px solid #333;box-shadow:0 12px 40px rgba(0,0,0,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);transition:transform .35s cubic-bezier(.23,1,.32,1);z-index:50}
+.pad.on{transform:translate(-50%,0)}
+.pad button{font:600 20px Geist,system-ui,sans-serif;color:var(--fg);background:#1d1d22;border:1px solid #34343a;border-radius:14px;min-width:84px;height:64px;padding:0 18px;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;white-space:nowrap}
+.pad button:active{transform:scale(.96);background:#26262c}
+.pad button.go{background:var(--gold);color:#111;border-color:var(--gold);min-width:150px}
+.pad button.go.st{background:#2a2a30;color:var(--fg);border-color:#444}
+.pad .sm{font-size:15px;min-width:64px;color:var(--grey)}
 .flash{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;opacity:0;transition:opacity .35s}
 .flash.on{opacity:1}
 .flash>div{background:rgba(10,10,12,.86);border:1px solid var(--gold3);border-radius:3vh;padding:4vh 6vw;text-align:center;box-shadow:0 2vh 8vh rgba(0,0,0,.6)}
@@ -87,9 +105,10 @@ body{background:radial-gradient(1200px 700px at 50% 38%,#151a2b 0%,#0b0b0d 55%,#
     <div class="re" id="re"></div>
   </div>
 </div>
+<div class="pad" id="pad"><button id="pPrev" aria-label="Level zurück">◀ Level</button><button id="pGo" class="go">Start</button><button id="pNext" aria-label="Level vor">Level ▶</button><button id="pFs" class="sm">Vollbild</button></div>
 <div class="flash" id="flash"><div><div class="a" id="fa"></div><div class="b" id="fb"></div></div></div>
 <script>window.TURNIER_ROLE="tv";</script>
-<script src="core.js?v=12"></script>
+<script src="core.js?v=13"></script>
 <script src="clips.js?v=2"></script>
 <script src="rad.js?v=3"></script>
 <script>
@@ -139,6 +158,16 @@ document.addEventListener("keydown",e=>{const c=T.compute();
   else if(e.key==="ArrowRight")T.add("next");else if(e.key==="ArrowLeft")T.add("prev");
   else if(e.key==="f"){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});}});
 document.addEventListener("dblclick",()=>{document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen().catch(()=>{});});
+/* 29.12. Tim: iPad – irgendwo tippen zeigt Knöpfe (Start/Pause, Level zurück/vor), nach 6 s weg */
+const pad=$("pad");let padT=0;
+function padShow(){pad.classList.add("on");clearTimeout(padT);padT=setTimeout(()=>pad.classList.remove("on"),6000);}
+function padSync(){const c=T.compute();const g=$("pGo");g.textContent=!c.started?"Start":c.run?"Pause":"Weiter";g.classList.toggle("st",c.run);}
+document.addEventListener("pointerup",e=>{if(e.pointerType==="mouse")return;if(pad.contains(e.target))return;if(e.target.closest&&e.target.closest("video,.clipwrap,#rad,.rad"))return;padShow();});
+document.addEventListener("mousemove",()=>padShow(),{passive:true});
+$("pGo").onclick=()=>{const c=T.compute();T.add(c.run?"pause":"start");padShow();setTimeout(padSync,50);};
+$("pPrev").onclick=()=>{T.add("prev");padShow();};$("pNext").onclick=()=>{T.add("next");padShow();};
+$("pFs").onclick=()=>{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen||function(){}).call(d);padShow();};
+setInterval(padSync,500);
 render();setInterval(render,250);
 })();
 </script>

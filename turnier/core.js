@@ -5,24 +5,26 @@
 (function(){
 "use strict";
 const Q=new URLSearchParams(location.search);
-const KEY0="xmas-2026-12-25"; /* 25.12. Tim: frisches Turnier, alles auf 0 */
+const KEY0="tnc-2026-12-29"; /* 29.12. Tim: Turnier heute, 9 Spieler, frisch auf 0 (Weihnachten bleibt unter ?t=xmas-2026-12-25) */
 const KEY=(Q.get("t")||KEY0).replace(/[^a-z0-9-]/gi,"").slice(0,40)||KEY0;
 const LS="bcc-turnier-"+KEY;
 const SB_URL="https://zquwffzeracrvpemlgtc.supabase.co",SB_KEY="sb_publishable_ExDEeB9yQOHJIOBF4zuBJA_nunxEoMK";
 
 /* Blinds wie die große Tafel (fest seit 10.12.: L8 800/1600, L9 1000/2000) */
-const LEVELS=[ /* 25.12. Tim: 125.000 Stack, Start 500/1000, Level 1–3 je 10 Min, danach 22 Min (cfg.min) */
- {sb:500,bb:1000,min:10},{sb:1000,bb:1500,min:10},{sb:1000,bb:2000,ante:2000,min:10},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},
+const LEVELS=[ /* 29.12. Tim: 150.000 Stack, Blinds 500/1000, 1000/2000, 1500/3000 und so weiter, 22 Min (cfg.min), BB-Ante ab Level 3 */
+ {sb:500,bb:1000},{sb:1000,bb:2000},{sb:1500,bb:3000,ante:3000},{sb:2000,bb:4000,ante:4000},{sb:2500,bb:5000,ante:5000},
  {brk:10,note:"Pause"},
- {sb:2500,bb:5000,ante:5000},{sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},
+ {sb:3000,bb:6000,ante:6000},{sb:4000,bb:8000,ante:8000},{sb:5000,bb:10000,ante:10000},{sb:6000,bb:12000,ante:12000},
  {brk:10,note:""},
- {sb:6000,bb:12000,ante:12000},{sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:15000,bb:30000,ante:30000},
- {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},{sb:50000,bb:100000,ante:100000}
+ {sb:8000,bb:16000,ante:16000},{sb:10000,bb:20000,ante:20000},{sb:12000,bb:24000,ante:24000},{sb:15000,bb:30000,ante:30000},
+ {sb:20000,bb:40000,ante:40000},{sb:25000,bb:50000,ante:50000},{sb:30000,bb:60000,ante:60000},{sb:40000,bb:80000,ante:80000},
+ {sb:50000,bb:100000,ante:100000},{sb:60000,bb:120000,ante:120000},{sb:80000,bb:160000,ante:160000},{sb:100000,bb:200000,ante:200000}
 ];
 /* Turnier-Rechnung (Tim 22.11., fest): Entry 20 P = 15 Pot + 5 an Tim, Rebuy 15 P komplett Pot, Tim zahlt nie die 5 P. */
 /* 25.12. Tim: erster Entry 15, zweiter Entry (Rebuy) 10, alles in den Pot; zweiter Entry in den ersten 3 Leveln. re = Preis Rebuy (leer = wie pot) */
-const CFG0={fixPause:"",fixMin:10,title:"Weihnachts-Turnier",sub:"Blue Chip Club · 125.000 Chips · BB-Ante ab Level 3",min:22,stack:125000,pot:15,re:10,fee:0,reBis:3,feeFree:["Tim"],showPot:true,
-  angemeldet:[]};
+/* 29.12.: Standard-Rechnung (Tim 22.11.): Entry 20 = 15 Pot + 5 an Tim, Rebuy 15, Rebuys bis Ende Level 8 */
+const CFG0={fixPause:"",fixMin:10,title:"Tuesday Night Classic",sub:"Blue Chip Club · 150.000 Chips · BB-Ante ab Level 3",min:22,stack:150000,pot:15,re:"",fee:5,reBis:8,feeFree:["Tim"],showPot:true,
+  angemeldet:["Tim","Jonny","P. Diddy","Zeno","Kevin","Magg","Niklas","Nico","Domi C"]};
 const CLUB=["Simon","Linus","Tim","Manu","Niklas","Magg","Zeno","Jonny","P. Diddy","Max","Kevin","Oli","Benno","Domi C","Philipp","Felix","Nico","Chris","Tobi","Julian","Dede","Esben","Marco","Vici","Jan","Pasi","Timo","Viji","Severin"];
 
 const rid=()=>Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);
