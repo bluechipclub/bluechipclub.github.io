@@ -1,6 +1,6 @@
 {
  "hinweis": "Automatisch erzeugt aus bluechipclub.de (index.html liga-data). Nicht von Hand ändern. Nur Spielpunkte, kein Geld.",
- "erzeugt": "2026-12-27T01:44:07.593Z",
+ "erzeugt": "2026-12-30T00:50:11.623Z",
  "einheit": "P",
  "punkteregel": {
   "platz": [
@@ -303,12 +303,12 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/niklas.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/niklas.jpg",
-   "punkte": 172,
+   "punkte": 190,
    "rang": 1,
-   "turniere": 17,
-   "siege": 7,
+   "turniere": 18,
+   "siege": 8,
    "plaetze": {
-    "1": 7,
+    "1": 8,
     "2": 2,
     "3": 2,
     "4": 2,
@@ -345,16 +345,36 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/magg.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/magg.jpg",
-   "punkte": 91,
+   "punkte": 96,
    "rang": 3,
-   "turniere": 18,
+   "turniere": 19,
    "siege": 3,
    "plaetze": {
     "1": 3,
     "2": 1,
     "3": 1,
-    "4": 2,
+    "4": 3,
     "5": 0,
+    "6": 0
+   }
+  },
+  {
+   "id": "zeno",
+   "name": "Zeno",
+   "spitzname": null,
+   "aliase": [],
+   "karte": "https://bluechipclub.de/tafel/karten/v2/zeno.jpg",
+   "kopf": "https://bluechipclub.de/tafel/karten/av/zeno.jpg",
+   "punkte": 78,
+   "rang": 4,
+   "turniere": 16,
+   "siege": 2,
+   "plaetze": {
+    "1": 2,
+    "2": 1,
+    "3": 2,
+    "4": 1,
+    "5": 2,
     "6": 0
    }
   },
@@ -365,37 +385,17 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/tim.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/tim.jpg",
-   "punkte": 75,
-   "rang": 4,
-   "turniere": 20,
+   "punkte": 78,
+   "rang": 5,
+   "turniere": 21,
    "siege": 1,
    "plaetze": {
     "1": 1,
     "2": 1,
     "3": 3,
     "4": 2,
-    "5": 0,
+    "5": 1,
     "6": 4
-   }
-  },
-  {
-   "id": "zeno",
-   "name": "Zeno",
-   "spitzname": null,
-   "aliase": [],
-   "karte": "https://bluechipclub.de/tafel/karten/v2/zeno.jpg",
-   "kopf": "https://bluechipclub.de/tafel/karten/av/zeno.jpg",
-   "punkte": 69,
-   "rang": 5,
-   "turniere": 15,
-   "siege": 2,
-   "plaetze": {
-    "1": 2,
-    "2": 0,
-    "3": 2,
-    "4": 1,
-    "5": 2,
-    "6": 0
    }
   },
   {
@@ -405,9 +405,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/kevin.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/kevin.jpg",
-   "punkte": 52,
+   "punkte": 53,
    "rang": 6,
-   "turniere": 16,
+   "turniere": 17,
    "siege": 0,
    "plaetze": {
     "1": 0,
@@ -427,14 +427,14 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/jonny.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/jonny.jpg",
-   "punkte": 43,
+   "punkte": 50,
    "rang": 7,
-   "turniere": 17,
+   "turniere": 18,
    "siege": 1,
    "plaetze": {
     "1": 1,
     "2": 0,
-    "3": 1,
+    "3": 2,
     "4": 0,
     "5": 0,
     "6": 3
@@ -449,9 +449,9 @@
    ],
    "karte": "https://bluechipclub.de/tafel/karten/v2/p-diddy.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/p-diddy.jpg",
-   "punkte": 38,
+   "punkte": 39,
    "rang": 8,
-   "turniere": 5,
+   "turniere": 6,
    "siege": 1,
    "plaetze": {
     "1": 1,
@@ -469,9 +469,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/domi-c.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/domi-c.jpg",
-   "punkte": 34,
+   "punkte": 36,
    "rang": 9,
-   "turniere": 9,
+   "turniere": 10,
    "siege": 0,
    "plaetze": {
     "1": 0,
@@ -479,7 +479,7 @@
     "3": 2,
     "4": 2,
     "5": 2,
-    "6": 1
+    "6": 2
    }
   },
   {
@@ -609,9 +609,9 @@
    "aliase": [],
    "karte": "https://bluechipclub.de/tafel/karten/v2/nico.jpg",
    "kopf": "https://bluechipclub.de/tafel/karten/av/nico.jpg",
-   "punkte": 17,
+   "punkte": 18,
    "rang": 16,
-   "turniere": 10,
+   "turniere": 11,
    "siege": 0,
    "plaetze": {
     "1": 0,
@@ -1805,6 +1805,60 @@
     {
      "platz": 3,
      "name": "Domi C"
+    }
+   ]
+  },
+  {
+   "id": "t22",
+   "datum": "2026-12-29",
+   "titel": "Tuesday Night Classic",
+   "teilnehmer": [
+    "Niklas",
+    "Zeno",
+    "Jonny",
+    "Magg",
+    "Tim",
+    "Domi C",
+    "P. Diddy",
+    "Nico",
+    "Kevin"
+   ],
+   "plaetze": [
+    {
+     "platz": 1,
+     "name": "Niklas"
+    },
+    {
+     "platz": 2,
+     "name": "Zeno"
+    },
+    {
+     "platz": 3,
+     "name": "Jonny"
+    },
+    {
+     "platz": 4,
+     "name": "Magg"
+    },
+    {
+     "platz": 5,
+     "name": "Tim"
+    },
+    {
+     "platz": 6,
+     "name": "Domi C"
+    },
+    {
+     "platz": 7,
+     "name": "P. Diddy"
+    },
+    {
+     "platz": 8,
+     "name": "Nico"
+    },
+    {
+     "platz": 9,
+     "name": "Kevin"
     }
    ]
   }
